@@ -175,7 +175,7 @@ input:focus { border-color: var(--cyan); }
 
 <div class="wrap"><div class="marquee-bar" id="mBar"><div class="marquee-txt" id="mTxt"></div></div><div class="top-tabs"><button class="ttab act" onclick="showSec('sec-home',this)">🏠 الرئيسية والتنصيب</button><button class="ttab" onclick="showSec('sec-sim',this)">🎬 الشرح التفاعلي</button><button class="ttab" onclick="showSec('sec-faq',this)">❓ المشاكل والمطورة</button><button class="ttab" onclick="showSec('sec-info',this)">ℹ️ المعلومات</button><button class="ttab" onclick="showSec('sec-music',this)">🎵 مشغل الأغاني</button></div>
   <!-- 1. الرئيسية -->
-  <div class="box hero" id="sec-home" class="box hero page-sec active-sec">
+  <div class="box hero page-sec active-sec" id="sec-home" class="box hero page-sec active-sec">
     <img src="/rion.jpg" onerror="this.style.display='none'" class="avatar">
     <div><span class="pill">WHATSAPP SUB-BOT PLATFORM 🚬💙</span></div>
     <h1>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬</h1>
@@ -188,7 +188,7 @@ input:focus { border-color: var(--cyan); }
   </div>
 
   <!-- 2. التنصيب -->
-  <div class="box" id="sec-install" class="box page-sec active-sec">
+  <div class="box page-sec active-sec" id="sec-install" class="box page-sec active-sec">
     <div class="sec-head"><h2>⚡ ابدأ تنصيب بوتك الآن</h2><span>اختر البوت وأدخل رقمك وكود الدعوة</span></div>
     <div class="bots-grid">
       <div class="bot-opt active" data-val="1" onclick="selectBot(this)"><b><span class="live-dot"></span>🛡️ الحماية</b><span>طرد المخربين والروابط</span></div>
@@ -211,7 +211,7 @@ input:focus { border-color: var(--cyan); }
   </div>
 
   <!-- 3. الشرح التفاعلي -->
-  <div class="box" id="sec-sim" class="box page-sec">
+  <div class="box page-sec" id="sec-sim" class="box page-sec">
     <div class="sim-header-top">
       <small style="color:var(--muted);">طريقة ربط البوت مع واتساب، خطوة بخطوة</small>
       <h2 id="simTitle" style="margin:6px 0;">🎬 خطوات التنصيب في جهاز Android 🤖</h2>
@@ -247,7 +247,7 @@ input:focus { border-color: var(--cyan); }
   </div>
 
   <!-- 4. الأسئلة والمشاكل + المطورة -->
-  <div class="box" id="sec-faq" class="box page-sec">
+  <div class="box page-sec" id="sec-faq" class="box page-sec">
     <div class="sec-head"><h2>❓ الأسئلة الشائعة وحل المشاكل</h2></div>
     <div class="faq-grid">
       <div>
@@ -281,7 +281,7 @@ input:focus { border-color: var(--cyan); }
   </div>
 
   <!-- 5. المعلومات -->
-  <div class="box" id="sec-info" class="box page-sec">
+  <div class="box page-sec" id="sec-info" class="box page-sec">
     <div class="sec-head"><h2>ℹ️ معلومات ومساعدة</h2></div>
     <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
       <button type="button" class="ctrl-btn active info-tab" onclick="setInfoTab(0, this)">المساعدة</button>
@@ -297,7 +297,7 @@ input:focus { border-color: var(--cyan); }
   </div>
 
   <!-- 6. مشغل الأغاني -->
-  <div class="box" id="sec-music" class="box page-sec" style="max-width:640px;margin:0 auto 24px;">
+  <div class="box page-sec" id="sec-music" class="box page-sec" style="max-width:640px;margin:0 auto 24px;">
     <div class="sec-head" style="margin-bottom:12px;"><h2 style="font-size:19px;">🎵 مشغل الصوتيات والأنمي</h2></div>
     <div class="quick-songs">
       <button type="button" class="song-chip" onclick="quickPlay('Sakamoto Days Opening')">🔥 Sakamoto Days OP</button>
