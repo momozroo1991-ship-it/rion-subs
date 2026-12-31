@@ -1,8 +1,12 @@
 {
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "http://157.180.7"
+    },
+    {
       "source": "/api/:path*",
-      "destination": "http://157.180.7.37:25068/api/:path*"
+      "destination": "http://157.180.7*"
     }
   ]
 }
