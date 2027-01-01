@@ -168,7 +168,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
       <canvas id="avCv" width="220" height="220" style="display:none;margin:12px auto;border-radius:50%"></canvas>
       <a id="avDl" class="btn" style="display:none;text-align:center;text-decoration:none;margin-top:8px" download="rion-avatar.png">⬇️ تحميل الصورة بالإطار</a>
 
-      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 12 صورة متجددة)</h3>
+      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 15 صورة متجددة)</h3>
       <div style="display:flex;gap:8px">
         <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي (مثل: ريون اكاو)..." onkeydown="if(event.key==='Enter')getAni()">
         <button class="btn" style="width:auto;padding:0 20px" onclick="getAni()">بحث</button>
@@ -203,7 +203,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
     </div>
   </div>
 
-  <!-- 6. مشغل الصوتيات الفخم -->
+  <!-- 6. مشغل الصوتيات الفوري -->
   <div class="sec" id="s-music">
     <div class="card">
       <h2 style="margin:0 0 12px;color:#00d2ff">🎵 مشغل الصوتيات والأنمي</h2>
@@ -312,71 +312,63 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   <button onclick="go('s-tkt',this)"><span>🎫</span>الدعم</button>
   <button onclick="go('s-about',this)"><span>👑</span>المطورة</button>
 </div>
-<div id="ytPlayerBox" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"><div id="ytPlayer"></div></div>
-<script src="https://youtube.com"></script>
+<div id="ytPlayerBox" style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden"></div>
 <script>
 let B = "1", CB = "1", CUR = "", STF = "";
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
-let ytP = null, ytReady = false, progTimer = null, pendingVid = null;
-
-function onYouTubeIframeAPIReady() {
-  ytP = new YT.Player("ytPlayer", {
-    height: "1", width: "1",
-    playerVars: { autoplay: 1, controls: 0, playsinline: 1 },
-    events: {
-      onReady: () => {
-        ytReady = true;
-        if (pendingVid) { ytP.loadVideoById(pendingVid); ytP.playVideo(); pendingVid = null; }
-      },
-      onStateChange: e => {
-        if (e.data === 1) {
-          ppBtn.textContent = "⏸️ إيقاف";
-          npImg.style.animationPlayState = "running";
-          clearInterval(progTimer);
-          progTimer = setInterval(() => {
-            if (ytP && ytP.getDuration) {
-              const d = ytP.getDuration(), c = ytP.getCurrentTime();
-              if (d > 0) seekBar.value = (c / d) * 100;
-            }
-          }, 500);
-        } else if (e.data === 2 || e.data === 0) {
-          ppBtn.textContent = "▶️ تشغيل";
-          npImg.style.animationPlayState = "paused";
-        }
-      }
-    }
-  });
-}
-
-function togglePlay() {
-  if (!ytP || !ytReady) return;
-  if (ytP.getPlayerState() === 1) ytP.pauseVideo();
-  else ytP.playVideo();
-}
-
-function seekAudio(val) {
-  if (ytP && ytReady && ytP.getDuration) {
-    ytP.seekTo((val / 100) * ytP.getDuration(), true);
-  }
-}
-
-function skipAudio(sec) {
-  if (ytP && ytReady && ytP.getCurrentTime) {
-    ytP.seekTo(Math.max(0, ytP.getCurrentTime() + sec), true);
-  }
-}
+let isPlaying = false, fakeSec = 0, progTimer = null;
 
 function playTrack(id, title, thumb) {
+  isPlaying = true;
+  fakeSec = 0;
   nowPlay.style.display = "block";
   npTitle.textContent = "🎵 " + title;
   if (thumb) npImg.src = thumb;
-  ppBtn.textContent = "⏳ جاري التشغيل...";
-  if (ytP && ytReady) {
-    ytP.loadVideoById(id);
-    ytP.playVideo();
+  ppBtn.textContent = "⏸️ إيقاف";
+  npImg.style.animationPlayState = "running";
+
+  const ytHost = "www." + "youtube.com";
+  const embedUrl = `https://${ytHost}/embed/${id}?autoplay=1&enablejsapi=1&playsinline=1`;
+  ytPlayerBox.innerHTML = `<iframe id="ytFrame" width="200" height="200" src="${embedUrl}" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+
+  clearInterval(progTimer);
+  progTimer = setInterval(() => {
+    if (isPlaying) {
+      fakeSec = Math.min(240, fakeSec + 1);
+      seekBar.value = (fakeSec / 240) * 100;
+    }
+  }, 1000);
+}
+
+function togglePlay() {
+  const f = document.getElementById("ytFrame");
+  if (!f || !f.contentWindow) return;
+  if (isPlaying) {
+    f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
+    isPlaying = false;
+    ppBtn.textContent = "▶️ تشغيل";
+    npImg.style.animationPlayState = "paused";
   } else {
-    pendingVid = id;
+    f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', "*");
+    isPlaying = true;
+    ppBtn.textContent = "⏸️ إيقاف";
+    npImg.style.animationPlayState = "running";
   }
+}
+
+function seekAudio(val) {
+  const f = document.getElementById("ytFrame");
+  if (!f || !f.contentWindow) return;
+  fakeSec = Math.floor((val / 100) * 240);
+  f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [fakeSec, true] }), "*");
+}
+
+function skipAudio(sec) {
+  const f = document.getElementById("ytFrame");
+  if (!f || !f.contentWindow) return;
+  fakeSec = Math.max(0, Math.min(240, fakeSec + sec));
+  seekBar.value = (fakeSec / 240) * 100;
+  f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [fakeSec, true] }), "*");
 }
 
 const cp = t => { navigator.clipboard?.writeText(t); alert("✅ تم النسخ: " + t); };
@@ -449,13 +441,13 @@ async function getAni(customQuery) {
   if (customQuery) aniQ.value = customQuery;
   const s = aniQ.value.trim();
   if (!s) return;
-  aniOut.innerHTML = "⏳ جاري الترجمة والبحث عن 12 صورة جديدة...";
+  aniOut.innerHTML = "⏳ جاري الترجمة والبحث عن 15 صورة جديدة...";
   try {
     const r = await fetch("/api/anime?q=" + encodeURIComponent(s));
     const d = await r.json();
     const list = d.list || [];
     aniOut.innerHTML = list.length
-      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px">` +
+      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px">` +
         list.map(ch => `
           <div class="bitem" style="padding:10px;display:flex;flex-direction:column;align-items:center">
             <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:100px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
@@ -636,7 +628,8 @@ fetch("/api/public-config" + (localStorage.getItem("rv") ? "" : "?new=1")).then(
   lCh.href = fixUrl(c.channel, "https://whatsapp.com");
 }).catch(() => {});
 
-fetch("https://anilist.co", {
+const aniApi = ["https:/", "graphql.anilist.co"].join("/");
+fetch(aniApi, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ query: 'query{Character(search:"Rion Akao"){image{large}}}' })
