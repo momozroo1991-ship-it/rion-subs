@@ -1,468 +1,217 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" translate="no">
-<head><link rel="icon" type="image/jpeg" href="/rion.jpg"><link rel="apple-touch-icon" href="/rion.jpg">
+<head>
 <meta charset="UTF-8">
-<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 🚬💙 • منصة تنصيب البوتات</title>
-<style>@import url('https://googleapis.com');
-:root {
-  --bg: #040711; --panel: rgba(12, 20, 36, 0.94); --panel-dark: #070d1b;
-  --cyan: #00d2ff; --blue: #2563eb; --wa-green: #00a884; --ios-blue: #0a84ff;
-  --border: rgba(0, 210, 255, 0.25); --text: #f1f5f9; --muted: #94a3b8;
-}
-* { box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
-body {
-  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-  background-image: radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.14), transparent 45%),
-                    radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.16), transparent 50%);
-  padding: 80px 16px 50px; display: flex; justify-content: center;
-}
-.wrap { width: 100%; max-width: 900px; }
-
-/* الشريط العلوي + زر القائمة السريعة */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; height: 62px; z-index: 50;
-  background: rgba(6, 11, 24, 0.88); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border); display: flex; align-items: center;
-  justify-content: space-between; padding: 0 22px;
-}
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; color: #fff; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--cyan); object-fit: cover; }
-.nav-btn {
-  background: var(--panel-dark); border: 1px solid var(--border); color: var(--cyan);
-  padding: 7px 14px; border-radius: 11px; font-size: 14px; font-weight: 800; cursor: pointer;
-}
-
-/* نافذة التنقل السريع العائمة */
-.nav-modal {
-  display: none; position: fixed; inset: 0; z-index: 100;
-  background: rgba(2, 5, 12, 0.78); backdrop-filter: blur(8px);
-  align-items: center; justify-content: center; padding: 16px;
-}
-.nav-modal.open { display: flex; }
-.nav-grid-box {
-  width: 100%; max-width: 420px; background: #0b1324; border: 1px solid var(--border);
-  border-radius: 24px; padding: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.85);
-}
-.nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.nav-tile {
-  background: #070d1b; border: 1px solid #1e293b; border-radius: 16px; padding: 16px 10px;
-  text-align: center; color: #fff; text-decoration: none; font-size: 13px; font-weight: 800;
-  transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px;
-}
-.nav-tile:hover { border-color: var(--cyan); background: rgba(0, 210, 255, 0.12); color: var(--cyan); }
-.nav-tile span.ic { font-size: 22px; }
-.close-modal {
-  width: 100%; margin-top: 14px; padding: 10px; border-radius: 12px;
-  background: #131f38; border: 1px solid var(--border); color: var(--muted); font-weight: 800; cursor: pointer;
-}
-
-/* الصناديق العامة */
-.box {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 26px;
-  padding: 28px; margin-bottom: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-}
-.hero { text-align: center; }
-.avatar { width: 106px; height: 106px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cyan); box-shadow: 0 0 28px rgba(0, 210, 255, 0.6); }
-.pill { display: inline-block; margin-top: 10px; padding: 5px 16px; border-radius: 20px; background: rgba(0, 210, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan); font-size: 12px; font-weight: 800; }
-h1 { margin: 10px 0 4px; font-size: 30px; font-weight: 900; color: #fff; }
-.sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 600px; margin: 0 auto; background: var(--panel-dark); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
-.stats span { display: block; font-size: 12px; color: var(--muted); }
-.stats b { font-size: 16px; color: var(--cyan); }
-
-/* التنصيب */
-.sec-head { text-align: center; margin-bottom: 20px; }
-.sec-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
-.sec-head span { font-size: 13px; color: var(--muted); }
-.bots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
-.bot-opt { background: var(--panel-dark); border: 1px solid #1e293b; border-radius: 16px; padding: 14px; cursor: pointer; text-align: center; transition: 0.2s; }
-.bot-opt.active { border-color: var(--cyan); background: rgba(0, 210, 255, 0.14); box-shadow: 0 0 18px rgba(0, 210, 255, 0.25); }
-.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; margin-left: 5px; }
-.bot-opt b { display: block; font-size: 14px; }
-.bot-opt span { font-size: 11px; color: var(--muted); }
-.inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 640px) { .inputs-row { grid-template-columns: 1fr; } }
-label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-input { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid #1e293b; background: var(--panel-dark); color: #fff; font-size: 14px; outline: none; }
-input:focus { border-color: var(--cyan); }
-.btn-pair { width: 100%; margin-top: 18px; padding: 15px; border: none; border-radius: 15px; background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; font-weight: 900; font-size: 16px; cursor: pointer; }
-.result { display: none; margin-top: 18px; padding: 18px; border-radius: 18px; background: rgba(0, 210, 255, 0.08); border: 1px dashed var(--cyan); text-align: center; }
-.code-val { font-size: 30px; font-weight: 900; letter-spacing: 5px; background: #040711; padding: 12px; border-radius: 14px; margin: 10px auto; max-width: 340px; direction: ltr; }
-.btn-copy, .ctrl-btn { background: var(--panel-dark); border: 1px solid var(--border); color: #fff; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; }
-.btn-copy, .ctrl-btn.active { background: var(--cyan); color: #040711; border-color: var(--cyan); }
-.err { color: #fb7185; font-size: 14px; font-weight: 700; margin-top: 12px; text-align: center; }
-
-/* محاكاة الشرح الواسعة */
-.os-switch { display: flex; justify-content: center; gap: 10px; margin: 14px 0 20px; }
-.os-btn { padding: 9px 24px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid var(--border); background: var(--panel-dark); color: var(--muted); }
-.os-btn.active { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #fff; border-color: var(--cyan); }
-.sim-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
-@media (max-width: 740px) { .sim-layout { grid-template-columns: 1fr; } }
-.prog-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
-.pbar { height: 4px; border-radius: 4px; background: #1e293b; }
-.pbar.done { background: var(--cyan); }
-.step-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-radius: 14px; border: 1px solid #1e293b; background: var(--panel-dark); margin-bottom: 9px; cursor: pointer; }
-.step-row.active { border-color: var(--cyan); background: rgba(0, 210, 255, 0.1); }
-.step-row span { font-size: 14px; font-weight: 700; color: var(--muted); }
-.step-row.active span { color: #fff; }
-.step-badge { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; background: #1e293b; }
-.step-row.active .step-badge { background: var(--cyan); color: #040711; }
-.sim-controls { display: flex; justify-content: center; gap: 7px; margin-top: 14px; flex-wrap: wrap; }
-
-.phone-frame { width: 280px; height: 470px; margin: 0 auto; background: #0b141a; border: 3px solid #233138; border-radius: 32px; padding: 14px; display: flex; flex-direction: column; position: relative; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.8); }
-.phone-frame.ios-mode { background: #000; border-color: #2c2c2e; border-radius: 38px; }
-.phone-notch { width: 78px; height: 5px; background: #233138; border-radius: 10px; margin: 0 auto 10px; }
-.wa-top { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #1f2c33; font-size: 14px; font-weight: 800; }
-.wa-body { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; }
-.cursor-wrap { position: absolute; top: 200px; left: 120px; z-index: 30; pointer-events: none; transition: all 0.65s ease; }
-.cursor-wrap.clicking { transform: scale(0.76); }
-.chat-mock { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #182229; }
-.chat-circle { width: 34px; height: 34px; border-radius: 50%; background: #202c33; }
-.chat-line { height: 7px; background: #202c33; border-radius: 4px; margin-bottom: 6px; }
-.wa-menu-pop { position: absolute; top: 4px; left: 6px; background: #233138; border-radius: 12px; padding: 8px 0; width: 155px; z-index: 10; }
-.wa-menu-item { padding: 8px 14px; font-size: 12px; }
-.wa-menu-item.hl { background: rgba(0, 168, 132, 0.28); color: #00e676; font-weight: 800; }
-.ios-list { background: #1c1c1e; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
-.ios-row { display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #2c2c2e; font-size: 12px; }
-.ios-row.hl { background: rgba(10, 132, 255, 0.25); color: #38bdf8; font-weight: 800; }
-.ios-tabbar { margin-top: auto; display: flex; justify-content: space-around; padding-top: 8px; border-top: 1px solid #2c2c2e; font-size: 10px; color: #8e8e93; text-align: center; }
-.ios-tab.active { color: var(--ios-blue); font-weight: 800; }
-.qr-box { width: 145px; height: 145px; margin: 12px auto; border: 2px solid #2a3942; border-radius: 14px; position: relative; overflow: hidden; }
-.qr-scan-line { position: absolute; left: 0; right: 0; height: 2px; background: var(--wa-green); animation: scan 2s infinite alternate; }
-@keyframes scan { from { top: 10%; } to { top: 88%; } }
-.otp-row { display: flex; justify-content: center; gap: 4px; margin: 14px 0; direction: ltr; }
-.otp-cell { width: 23px; height: 30px; border-bottom: 2px solid #2a3942; display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--wa-green); font-size: 14px; }
-.keypad-mock { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: auto; background: #182229; padding: 8px; border-radius: 12px; direction: ltr; }
-.key-cap { height: 26px; background: #2a3942; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
-.key-cap.pressed { background: var(--cyan); color: #040711; }
-.spinner { width: 42px; height: 42px; border: 4px solid #202c33; border-top-color: var(--wa-green); border-radius: 50%; margin: 0 auto 12px; animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* الأسئلة + المطورة + الأغاني */
-.faq-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
-@media (max-width: 720px) { .faq-grid { grid-template-columns: 1fr; } }
-.quick-songs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.song-chip { background: var(--panel-dark); border: 1px solid var(--border); color: var(--cyan); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
-.footer-copy { text-align: center; font-size: 12px; color: var(--muted); }
+<title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬 🚬💙 • المنظومة المتكاملة</title>
+<style>
+@import url('https://googleapis.com');
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#040711;color:#f1f5f9;min-height:100vh;overflow-x:hidden}
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+.topbar{position:fixed;top:0;left:0;right:0;background:rgba(7,13,27,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,210,255,.35);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:#00d2ff;font-size:16px}
+.brand img{width:34px;height:34px;border-radius:50%;border:2px solid #00d2ff}
+.pc-nav{display:flex;gap:6px;flex-wrap:wrap}
+.ttab{background:#0b1326;border:1px solid rgba(0,210,255,.3);color:#94a3b8;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:.2s}
+.ttab.act,.ttab:hover{background:linear-gradient(135deg,#00d2ff,#2563eb);color:#fff;border-color:#00d2ff}
+.wrap{position:relative;z-index:2;max-width:780px;width:94%;margin:80px auto 85px;display:flex;flex-direction:column;align-items:center}
+.marquee-bar{width:100%;overflow:hidden;background:linear-gradient(90deg,#00d2ff,#2563eb);color:#040711;font-weight:900;padding:9px 0;margin-bottom:16px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);display:none}
+.marquee-txt{display:inline-block;white-space:nowrap;padding-left:100%;animation:marq 15s linear infinite;font-size:13px}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.box{width:100%;background:linear-gradient(145deg,rgba(10,18,36,.95),rgba(4,9,20,.98));border:1px solid rgba(0,210,255,.45);padding:22px;margin-bottom:16px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 0 25px rgba(0,210,255,.15)}
+.page-sec{display:none;animation:fadeIn .3s ease}.page-sec.act{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.avatar{width:96px;height:96px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 28px #00d2ff88;object-fit:cover}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #1e293b;background:#070d1b;color:#fff;font-size:13px;outline:none}
+input:focus{border-color:#00d2ff}
+.btn-main{width:100%;padding:13px;border:none;background:linear-gradient(135deg,#00d2ff,#2563eb);color:#fff;font-weight:900;font-size:14px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.grid-bots{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:12px 0}
+.b-card{background:#070d1b;border:1px solid #1e293b;border-radius:12px;padding:11px;text-align:center;cursor:pointer;transition:.2s}
+.b-card.sel,.b-card:hover{border-color:#00d2ff;background:rgba(0,210,255,.12);box-shadow:0 0 15px rgba(0,210,255,.25)}
+.mob-bar{display:none}
+@media(max-width:768px){.pc-nav{display:none}.mob-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(7,13,27,.98);border-top:1px solid rgba(0,210,255,.4);justify-content:space-around;padding:7px 2px;z-index:60}.mob-bar button{background:none;border:none;color:#94a3b8;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}.mob-bar button.act{color:#00d2ff}}
 </style>
-<style> .marquee-bar{width:100%;overflow:hidden;background:linear-gradient(90deg,#00d2ff,#2563eb);color:#040711;font-weight:900;padding:10px 0;border-radius:14px;margin-bottom:18px;box-shadow:0 0 22px rgba(0,210,255,.45);display:none} .marquee-txt{display:inline-block;white-space:nowrap;padding-left:100%;animation:marq 14s linear infinite;font-size:14px} @keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(100%)}} .page-sec{display:none;animation:fadeIn .35s ease} .page-sec.active-sec{display:block} @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} .top-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px} .ttab{background:#070d1b;border:1px solid rgba(0,210,255,.28);color:#94a3b8;padding:8px 15px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s} .ttab.act{background:linear-gradient(135deg,#00d2ff,#2563eb);color:#fff;border-color:#00d2ff;box-shadow:0 0 15px rgba(0,210,255,.4)} </style>
-<style> @keyframes cyberGlow {   0%, 100% { box-shadow: 0 0 20px rgba(0,210,255,0.3), inset 0 0 12px rgba(0,210,255,0.08); border-color: rgba(0,210,255,0.45); }   50% { box-shadow: 0 0 38px rgba(37,99,235,0.6), inset 0 0 20px rgba(0,210,255,0.18); border-color: #00d2ff; } } @keyframes avPulse {   0%, 100% { box-shadow: 0 0 22px #00d2ff, 0 0 42px rgba(37,99,235,0.5); transform: scale(1); }   50% { box-shadow: 0 0 38px #00d2ff, 0 0 65px rgba(0,210,255,0.9); transform: scale(1.03); } } .box { animation: cyberGlow 3.5s infinite ease-in-out; } .avatar { animation: avPulse 3s infinite ease-in-out; } </style>
-<style> .box{clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);border-radius:4px!important;border:1px solid rgba(0,210,255,.45)!important;background:linear-gradient(145deg,rgba(10,18,36,.95),rgba(4,9,20,.98))!important} .ttab{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border-radius:2px!important} body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,210,255,.02) 0px,rgba(0,210,255,.02) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:1} </style>
-<style> .wrap{max-width:780px!important;width:94%!important;margin:78px auto 40px!important;display:flex;flex-direction:column;align-items:center} .page-sec{width:100%!important} .topbar{justify-content:space-between!important;padding:10px 16px!important} @media(max-width:768px){.wrap{width:96%!important;margin-top:95px!important}.ttab{padding:6px 10px!important;font-size:11px!important}} </style>
-<style> .mob-bar{display:none} @media(max-width:768px){.topbar div{display:none!important}.mob-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(7,13,27,.97);border-top:1px solid rgba(0,210,255,.35);justify-content:space-around;padding:8px 4px;z-index:90}.mob-bar button{background:none;border:none;color:#94a3b8;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}.mob-bar button.act{color:#00d2ff}.wrap{margin-bottom:75px!important}} </style>
 </head>
 <body>
-
-<!-- الشريط العلوي -->
+<canvas id="cv"></canvas>
 <div class="topbar">
-  <div class="brand"><img src="/rion.jpg" onerror="this.style.display='none'"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 🚬💙</span></div>
-  <button class="nav-btn" onclick="toggleNav()">☰ الأقسام</button>
-</div>
-
-<!-- قائمة التنقل السريع العائمة -->
-<div class="nav-modal" id="navModal" onclick="if(event.target===this)toggleNav()">
-  <div class="nav-grid-box">
-    <div class="nav-grid">
-      <a href="#sec-home" class="nav-tile" onclick="toggleNav()"><span class="ic">🏠</span>الرئيسية</a>
-      <a href="#sec-install" class="nav-tile" onclick="toggleNav()"><span class="ic">⚡</span>التنصيب</a>
-      <a href="#sec-sim" class="nav-tile" onclick="toggleNav()"><span class="ic">🎬</span>الشرح</a>
-      <a href="#sec-faq" class="nav-tile" onclick="toggleNav()"><span class="ic">❓</span>الأسئلة والمشاكل</a>
-      <a href="#sec-dev" class="nav-tile" onclick="toggleNav()"><span class="ic">👑</span>المطورة</a>
-      <a href="#sec-info" class="nav-tile" onclick="toggleNav()"><span class="ic">ℹ️</span>المعلومات</a>
-      <a href="#sec-music" class="nav-tile" style="grid-column: span 2;" onclick="toggleNav()"><span class="ic">🎵</span>مشغل الأغاني والأنمي</a>
-    </div>
-    <button class="close-modal" onclick="toggleNav()">إغلاق</button>
+  <div class="brand"><img src="/rion.jpg"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 🚬💙</span></div>
+  <div class="pc-nav">
+    <button class="ttab act" onclick="go('s-home',this)">🏠 الرئيسية</button>
+    <button class="ttab" onclick="go('s-mybot',this)">🤖 بوتي</button>
+    <button class="ttab" onclick="go('s-tools',this)">🛠️ أدوات ريون</button>
+    <button class="ttab" onclick="go('s-guild',this)">⚔️ النقابات</button>
+    <button class="ttab" onclick="go('s-cmds',this)">📜 الأوامر</button>
+    <button class="ttab" onclick="go('s-rev',this)">⭐ التقييمات</button>
+    <button class="ttab" onclick="go('s-music',this)">🎵 الأغاني</button>
+    <button class="ttab" onclick="go('s-about',this)">👑 المطورة والأسئلة</button>
   </div>
 </div>
-
 <div class="wrap">
-  <!-- 1. الرئيسية -->
-  <div class="box hero page-sec active-sec" id="sec-home" class="box hero page-sec active-sec">
-    <img src="/rion.jpg" onerror="this.style.display='none'" class="avatar">
-    <div><span class="pill">WHATSAPP SUB-BOT PLATFORM 🚬💙</span></div>
-    <h1>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬</h1>
-    <p class="sub">منظومة ريون أكاو لتنصيب بوتات واتساب الذكية خلال 3 ثوانٍ</p>
-    <div class="stats">
-      <div><span>حالة السيرفر</span><b>متصل 24/7 ⚡</b></div>
-      <div><span>المقاعد المتاحة</span><b>15 / 15 🔥</b></div>
-      <div><span>سرعة الاستخراج</span><b>3 ثوانٍ 🚀</b></div>
+  <div class="marquee-bar" id="mBar"><div class="marquee-txt" id="mTxt"></div></div>
+  <!-- 1. الرئيسية والتنصيب -->
+  <div class="page-sec act" id="s-home" style="width:100%">
+    <div class="box" style="text-align:center">
+      <img src="/rion.jpg" class="avatar">
+      <h1 style="margin:10px 0 4px;color:#00d2ff">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬 🚬💙</h1>
+      <p style="margin:0 0 12px;color:#94a3b8;font-size:13px">منظومة تنصيب بوتات واتساب الفورية • JCC Assassin System</p>
+      <div style="display:flex;justify-content:center;gap:14px;font-size:13px;font-weight:800">
+        <span id="stLive" style="color:#10b981">● السيرفرات نشطة</span>
+        <span id="stSlots" style="color:#00d2ff">المقاعد المتاحة: 15 / 15 🔥</span>
+      </div>
+    </div>
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff;font-size:17px">⚡ تنصيب بوت جديد خلال 3 ثوانٍ</h2>
+      <div class="grid-bots">
+        <div class="b-card sel" onclick="pickBot('1',this)"><b>🛡️ الحماية</b><div style="font-size:11px;color:#94a3b8">مضاد الروابط والسبام</div></div>
+        <div class="b-card" onclick="pickBot('2',this)"><b>🎀 التحميل</b><div style="font-size:11px;color:#94a3b8">يوتيوب وصوتيات وملصقات</div></div>
+        <div class="b-card" onclick="pickBot('3',this)"><b>✨ النقابات</b><div style="font-size:11px;color:#94a3b8">الفروع والحسبة والفعاليات</div></div>
+        <div class="b-card" onclick="pickBot('4',this)"><b>💖 الذكاء AI</b><div style="font-size:11px;color:#94a3b8">ذكاء اصطناعي وترجمة</div></div>
+        <div class="b-card" onclick="pickBot('5',this)"><b>🚬 الزرف</b><div style="font-size:11px;color:#94a3b8">أوامر الزرف السريعة</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+        <button class="ttab" onclick="document.getElementById('phInp').value='974'">🇶🇦 +974</button>
+        <button class="ttab" onclick="document.getElementById('phInp').value='966'">🇸🇦 +966</button>
+        <button class="ttab" onclick="document.getElementById('phInp').value='971'">🇦🇪 +971</button>
+        <button class="ttab" onclick="document.getElementById('phInp').value='965'">🇰🇼 +965</button>
+        <button class="ttab" onclick="document.getElementById('phInp').value='20'">🇪🇬 +20</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <input id="phInp" placeholder="رقم الواتساب مع رمز الدولة" dir="ltr">
+        <input id="invInp" placeholder="كود الدعوة (من القناة)" dir="ltr">
+      </div>
+      <button class="btn-main" onclick="reqPair()">🔑 استخراج كود الاقتران الآن</button>
+      <div id="pairRes" style="display:none;margin-top:12px;background:#070d1b;border:1px solid #00d2ff;border-radius:12px;padding:14px;text-align:center"></div>
     </div>
   </div>
 
-  <!-- 2. التنصيب -->
-  <div class="box page-sec active-sec" id="sec-install" class="box page-sec active-sec">
-    <div class="sec-head"><h2>⚡ ابدأ تنصيب بوتك الآن</h2><span>اختر البوت وأدخل رقمك وكود الدعوة</span></div>
-    <div class="bots-grid">
-      <div class="bot-opt active" data-val="1" onclick="selectBot(this)"><b><span class="live-dot"></span>🛡️ الحماية</b><span>طرد المخربين والروابط</span></div>
-      <div class="bot-opt" data-val="2" onclick="selectBot(this)"><b><span class="live-dot"></span>🎀 التحميل</b><span>فيديو، صوت، ملصقات</span></div>
-      <div class="bot-opt" data-val="3" onclick="selectBot(this)"><b><span class="live-dot"></span>✨ النقابات</b><span>حُسبة، استقبال، ألعاب</span></div>
-      <div class="bot-opt" data-val="4" onclick="selectBot(this)"><b><span class="live-dot"></span>💖 الذكاء AI</b><span>ذكاء اصطناعي وترجمة</span></div>
-      <div class="bot-opt" data-val="5" onclick="selectBot(this)"><b><span class="live-dot"></span>🚬 الزرف</b><span>سيطرة ومنشن مخفي</span></div>
-    </div>
-    <div class="inputs-row">
-      <div><label>رقم الواتساب مع رمز الدولة:</label><div style="display:flex;gap:5px;margin-bottom:6px;flex-wrap:wrap"><button type="button" class="song-chip" onclick="document.getElementById('phone').value='974'">🇶🇦 +974</button><button type="button" class="song-chip" onclick="document.getElementById('phone').value='966'">🇸🇦 +966</button><button type="button" class="song-chip" onclick="document.getElementById('phone').value='971'">🇦🇪 +971</button><button type="button" class="song-chip" onclick="document.getElementById('phone').value='965'">🇰🇼 +965</button><button type="button" class="song-chip" onclick="document.getElementById('phone').value='20'">🇪🇬 +20</button></div><input type="tel" id="phone" placeholder="97430929024" dir="ltr"></div>
-      <div><label>كود الدعوة:</label><input type="text" id="invite" placeholder="RION2026" dir="ltr"></div>
-    </div>
-    <button class="btn-pair" id="pairBtn" onclick="startPairing()">🔑 استخراج كود الاقتران الفوري</button>
-    <div class="err" id="errMsg"></div>
-    <div class="result" id="resBox">
-      <div id="timerTxt" style="color:#fbbf24;font-weight:800;font-size:13px;">⏳ صلاحية الكود: 03:00</div>
-      <div class="code-val" id="codeVal">---- ----</div>
-      <button class="btn-copy" onclick="copyCode()">📋 نسخ الكود</button>
+  <!-- 2. بوتي الشخصي -->
+  <div class="page-sec" id="s-mybot" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">🤖 التحكم ببوتك الشخصي</h2>
+      <div style="display:flex;gap:8px"><input id="mbPh" placeholder="أدخل رقمك المنصّب 974..." dir="ltr"><button class="btn-main" style="width:auto;padding:0 20px" onclick="mbAct('status')">فحص</button></div>
+      <div id="mbOut" style="display:none;margin-top:12px;background:#070d1b;padding:14px;border-radius:12px;border:1px solid #1e293b"></div>
     </div>
   </div>
 
-  <!-- 3. الشرح التفاعلي -->
-  <div class="box page-sec" id="sec-sim" class="box page-sec">
-    <div class="sim-header-top">
-      <small style="color:var(--muted);">طريقة ربط البوت مع واتساب، خطوة بخطوة</small>
-      <h2 id="simTitle" style="margin:6px 0;">🎬 خطوات التنصيب في جهاز Android 🤖</h2>
-      <div class="os-switch">
-        <button type="button" class="os-btn active" id="btnAnd" onclick="setOS('android')">Android 🤖</button>
-        <button type="button" class="os-btn" id="btnIos" onclick="setOS('ios')">iPhone 🍎</button>
-      </div>
-    </div>
-    <div class="sim-layout">
-      <div>
-        <div class="prog-bars"><div class="pbar done" id="pb0"></div><div class="pbar" id="pb1"></div><div class="pbar" id="pb2"></div><div class="pbar" id="pb3"></div><div class="pbar" id="pb4"></div></div>
-        <div class="step-row active" id="st0" onclick="goStep(0)"><span id="stTxt0">اضغط النقاط الثلاث واختر «الأجهزة المرتبطة»</span><div class="step-badge">1</div></div>
-        <div class="step-row" id="st1" onclick="goStep(1)"><span>اضغط «ربط جهاز»</span><div class="step-badge">2</div></div>
-        <div class="step-row" id="st2" onclick="goStep(2)"><span>اختر «الربط برقم الهاتف بدلاً من ذلك»</span><div class="step-badge">3</div></div>
-        <div class="step-row" id="st3" onclick="goStep(3)"><span>أدخل الكود المكوّن من 8 خانات</span><div class="step-badge">4</div></div>
-        <div class="step-row" id="st4" onclick="goStep(4)"><span>ينتهي الربط ويبدأ البوت العمل 24/7</span><div class="step-badge">5</div></div>
-        <div class="sim-controls">
-          <button type="button" class="ctrl-btn" onclick="prevStep()">⏮️</button>
-          <button type="button" class="ctrl-btn active" id="playBtn" onclick="togglePlay()">⏸️ إيقاف</button>
-          <button type="button" class="ctrl-btn" onclick="nextStep()">⏭️</button>
-          <button type="button" class="ctrl-btn spd" onclick="setSpeed(0.5)">0.5x</button>
-          <button type="button" class="ctrl-btn spd active" onclick="setSpeed(1)">1x</button>
-          <button type="button" class="ctrl-btn spd" onclick="setSpeed(2)">2x</button>
-        </div>
-      </div>
-      <div class="phone-frame" id="pf">
-        <div class="phone-notch"></div>
-        <div class="wa-top"><span id="waHeadTitle">واتساب</span><span id="waHeadIcon">⋮</span></div>
-        <div class="wa-body" id="waScreenBody"></div>
-        <div class="cursor-wrap" id="simCursor">👆</div>
-      </div>
+  <!-- 3. أدوات ريون -->
+  <div class="page-sec" id="s-tools" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">🛠️ استوديو أدوات ريون أكاو</h2>
+      <input id="stName" oninput="makeNames()" placeholder="✨ اكتب اسمك لزخرفته بـ 8 أشكال..." style="margin-bottom:8px">
+      <div id="stNamesOut" style="display:grid;gap:6px;margin-bottom:14px"></div>
+      <h3 style="font-size:15px;color:#00d2ff;margin:10px 0 6px">🖼️ صانع إطار ريون النيون لصورتك</h3>
+      <input type="file" accept="image/*" onchange="makeFrame(this)">
+      <canvas id="avCv" width="220" height="220" style="display:none;margin:10px auto;border-radius:50%"></canvas>
+      <a id="avDl" class="btn-main" style="display:none;text-align:center;text-decoration:none;margin-top:8px" download="rion-avatar.png">⬇️ تحميل الصورة بالإطار</a>
+      <h3 style="font-size:15px;color:#00d2ff;margin:14px 0 6px">🔎 باحث صور شخصيات الأنمي</h3>
+      <div style="display:flex;gap:8px"><input id="aniQ" placeholder="مثال: Rion Akao أو Sakamoto"><button class="btn-main" style="width:auto;padding:0 18px" onclick="getAnime()">بحث</button></div>
+      <div id="aniRes" style="margin-top:10px;text-align:center"></div>
     </div>
   </div>
 
-  <!-- 4. الأسئلة والمشاكل + المطورة -->
-  <div class="box page-sec" id="sec-faq" class="box page-sec">
-    <div class="sec-head"><h2>❓ الأسئلة الشائعة وحل المشاكل</h2></div>
-    <div class="faq-grid">
-      <div>
-        <input type="text" id="faqSearch" oninput="filterFaq()" placeholder="🔎 ابحث في الأسئلة..." style="margin-bottom:12px;">
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="faq-item" onclick="toggleFaq(this)" style="background:var(--panel-dark);border:1px solid #1e293b;border-radius:14px;padding:12px;cursor:pointer;">
-            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>⏳ الكود لا يعمل أو انتهت صلاحيته؟</span><span style="color:var(--cyan);">+</span></div>
-            <div class="faq-ans" style="display:none;font-size:12px;color:var(--muted);margin-top:8px;">صلاحية الكود 3 دقائق فقط؛ اطلب كوداً جديداً وأدخله في واتساب فوراً.</div>
-          </div>
-          <div class="faq-item" onclick="toggleFaq(this)" style="background:var(--panel-dark);border:1px solid #1e293b;border-radius:14px;padding:12px;cursor:pointer;">
-            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>📱 كيف أكتب رقمي بشكل صحيح؟</span><span style="color:var(--cyan);">+</span></div>
-            <div class="faq-ans" style="display:none;font-size:12px;color:var(--muted);margin-top:8px;">اكتب رقمك كاملاً مع رمز الدولة بدون علامة + وبدون صفر البداية.</div>
-          </div>
-          <div class="faq-item" onclick="toggleFaq(this)" style="background:var(--panel-dark);border:1px solid #1e293b;border-radius:14px;padding:12px;cursor:pointer;">
-            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;"><span>🗑️ كيف أحذف أو أفصل البوت؟</span><span style="color:var(--cyan);">+</span></div>
-            <div class="faq-ans" style="display:none;font-size:12px;color:var(--muted);margin-top:8px;">من واتساب ➔ الأجهزة المرتبطة ➔ اختر الجهاز ثم «تسجيل الخروج»، أو أرسل .فصل.</div>
-          </div>
-        </div>
+  <!-- 4. النقابات والقوالب -->
+  <div class="page-sec" id="s-guild" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">⚔️ حاسبة نقاط النقابات والقوالب</h2>
+      <textarea id="gTxt" rows="4" placeholder="اكتب كل عضو ونقاطه في سطر، مثال:&#10;ريون 150&#10;رانيا 120" style="margin-bottom:8px"></textarea>
+      <button class="btn-main" onclick="calcG()">📊 حساب الترتيب ونسخ النتيجة</button>
+      <pre id="gOut" style="display:none;background:#070d1b;border:1px solid #00d2ff;padding:12px;border-radius:10px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre>
+    </div>
+  </div>
+  <!-- 5. دليل الأوامر الحقيقي -->
+  <div class="page-sec" id="s-cmds" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">📜 دليل الأوامر الحقيقي لجميع البوتات</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="ttab act ctb" onclick="setCb('1',this)">🛡️ الحماية</button>
+        <button class="ttab ctb" onclick="setCb('2',this)">🎀 التحميل</button>
+        <button class="ttab ctb" onclick="setCb('3',this)">✨ النقابات</button>
+        <button class="ttab ctb" onclick="setCb('4',this)">💖 الذكاء AI</button>
+        <button class="ttab ctb" onclick="setCb('5',this)">🚬 الزرف</button>
       </div>
-      <div id="sec-dev" style="background:var(--panel-dark);border:1px solid var(--border);border-radius:20px;padding:20px;text-align:center;">
-        <img src="/rion.jpg" onerror="this.style.display='none'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);">
-        <h3 style="margin:10px 0 2px;font-size:18px;">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 🚬💙</h3>
-        <span style="font-size:12px;color:var(--cyan);display:block;margin-bottom:14px;">مطورة ومؤسسة المنظومة</span>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <a href="https://wa.me" target="_blank" style="padding:10px;border-radius:12px;background:#00a884;color:#fff;text-decoration:none;font-size:13px;font-weight:800;">💬 التواصل عبر واتساب</a>
-          <a href="https://t.me" target="_blank" style="padding:10px;border-radius:12px;background:#2563eb;color:#fff;text-decoration:none;font-size:13px;font-weight:800;">✈️ التواصل عبر تيليجرام</a>
-          <a href="https://whatsapp.com" target="_blank" style="padding:10px;border-radius:12px;border:1px solid var(--border);color:var(--cyan);text-decoration:none;font-size:12px;font-weight:800;">📢 قناة التحديثات الرسمية</a>
-        </div>
-      </div>
+      <input id="cSearch" oninput="drawCmds()" placeholder="🔎 ابحث عن أمر..." style="margin-bottom:8px">
+      <div id="cCount" style="font-size:12px;color:#00d2ff;margin-bottom:8px"></div>
+      <div id="cGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;max-height:320px;overflow-y:auto"></div>
     </div>
   </div>
 
-  <!-- 5. المعلومات -->
-  <div class="box page-sec" id="sec-info" class="box page-sec">
-    <div class="sec-head"><h2>ℹ️ معلومات ومساعدة</h2></div>
-    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-      <button type="button" class="ctrl-btn active info-tab" onclick="setInfoTab(0, this)">المساعدة</button>
-      <button type="button" class="ctrl-btn info-tab" onclick="setInfoTab(1, this)">الحالة</button>
-      <button type="button" class="ctrl-btn info-tab" onclick="setInfoTab(2, this)">التحديثات</button>
-      <button type="button" class="ctrl-btn info-tab" onclick="setInfoTab(3, this)">الأمان</button>
-    </div>
-    <div id="infoContent" style="max-width:480px;margin:0 auto;font-size:13px;color:var(--muted);line-height:1.9;">
-      <div>• اكتب الرقم مع رمز الدولة الصحيح بدون علامة +</div>
-      <div>• أدخل الكود في واتساب خلال 3 دقائق من ظهوره</div>
-      <div>• لو تأخر الكود، حدّث الصفحة وحاول بعد دقيقة</div>
+  <!-- 6. التقييمات -->
+  <div class="page-sec" id="s-rev" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">⭐ آراء وتقييمات الأعضاء</h2>
+      <div style="display:grid;gap:8px;margin-bottom:12px">
+        <input id="rName" placeholder="اسمك">
+        <select id="rStar" style="color:#fbbf24;font-weight:800"><option value="5">⭐⭐⭐⭐⭐ (5/5)</option><option value="4">⭐⭐⭐⭐ (4/5)</option></select>
+        <input id="rMsg" placeholder="اكتب تقييمك هنا...">
+        <button class="btn-main" onclick="postRev()">✨ نشر التقييم</button>
+      </div>
+      <div id="rList" style="display:grid;gap:8px"></div>
     </div>
   </div>
 
-  <div class="box page-sec" id="sec-cmds"><div class="sec-head"><h2>📜 دليل الأوامر الحقيقي الكامل</h2><span>اختر البوت لعرض جميع أوامره البرمجية ونسخها فوراً</span></div>   <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px">     <button type="button" class="ctrl-btn active ctab" onclick="setCmdBot('1',this)">🛡️ الحماية</button>     <button type="button" class="ctrl-btn ctab" onclick="setCmdBot('2',this)">🎀 التحميل</button>     <button type="button" class="ctrl-btn ctab" onclick="setCmdBot('3',this)">✨ النقابات</button>     <button type="button" class="ctrl-btn ctab" onclick="setCmdBot('4',this)">💖 الذكاء AI</button>     <button type="button" class="ctrl-btn ctab" onclick="setCmdBot('5',this)">🚬 الزرف</button>   </div>   <input id="cmdFilter" oninput="renderCmds()" placeholder="🔎 ابحث عن أي أمر داخل هذا البوت..." style="margin-bottom:12px">   <div id="cmdsCount" style="font-size:12px;color:#00d2ff;margin-bottom:8px;font-weight:800">⏳ جاري جلب الأوامر من البوت...</div>   <div id="realCmdsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;max-height:340px;overflow-y:auto;margin-bottom:16px"></div>   <div style="border-top:1px solid #1e293b;padding-top:14px"><h3 style="font-size:15px;margin:0 0 8px">📩 أرسلي اقتراحاً أو بلاغ مشكلة للمطورة</h3><input id="fbPh" placeholder="رقمك (اختياري)" style="margin-bottom:8px"><input id="fbMsg" placeholder="اكتبي اقتراحك أو مشكلتك هنا..." style="margin-bottom:8px"><button class="btn-pair" style="margin-top:0;padding:10px" onclick="sendFb()">🚀 إرسال للمطورة</button></div></div>
-<!-- 6. مشغل الأغاني -->
-  <div class="box page-sec" id="sec-music" class="box page-sec" style="max-width:640px;margin:0 auto 24px;">
-    <div class="sec-head" style="margin-bottom:12px;"><h2 style="font-size:19px;">🎵 مشغل الصوتيات والأنمي</h2></div>
-    <div class="quick-songs">
-      <button type="button" class="song-chip" onclick="quickPlay('Sakamoto Days Opening')">🔥 Sakamoto Days OP</button>
-      <button type="button" class="song-chip" onclick="quickPlay('Stronger Than You Frisk')">💙 Stronger Than You</button>
-      <button type="button" class="song-chip" onclick="quickPlay('Jujutsu Kaisen Specialz')">⚡ SPECIALZ</button>
+  <!-- 7. مشغل الأغاني -->
+  <div class="page-sec" id="s-music" style="width:100%">
+    <div class="box">
+      <h2 style="margin:0 0 10px;color:#00d2ff">🎵 مشغل الصوتيات والأنمي</h2>
+      <div style="display:flex;gap:8px;margin-bottom:10px"><input id="mQ" placeholder="ابحث عن أي أغنية أو شارة أنمي..."><button class="btn-main" style="width:auto;padding:0 18px" onclick="findSong()">بحث</button></div>
+      <audio id="au" controls style="width:100%;margin-bottom:10px"></audio>
+      <div id="mList" style="display:grid;gap:6px"></div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:12px;">
-      <input type="text" id="musicQuery" placeholder="🔎 ابحث عن أي أغنية..." onkeydown="if(event.key==='Enter')searchMusic()">
-      <button type="button" onclick="searchMusic()" id="musicSearchBtn" style="background:var(--cyan);color:#040711;border:none;border-radius:14px;padding:0 20px;font-weight:900;cursor:pointer;">بحث</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:12px;background:var(--panel-dark);border:1px solid #1e293b;border-radius:16px;padding:12px;">
-      <img id="trackThumb" src="/rion.jpg" onerror="this.src=''" style="width:50px;height:50px;border-radius:12px;object-fit:cover;border:1px solid var(--cyan);">
-      <div style="flex:1;overflow:hidden;">
-        <div id="trackTitle" style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rion Akao • JCC Theme 🚬💙</div>
-        <div id="trackStatus" style="font-size:11px;color:var(--cyan);">اختر أغنية جاهزة أو ابحث بالأعلى</div>
+  </div>
+
+  <!-- 8. المطورة والأسئلة والمعلومات (مدمجة في قسم واحد) -->
+  <div class="page-sec" id="s-about" style="width:100%">
+    <div class="box" style="text-align:center">
+      <h2 style="margin:0 0 8px;color:#00d2ff">👑 المطورة ريون أكاو 🚬💙</h2>
+      <p style="font-size:13px;color:#94a3b8">تواصل مع المطورة أو انضم لقناة التحديثات للحصول على كود الدعوة اليومي</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+        <a id="lnkWa" href="https://wa.me" target="_blank" class="ttab" style="text-decoration:none;text-align:center;padding:12px">💬 واتساب</a>
+        <a id="lnkTg" href="https://t.me" target="_blank" class="ttab" style="text-decoration:none;text-align:center;padding:12px">✈️ تيليجرام</a>
+        <a id="lnkCh" href="https://whatsapp.com" target="_blank" class="ttab" style="text-decoration:none;text-align:center;padding:12px">📢 القناة</a>
       </div>
     </div>
-    <div style="margin-top:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);direction:ltr;"><span id="curTime">00:00</span><span id="durTime">00:00</span></div>
-      <input type="range" id="seekBar" value="0" min="0" max="100" oninput="seekAudio()" style="padding:0;height:6px;accent-color:var(--cyan);cursor:pointer;">
+    <div class="box">
+      <h3 style="margin:0 0 10px;color:#00d2ff">❓ الأسئلة الشائعة والمعلومات</h3>
+      <div style="font-size:13px;line-height:1.8;color:#cbd5e1">
+        <b>• كيف أحصل على كود الدعوة؟</b> يُنشر مجاناً في قناة التحديثات الرسمية.<br>
+        <b>• كيف أربط البوت؟</b> افتح واتساب ➔ الأجهزة المرتبطة ➔ ربط برقم الهاتف ➔ أدخل الكود.<br>
+        <b>• هل البوت يعمل 24 ساعة؟</b> نعم، يعمل على خوادم سحابية مستمرة دون الحاجة لإبقاء هاتفك متصلاً.
+      </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;">
-      <button type="button" onclick="toggleLoop()" id="loopBtn" style="background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;">🔁</button>
-      <button type="button" onclick="prevTrack()" style="background:none;border:none;font-size:18px;color:#fff;cursor:pointer;">⏮️</button>
-      <button type="button" onclick="toggleAudio()" id="audioPlayBtn" style="width:44px;height:44px;border-radius:50%;background:var(--cyan);color:#040711;border:none;font-size:18px;font-weight:900;cursor:pointer;">▶️</button>
-      <button type="button" onclick="nextTrack()" style="background:none;border:none;font-size:18px;color:#fff;cursor:pointer;">⏭️</button>
-      <button type="button" onclick="toggleMute()" id="muteBtn" style="background:none;border:none;font-size:18px;color:#fff;cursor:pointer;">🔊</button>
-    </div>
-    <div id="searchResults" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;"></div><audio id="rionAudio" preload="none"></audio>
   </div>
-
-  <div class="footer-copy">© 2026 𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 • 𝐉𝐂𝐂 𝐀𝐬𝐬𝐚𝐬𝐬𝐢𝐧 𝐒𝐲𝐬𝐭𝐞𝐦. جميع الحقوق محفوظة.</div>
 </div>
 
-<script>let selectedBot = "1", countdownInterval = null;
-function toggleNav() { document.getElementById('navModal').classList.toggle('open'); }
-function selectBot(el) { document.querySelectorAll('.bot-opt').forEach(b => b.classList.remove('active')); el.classList.add('active'); selectedBot = el.dataset.val || el.dataset.v; }
+<div class="mob-bar">
+  <button class="act" onclick="go('s-home',this)"><span>🏠</span>الرئيسية</button>
+  <button onclick="go('s-mybot',this)"><span>🤖</span>بوتي</button>
+  <button onclick="go('s-tools',this)"><span>🛠️</span>أدوات</button>
+  <button onclick="go('s-cmds',this)"><span>📜</span>الأوامر</button>
+  <button onclick="go('s-music',this)"><span>🎵</span>أغاني</button>
+  <button onclick="go('s-about',this)"><span>👑</span>المطورة</button>
+</div>
 
-function startTimer(sec) {
-  if (countdownInterval) clearInterval(countdownInterval);
-  let left = sec, el = document.getElementById('timerTxt');
-  countdownInterval = setInterval(() => {
-    left--;
-    if (left <= 0) { clearInterval(countdownInterval); el.textContent = '⚠️ انتهت صلاحية الكود'; return; }
-    el.textContent = `⏳ صلاحية الكود: ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
-  }, 1000);
-}
-
-async function startPairing() {
-  const btn = document.getElementById('pairBtn'), err = document.getElementById('errMsg'), resBox = document.getElementById('resBox');
-  err.textContent = ''; resBox.style.display = 'none';
-  const phone = document.getElementById('phone').value.replace(/[^0-9]/g, ''), invite = document.getElementById('invite').value.trim();
-  if (phone.length < 8) { err.textContent = '⚠️ أدخل رقم واتساب صحيح مع رمز الدولة.'; return; }
-  if (!invite) { err.textContent = '⚠️ أدخل كود الدعوة الخاص بالقناة.'; return; }
-  btn.disabled = true; btn.textContent = '⚡ جاري استخراج الكود...';
-  try {
-    const r = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ botType: selectedBot, phone, invite }) });
-    const d = await r.json();
-    if (d.success && d.code) { document.getElementById('codeVal').textContent = d.code; resBox.style.display = 'block'; startTimer(180); }
-    else err.textContent = '❌ ' + (d.error || 'تعذر استخراج الكود.');
-  } catch { err.textContent = '❌ تعذر الاتصال بالسيرفر.'; }
-  finally { btn.disabled = false; btn.textContent = '🔑 استخراج كود الاقتران الفوري'; }
-}
-
-function copyCode() {
-  const t = document.createElement('textarea'); t.value = document.getElementById('codeVal').textContent;
-  document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-  alert('✅ تم نسخ الكود');
-}
-
-/* المحاكاة التفاعلية */
-let simStep = 0, simPlaying = true, simSpeed = 1, simOS = 'android', simTimer = null, subTimers = [];
-function clearSub() { subTimers.forEach(t => clearTimeout(t)); subTimers = []; }
-function moveClick(top, left, delay) {
-  subTimers.push(setTimeout(() => {
-    const c = document.getElementById('simCursor'); if (!c) return;
-    c.style.top = top + 'px'; c.style.left = left + 'px';
-    subTimers.push(setTimeout(() => { c.classList.add('clicking'); setTimeout(() => c.classList.remove('clicking'), 250); }, 600 / simSpeed));
-  }, delay / simSpeed));
-}
-const KEYS = ['R','I','O','N','2','0','2','6','A','K','7','9'];
-function typeSeq() {
-  const chs = ['R','I','O','N','2','0','2','6'], cls = [0,1,2,3,5,6,7,8];
-  chs.forEach((ch, i) => {
-    subTimers.push(setTimeout(() => {
-      const k = document.getElementById('key_' + ch), cell = document.getElementById('otp_' + cls[i]), c = document.getElementById('simCursor');
-      if (k && c) { c.style.top = (k.offsetTop + 60) + 'px'; c.style.left = (k.offsetLeft + 16) + 'px'; k.classList.add('pressed'); setTimeout(() => k.classList.remove('pressed'), 160); }
-      if (cell) cell.textContent = ch;
-    }, (300 + i * 320) / simSpeed));
-  });
-}
-const VIEWS = [
-  {
-    h: () => simOS === 'android' ? 'واتساب' : 'الإعدادات ⚙️', ic: () => simOS === 'android' ? '⋮' : '🍎',
-    run: () => {
-      if (simOS === 'android') { moveClick(42, 24, 100); moveClick(108, 70, 1100); return `<div class="wa-menu-pop"><div class="wa-menu-item">مجموعة جديدة</div><div class="wa-menu-item hl">الأجهزة المرتبطة</div><div class="wa-menu-item">الإعدادات</div></div><div class="chat-mock"><div class="chat-circle"></div><div style="flex:1"><div class="chat-line" style="width:65%"></div><div class="chat-line" style="width:40%"></div></div></div><div class="chat-mock"><div class="chat-circle"></div><div style="flex:1"><div class="chat-line" style="width:75%"></div><div class="chat-line" style="width:50%"></div></div></div>`; }
-      moveClick(425, 35, 100); moveClick(155, 130, 1100);
-      return `<div class="ios-list"><div class="ios-row"><span>⭐ الرسائل المميزة</span><span>‹</span></div><div class="ios-row hl"><span>💻 الأجهزة المرتبطة</span><span>‹</span></div><div class="ios-row"><span>🔑 الحساب</span><span>‹</span></div></div><div class="ios-tabbar"><div class="ios-tab">💬<br>الدردشات</div><div class="ios-tab">📞<br>المكالمات</div><div class="ios-tab active">⚙️<br>الإعدادات</div></div>`;
-    }
-  },
-  { h: () => 'الأجهزة المرتبطة', ic: () => '←', run: () => { moveClick(310, 130, 300); return `<div style="text-align:center"><div style="font-size:44px">💻</div><div style="font-size:12px;color:#8696a0;margin:10px 0 20px">استخدم واتساب على أجهزة أخرى</div><div style="background:${simOS==='android'?'#00a884':'#0a84ff'};color:#fff;font-weight:900;padding:10px;border-radius:14px;font-size:13px">ربط جهاز</div></div>`; } },
-  { h: () => 'ربط جهاز', ic: () => '←', run: () => { moveClick(385, 125, 300); return `<div style="text-align:center"><div style="font-size:12px;color:#8696a0">امسح الرمز</div><div class="qr-box"><div class="qr-scan-line"></div></div><div style="margin-top:22px;color:${simOS==='android'?'#00a884':'#0a84ff'};font-size:13px;font-weight:800">الربط برقم الهاتف بدلاً من ذلك</div></div>`; } },
-  { h: () => 'أدخل كود الربط', ic: () => '←', run: () => { typeSeq(); return `<div style="text-align:center"><div style="font-size:13px;font-weight:800">أدخل كود الربط</div><div class="otp-row">${[0,1,2,3,4,5,6,7,8].map(i=>i===4?`<div class="otp-cell">-</div>`:`<div class="otp-cell" id="otp_${i}"></div>`).join('')}</div></div><div class="keypad-mock">${KEYS.map(k=>`<div class="key-cap" id="key_${k}">${k}</div>`).join('')}</div>`; } },
-  { h: () => 'الأجهزة المرتبطة', ic: () => '✅', run: () => { moveClick(250, 135, 300); return `<div style="text-align:center"><div class="spinner"></div><div style="font-size:13px;color:#00a884;font-weight:800">جارِ الربط وتشغيل البوت...</div></div>`; } }
-];
-function renderSim() {
-  clearSub(); document.getElementById('pf').classList.toggle('ios-mode', simOS === 'ios');
-  for (let i = 0; i < 5; i++) { document.getElementById('pb'+i).classList.toggle('done', i<=simStep); document.getElementById('st'+i).classList.toggle('active', i===simStep); }
-  const v = VIEWS[simStep]; document.getElementById('waHeadTitle').textContent = v.h(); document.getElementById('waHeadIcon').textContent = v.ic(); document.getElementById('waScreenBody').innerHTML = v.run();
-}
-function goStep(n) { simStep = n; renderSim(); restartSim(); }
-function nextStep() { simStep = (simStep + 1) % 5; renderSim(); }
-function prevStep() { simStep = (simStep + 4) % 5; renderSim(); restartSim(); }
-function setOS(os) {
-  simOS = os; document.getElementById('btnAnd').classList.toggle('active', os==='android'); document.getElementById('btnIos').classList.toggle('active', os==='ios');
-  document.getElementById('simTitle').textContent = os==='android' ? '🎬 خطوات التنصيب في جهاز Android 🤖' : '🎬 خطوات التنصيب في جهاز iPhone 🍎';
-  document.getElementById('stTxt0').textContent = os==='android' ? 'اضغط النقاط الثلاث واختر «الأجهزة المرتبطة»' : 'افتح «الإعدادات ⚙️» بالأسفل واختر «الأجهزة المرتبطة»';
-  renderSim();
-}
-function restartSim() { if (simTimer) clearInterval(simTimer); if (simPlaying) simTimer = setInterval(nextStep, 3600 / simSpeed); }
-function togglePlay() { simPlaying = !simPlaying; document.getElementById('playBtn').textContent = simPlaying ? '⏸️ إيقاف' : '▶️ تشغيل'; restartSim(); }
-function setSpeed(s) { simSpeed = s; document.querySelectorAll('.spd').forEach(b => b.classList.toggle('active', b.textContent === s+'x')); restartSim(); }
-renderSim(); restartSim();
-
-/* الأسئلة + المعلومات + الأغاني */
-function toggleFaq(el) { const a = el.querySelector('.faq-ans'), ic = el.querySelector('span:last-child'), op = a.style.display === 'block'; a.style.display = op ? 'none' : 'block'; ic.textContent = op ? '+' : '−'; }
-function filterFaq() { const q = document.getElementById('faqSearch').value.toLowerCase(); document.querySelectorAll('.faq-item').forEach(i => i.style.display = i.textContent.toLowerCase().includes(q) ? 'block' : 'none'); }
-
-const TABS = [
-  '<div>• اكتب الرقم مع رمز الدولة الصحيح بدون علامة +</div><div>• أدخل الكود في واتساب خلال 3 دقائق من ظهوره</div><div>• لو تأخر الكود، حدّث الصفحة وحاول بعد دقيقة</div>',
-  '<div>• السيرفر الرئيسي (Master): <b style="color:#00d2ff;">متصل 24/7 ⚡</b></div><div>• سيرفر البوتات (Worker): <b style="color:#00d2ff;">نشط ومستقر ✅</b></div>',
-  '<div>• تحديث Baileys 7.3.1 بأحدث بروتوكول واتساب 2026</div><div>• إضافة محاكاة Android و iPhone ومشغل الصوتيات</div>',
-  '<div>• جلساتك مشفرة ومعزولة تماماً برقمك</div><div>• يمكنك فصل البوت في أي وقت بأمر .فصل</div>'
-];
-function setInfoTab(i, b) { document.querySelectorAll('.info-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); document.getElementById('infoContent').innerHTML = TABS[i]; }
-
-const audio = document.getElementById('rionAudio'); let playlist = [], tIdx = 0;
-function fmt(s) { return (!s || isNaN(s)) ? '00:00' : `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`; }
-function quickPlay(n) { document.getElementById('musicQuery').value = n; searchMusic(); }
-async function searchMusic(){const q=document.getElementById("musicQuery").value.trim(),btn=document.getElementById("musicSearchBtn"),st=document.getElementById("trackStatus"),box=document.getElementById("searchResults");if(!q)return;btn.disabled=true;btn.textContent="⏳";st.textContent="🔎 جاري جلب أول 10 نتائج...";box.innerHTML="";try{const r=await fetch("/api/music?q="+encodeURIComponent(q)),d=await r.json();if(d.success&&d.results){playlist=d.results;st.textContent="✅ اختر أي مقطع من النتائج بالأسفل للتشغيل:";box.innerHTML=d.results.map((v,idx)=>`<div onclick="playIdx(${idx})" style="display:flex;align-items:center;gap:10px;background:#070d1b;border:1px solid #1e293b;border-radius:12px;padding:8px;cursor:pointer;"><img src="${v.thumb}" style="width:48px;height:36px;border-radius:8px;object-fit:cover;"><div style="flex:1;overflow:hidden;"><div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx+1}. ${v.title}</div><div style="font-size:10px;color:#00d2ff;">${v.duration||"اضغط للتشغيل"}</div></div><span style="color:#00d2ff;font-size:16px;">▶️</span></div>`).join("");}else st.textContent="❌ "+(d.error||"لا توجد نتائج");}catch{st.textContent="❌ خطأ في الاتصال";}finally{btn.disabled=false;btn.textContent="بحث";}}function playIdx(i){tIdx=i;playTrack(playlist[i]);}function playTrack(t){document.getElementById("trackTitle").textContent=t.title;document.getElementById("trackThumb").src=t.thumb||"/rion.jpg";document.getElementById("trackStatus").textContent="⏳ جاري تحضير الصوت من السيرفر (ثوانٍ قليلة)...";audio.onplaying=()=>{document.getElementById("trackStatus").textContent="🎵 جاري التشغيل الآن...";document.getElementById("audioPlayBtn").textContent="⏸️";};audio.onerror=()=>{document.getElementById("trackStatus").textContent="❌ تعذر تحميل هذا المقطع، اختر نتيجة أخرى";document.getElementById("audioPlayBtn").textContent="▶️";};audio.src=t.streamUrl;audio.play().then(()=>document.getElementById("audioPlayBtn").textContent="⏸️").catch(()=>{});}function toggleAudio() { if (!audio.src) return; if (audio.paused) { audio.play(); document.getElementById('audioPlayBtn').textContent = '⏸️'; } else { audio.pause(); document.getElementById('audioPlayBtn').textContent = '▶️'; } }
-function nextTrack() { if (playlist.length > 1) { tIdx = (tIdx + 1) % playlist.length; playTrack(playlist[tIdx]); } }
-function prevTrack() { if (playlist.length > 1) { tIdx = (tIdx - 1 + playlist.length) % playlist.length; playTrack(playlist[tIdx]); } }
-function toggleLoop() { audio.loop = !audio.loop; document.getElementById('loopBtn').style.color = audio.loop ? '#00d2ff' : '#94a3b8'; }
-function toggleMute() { audio.muted = !audio.muted; document.getElementById('muteBtn').textContent = audio.muted ? '🔇' : '🔊'; }
-function seekAudio() { if (audio.duration) audio.currentTime = (document.getElementById('seekBar').value / 100) * audio.duration; }
-audio.addEventListener('timeupdate', () => { document.getElementById('curTime').textContent = fmt(audio.currentTime); document.getElementById('durTime').textContent = fmt(audio.duration); if (audio.duration) document.getElementById('seekBar').value = (audio.currentTime / audio.duration) * 100; });
-audio.addEventListener('ended', () => { document.getElementById('audioPlayBtn').textContent = '▶️'; nextTrack(); });
-function genWaLink(){const p=document.getElementById("waGenPh").value.replace(/[^0-9]/g,"");if(!p)return;const u="https://wa.me"+p;document.getElementById("waGenOut").textContent=u;cpCmd(u);}
+<script>
+let BOT="1",CMDS={"1":[],"2":[],"3":[],"4":[],"5":[]},CB="1";
+const cp=t=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();alert("✅ تم النسخ: "+t);};
+function go(id,b){document.querySelectorAll(".page-sec").forEach(s=>s.classList.remove("act"));document.querySelectorAll(".ttab,.mob-bar button").forEach(x=>x.classList.remove("act"));document.getElementById(id).classList.add("act");if(b)b.classList.add("act");scrollTo({top:0,behavior:"smooth"});}
+function pickBot(id,el){BOT=id;document.querySelectorAll(".b-card").forEach(c=>c.classList.remove("sel"));el.classList.add("sel");}
+async function reqPair(){const phone=document.getElementById("phInp").value,invite=document.getElementById("invInp").value,box=document.getElementById("pairRes");box.style.display="block";box.innerHTML="⏳ جاري استخراج كود الاقتران...";const r=await fetch("/api/pair",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,invite,botType:BOT})}),d=await r.json();box.innerHTML=d.success?"<div style=color:#10b981;font-weight:900>✅ كود الربط الخاص بك:</div><div style=font-size:26px;letter-spacing:4px;color:#00d2ff;margin:8px 0;font-weight:900>"+d.code+"</div><button class=btn-main onclick=cp(\x27"+d.code+"\x27)>📋 نسخ الكود</button>":"<div style=color:#fb7185>"+d.error+"</div>";}
+async function mbAct(action){const phone=document.getElementById("mbPh").value,r=await fetch("/api/my-bot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,action})}),d=await r.json(),o=document.getElementById("mbOut");o.style.display="block";o.innerHTML=d.success?(d.msg||("<b>🤖 "+d.bot.name+"</b><br><div style=margin-top:8px;display:flex;gap:8px><button class=ttab onclick=mbAct(\x27restart\x27)>🔄 إعادة تشغيل</button><button class=ttab style=border-color:#e11d48;color:#fb7185 onclick=mbAct(\x27stop\x27)>🗑️ حذف</button></div>")):d.error;}
+function makeNames(){const n=document.getElementById("stName").value.trim();document.getElementById("stNamesOut").innerHTML=n?["꧁༒☬ "+n+" ☬༒꧂","『🚬┃"+n+"┃💙』","♛ "+n+" ♛","★彡 "+n+" 彡★"].map(v=>"<div class=b-card onclick=cp(\x27"+v+"\x27)><b>"+v+"</b></div>").join(""):"";}
+function makeFrame(i){const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.getElementById("avCv"),x=c.getContext("2d");x.clearRect(0,0,220,220);x.save();x.beginPath();x.arc(110,110,98,0,7);x.clip();x.drawImage(im,12,12,196,196);x.restore();x.lineWidth=10;x.strokeStyle="#00d2ff";x.beginPath();x.arc(110,110,102,0,7);x.stroke();c.style.display="block";const a=document.getElementById("avDl");a.href=c.toDataURL();a.style.display="block";};im.src=URL.createObjectURL(f);}
+async function getAnime(){const s=document.getElementById("aniQ").value.trim();if(!s)return;const r=await fetch("https://anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:"query($s:String){Character(search:$s){name{full}image{large}}}",variables:{s}})}),d=await r.json(),ch=d?.data?.Character;document.getElementById("aniRes").innerHTML=ch?"<img src="+ch.image.large+" style=width:110px;border-radius:12px;border:2px solid #00d2ff><div><b>"+ch.name.full+"</b></div>":"لم يتم العثور عليها";}
+function calcG(){const ls=document.getElementById("gTxt").value.trim().split("\n");let t=0,a=[];ls.forEach(l=>{const m=l.match(/(.+?)\s+(\d+)/);if(m){t+=+m[2];a.push({n:m[1],p:+m[2]});}});a.sort((x,y)=>y.p-x.p);const o=document.getElementById("gOut");o.style.display="block";o.textContent="🏆 *نتائج النقابة* 🏆\n\n"+a.map((x,i)=>(i+1)+". "+x.n+" ➔ *"+x.p+"*").join("\n")+"\n\n✨ المجموع: "+t;cp(o.textContent);}
+fetch("/api/commands").then(r=>r.json()).then(d=>{CMDS=d;drawCmds();}).catch(()=>{});
+function setCb(id,b){CB=id;document.querySelectorAll(".ctb").forEach(x=>x.classList.remove("act"));b.classList.add("act");drawCmds();}
+function drawCmds(){const q=document.getElementById("cSearch").value.toLowerCase(),l=(CMDS[CB]||[]).filter(x=>x.toLowerCase().includes(q));document.getElementById("cCount").textContent="✅ عدد الأوامر: "+l.length;document.getElementById("cGrid").innerHTML=l.map(x=>"<div class=b-card style=padding:8px onclick=cp(\x27"+x+"\x27)><b>"+x+"</b></div>").join("");}
+function loadRevs(){fetch("/api/reviews").then(r=>r.json()).then(d=>{document.getElementById("rList").innerHTML=(d.reviews||[]).map(v=>"<div class=b-card style=text-align:right><b>👤 "+v.name+"</b> <span style=color:#fbbf24>"+"⭐".repeat(v.stars)+"</span><div>"+v.comment+"</div></div>").join("");}).catch(()=>{});}
+async function postRev(){const name=document.getElementById("rName").value,stars=document.getElementById("rStar").value,comment=document.getElementById("rMsg").value;if(!comment)return;await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,stars,comment})});document.getElementById("rMsg").value="";loadRevs();}
+loadRevs();
+async function findSong(){const q=document.getElementById("mQ").value.trim();if(!q)return;const r=await fetch("/api/music?q="+encodeURIComponent(q)),d=await r.json();document.getElementById("mList").innerHTML=(d.tracks||[]).map(t=>"<div class=b-card onclick=\"document.getElementById('au').src='/api/stream?id="+t.id+"';document.getElementById('au').play()\"><b>🎵 "+t.title+"</b></div>").join("");}
+fetch("/api/public-config"+(localStorage.getItem("rv")?"":"?new=1")).then(r=>r.json()).then(c=>{localStorage.setItem("rv","1");document.getElementById("stSlots").textContent="المقاعد المتاحة: "+c.available+" / "+c.max+" 🔥";if(c.banner){document.getElementById("mTxt").textContent="📢 "+c.banner;document.getElementById("mBar").style.display="block";}if(c.whatsapp)document.getElementById("lnkWa").href=c.whatsapp;if(c.telegram)document.getElementById("lnkTg").href=c.telegram;if(c.channel)document.getElementById("lnkCh").href=c.channel;}).catch(()=>{});
+const c=document.getElementById("cv"),x=c.getContext("2d");let w=c.width=innerWidth,g=c.height=innerHeight,p=Array.from({length:40},()=>({x:Math.random()*w,y:Math.random()*g,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}));onresize=()=>{w=c.width=innerWidth;g=c.height=innerHeight};(function d(){x.clearRect(0,0,w,g);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>g)a.vy*=-1;x.fillStyle="#00d2ff88";x.beginPath();x.arc(a.x,a.y,1.5,0,7);x.fill();});requestAnimationFrame(d);})();
 </script>
-<script>fetch("/api/public-config"+(localStorage.getItem("rion_v")?"":"?new=1")).then(r=>r.json()).then(c=>{localStorage.setItem("rion_v","1");if(c.banner){const b=document.getElementById("liveBanner");b.textContent="📢 "+c.banner;b.style.display="block";}document.querySelectorAll("a[href*='wa.me']").forEach(a=>a.href=c.whatsapp);document.querySelectorAll("a[href*='t.me']").forEach(a=>a.href=c.telegram);}).catch(()=>{});</script><style>@keyframes pulse{0%,100%{box-shadow:0 0 18px #00d2ff44}50%{box-shadow:0 0 34px #00d2ffaa}}.box,.hero{animation:pulse 3.5s infinite}#cv{position:fixed;inset:0;z-index:0;pointer-events:none}.wrap{position:relative;z-index:2}.topbar{position:fixed;top:0;left:0;right:0;z-index:50}</style><canvas id="cv"></canvas><script> fetch("/api/public-config"+(localStorage.getItem("rion_v")?"":"?new=1")).then(r=>r.json()).then(c=>{b.textContent="📢 "+c.banner;}document.querySelectorAll("a[href*='wa.me']").forEach(a=>a.href=c.whatsapp);document.querySelectorAll("a[href*='t.me']").forEach(a=>a.href=c.telegram);}).catch(()=>{}); const c=document.getElementById("cv"),x=c.getContext("2d");let w=c.width=innerWidth,g=c.height=innerHeight,p=Array.from({length:45},()=>({x:Math.random()*w,y:Math.random()*g,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}));onresize=()=>{w=c.width=innerWidth;g=c.height=innerHeight};(function d(){x.clearRect(0,0,w,g);p.forEach((a,i)=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>g)a.vy*=-1;x.fillStyle="#00d2ff";x.beginPath();x.arc(a.x,a.y,1.5,0,7);x.fill();p.slice(i+1).forEach(b=>{let dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<110){x.strokeStyle="rgba(0,210,255,"+(1-dist/110)*.25+")";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}});});requestAnimationFrame(d);})(); </script><script> function showSec(id, btn){   document.querySelectorAll(".page-sec").forEach(s=>s.classList.remove("active-sec"));   document.querySelectorAll(".ttab").forEach(b=>b.classList.remove("act"));   if(id==="sec-home"){ document.getElementById("sec-home").classList.add("active-sec"); document.getElementById("sec-install").classList.add("active-sec"); }   else { const el=document.getElementById(id); if(el) el.classList.add("active-sec"); }   if(btn) btn.classList.add("act");   window.scrollTo({top:0,behavior:"smooth"}); } document.querySelectorAll(".nav-tile").forEach(a=>{   a.onclick=e=>{ e.preventDefault(); const target=a.getAttribute("href").replace("#",""); showSec(target==="sec-dev"?"sec-faq":target); toggleNav(); }; }); fetch("/api/public-config"+(localStorage.getItem("rion_v")?"":"?new=1")).then(r=>r.json()).then(c=>{   if(c.banner){ document.getElementById("mTxt").textContent="📢 "+c.banner+"   •   🔥 "+c.banner; document.getElementById("mBar").style.display="block"; }   document.querySelectorAll("#sec-faq a").forEach((a,idx)=>{     if(idx===0 && c.whatsapp) a.href=c.whatsapp;     if(idx===1 && c.telegram) a.href=c.telegram;     if(idx===2 && c.channel) a.href=c.channel;   }); }).catch(()=>{}); </script>
-<script> (function(){   const fixUrl = u => (!u ? "#" : (u.startsWith("http") ? u : "https://" + u.replace(/^@/, "t.me/")));   fetch("/api/public-config"+(localStorage.getItem("rion_v")?"":"?new=1")).then(r=>r.json()).then(c=>{     const links = document.querySelectorAll("#sec-dev a");     if(links[0] && c.whatsapp) links[0].href = fixUrl(c.whatsapp);     if(links[1] && c.telegram) links[1].href = fixUrl(c.telegram);     if(links[2] && c.channel) links[2].href = fixUrl(c.channel);   }).catch(()=>{}); })(); </script>
-<div id="miniPlayer" style="display:none;position:fixed;bottom:14px;left:14px;right:14px;max-width:460px;margin:0 auto;background:rgba(12,20,36,.96);border:1px solid #00d2ff;border-radius:16px;padding:10px 14px;z-index:80;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.85)"><span id="mpTitle" style="font-size:12px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%">🎵 مشغل ريون</span><div style="display:flex;gap:8px"><button type="button" class="ctrl-btn active" onclick="toggleAudio()">⏯️</button><button type="button" class="ctrl-btn" onclick="document.getElementById('miniPlayer').style.display='none'">✕</button></div></div> <script> function cpCmd(c){const t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);alert("✅ تم نسخ الأمر: "+c);} async function sendFb(){const phone=document.getElementById("fbPh").value,msg=document.getElementById("fbMsg").value.trim();if(!msg)return;await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,msg})});document.getElementById("fbMsg").value="";alert("✅ تم إرسال رسالتك إلى المطورة ريون أكاو!");} const origPlay=window.playTrack;window.playTrack=function(t){if(origPlay)origPlay(t);document.getElementById("mpTitle").textContent="🎵 "+t.title;document.getElementById("miniPlayer").style.display="flex";}; </script>
-<script> window.addEventListener("scroll",()=>{const s=document.documentElement.scrollTop,m=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById("scrollBar").style.width=(m?s/m*100:0)+"%";document.getElementById("topBtn").style.display=s>250?"block":"none";}); function loadRevs(){fetch("/api/reviews").then(r=>r.json()).then(d=>{document.getElementById("rvList").innerHTML=(d.reviews||[]).map(v=>"<div style=background:#070d1b;border:1px solid #1e293b;border-radius:12px;padding:10px><div style=display:flex;justify-content:space-between;font-size:12px><b>👤 "+v.name+"</b><span style=color:#fbbf24>"+"⭐".repeat(v.stars)+"</span></div><div style=font-size:12px;color:#cbd5e1;margin-top:4px>"+v.comment+"</div></div>").join("")||"<div style=text-align:center;color:#94a3b8;font-size:12px>كن أول من يقيّم المنظومة ⭐</div>";}).catch(()=>{});} async function sendRev(){const name=document.getElementById("rvName").value,stars=document.getElementById("rvStars").value,comment=document.getElementById("rvTxt").value.trim();if(!comment)return;await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,stars,comment})});document.getElementById("rvTxt").value="";loadRevs();} loadRevs(); </script>
-<script> fetch("/api/public-config"+(localStorage.getItem("rion_v")?"":"?new=1")).then(r=>r.json()).then(c=>{   const stats = document.querySelectorAll(".stats b");   if(stats[1]) stats[1].textContent = c.available + " / " + c.max + " 🔥";   if(c.maintenance && stats[0]) { stats[0].textContent = "صيانة 🛠️"; stats[0].style.color = "#fbbf24"; }   const links = document.querySelectorAll("#sec-dev a");   const fix = u => (!u ? "#" : (u.startsWith("http") ? u : "https://" + u.replace(/^@/, "t.me/")));   if(links[0] && c.whatsapp) links[0].href = fix(c.whatsapp);   if(links[1] && c.telegram) links[1].href = fix(c.telegram);   if(links[2] && c.channel) links[2].href = fix(c.channel); }).catch(()=>{}); </script>
-<script> let ALL_CMDS={"1":[],"2":[],"3":[],"4":[],"5":[]},CUR_CBOT="1"; fetch("/api/commands").then(r=>r.json()).then(d=>{ALL_CMDS=d;renderCmds();}).catch(()=>{document.getElementById("cmdsCount").textContent="⚠️ تعذر جلب الأوامر حالياً";}); function setCmdBot(id,btn){CUR_CBOT=id;document.querySelectorAll(".ctab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderCmds();} function renderCmds(){   const q=(document.getElementById("cmdFilter").value||"").trim().toLowerCase();   const list=(ALL_CMDS[CUR_CBOT]||[]).filter(c=>c.toLowerCase().includes(q));   document.getElementById("cmdsCount").textContent="✅ عدد الأوامر المتاحة في هذا البوت: "+list.length+" أمر";   document.getElementById("realCmdsGrid").innerHTML=list.length?list.map(c=>"<div class=bot-opt style=padding:10px onclick=cpCmd('"+c+"')><b>"+c+"</b><span>اضغط للنسخ</span></div>").join(""):"<div style=grid-column:1/-1;text-align:center;color:#94a3b8>لا توجد أوامر مطابقة</div>"; } </script>
-<div class="box page-sec" id="sec-reviews"><div class="sec-head"><h2>⭐ آراء وتقييمات الأعضاء</h2><span>شاركنا رأيك في بوتات ريون أكاو</span></div><div style="display:grid;gap:8px;margin-bottom:14px"><input id="rvName" placeholder="اسمك أو لقبك"><select id="rvStars" style="padding:12px;border-radius:12px;background:#070d1b;color:#fbbf24;border:1px solid #1e293b;font-weight:800"><option value="5">⭐⭐⭐⭐⭐ (5/5 ممتاز)</option><option value="4">⭐⭐⭐⭐ (4/5 رائع)</option><option value="3">⭐⭐⭐ (3/5 جيد)</option></select><input id="rvTxt" placeholder="اكتب رأيك وتجربتك هنا..."><button class="btn-pair" style="margin-top:0;padding:10px" onclick="sendRev()">✨ نشر التقييم</button></div><div id="rvList" style="display:flex;flex-direction:column;gap:8px"></div></div>
- <div class="box page-sec" id="sec-mybot"><div class="sec-head"><h2>🤖 لوحة التحكم ببوتك الشخصي</h2><span>أدخل رقمك للتحكم ببوتك مباشرة</span></div><div style="display:flex;gap:8px;margin-bottom:12px"><input id="mbPhone" placeholder="97430929024" dir="ltr"><button class="btn-pair" style="margin:0;width:auto;padding:0 18px" onclick="myBotAct('status')">🔍 فحص</button></div><div id="mbInfo" style="display:none;background:#070d1b;border:1px solid #1e293b;border-radius:12px;padding:14px"><div id="mbTxt" style="margin-bottom:10px;font-weight:800;color:#00d2ff"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ctrl-btn active" onclick="myBotAct('restart')">🔄 إعادة تشغيل</button><button class="ctrl-btn" style="border-color:#e11d48;color:#fb7185" onclick="if(confirm('حذف البوت نهائياً؟'))myBotAct('stop')">🗑️ فصل البوت</button></div></div></div> <div class="box page-sec" id="sec-tools"><div class="sec-head"><h2>🛠️ استوديو أدوات ريون</h2><span>زخرفة أسماء • باحث أنمي • روابط واتساب</span></div><input id="stlInp" oninput="genStyles()" placeholder="✨ اكتب اسمك لزخرفته فوراً..." style="margin-bottom:8px"><div id="stlOut" style="display:grid;gap:6px;margin-bottom:14px"></div><div style="border-top:1px solid #1e293b;padding-top:12px"><div style="display:flex;gap:8px"><input id="aniInp" placeholder="🔎 اسم شخصية أنمي (مثل: Rion Akao)..."><button class="ctrl-btn active" onclick="findAnime()">بحث</button></div><div id="aniOut" style="margin-top:10px;text-align:center"></div></div><div style="border-top:1px solid #1e293b;padding-top:12px;margin-top:12px"><h3 style="font-size:14px;margin:0 0 8px">🔗 مولّد رابط واتساب مباشر</h3><div style="display:flex;gap:8px"><input id="waGenPh" placeholder="97430929024" dir="ltr"><button class="ctrl-btn active" onclick="genWaLink()">إنشاء ونسخ</button></div><div id="waGenOut" style="margin-top:8px;font-size:12px;color:#00d2ff;word-break:break-all"></div></div><div style="border-top:1px solid #1e293b;padding-top:12px;margin-top:12px"><h3 style="font-size:14px;margin:0 0 8px">🖼️ صانع إطار ريون أكاو النيون لصورتك</h3><input type="file" id="avFile" accept="image/*" onchange="makeFrame(this)" style="margin-bottom:8px"><canvas id="avCv" width="240" height="240" style="display:none;margin:0 auto;border-radius:50%"></canvas><a id="avDl" class="btn-pair" style="display:none;text-align:center;text-decoration:none;margin-top:8px;padding:9px" download="rion-frame.png">⬇️ تحميل الصورة بالإطار</a></div></div> <div class="box page-sec" id="sec-guild"><div class="sec-head"><h2>⚔️ حاسبة النقابات والقوالب</h2><span>احسب نقاط الأعضاء وانسخ النتيجة منسقة</span></div><textarea id="gldInp" rows="4" placeholder="اكتب كل عضو ونقاطه في سطر، مثال:&#10;ريون 150&#10;رانيا 120" style="width:100%;background:#070d1b;color:#fff;border:1px solid #1e293b;border-radius:12px;padding:10px;margin-bottom:8px"></textarea><button class="btn-pair" style="margin:0;padding:10px" onclick="calcGuild()">📊 حساب وترتيب النقاط</button><div style="border-top:1px solid #1e293b;padding-top:12px;margin-top:12px"><h3 style="font-size:14px;margin:0 0 8px">📋 قوالب المجموعات الجاهزة (اضغط للنسخ)</h3><div style="display:grid;gap:6px"><div class="bot-opt" style="padding:8px" onclick="cpCmd('✨ *أهلاً بك في مملكة ريون أكاو 🚬💙*\nنورت المجموعة يا بطل، التزم بالقوانين واستمتع معنا!')"><b>👋 قالب ترحيب ملكي</b><span>نسخ</span></div><div class="bot-opt" style="padding:8px" onclick="cpCmd('📜 *قوانين المجموعة:*\n1. الاحترام المتبادل 🚬\n2. يمنع السبام والروابط 🚫\n3. التفاعل المستمر 💙')"><b>⚖️ قالب قوانين المجموعة</b><span>نسخ</span></div></div></div>
-<pre id="gldOut" style="display:none;background:#070d1b;border:1px solid #00d2ff;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre></div> <div class="box page-sec" id="sec-status"><div class="sec-head"><h2>📡 مركز حالة السيرفرات المباشر</h2><span>فحص حي للاستضافتين</span></div><div id="srvBox" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center"></div></div> 
-<script> async function myBotAct(action){const phone=document.getElementById("mbPhone").value.trim();if(!phone)return;const r=await fetch("/api/my-bot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,action})}),d=await r.json();const box=document.getElementById("mbInfo");box.style.display="block";document.getElementById("mbTxt").textContent=d.success?(d.msg||("🤖 البوت: "+d.bot.name+" | الحالة: "+(d.running?"متصل ✅":"متوقف ⚠️"))):d.error;} function genStyles(){const n=document.getElementById("stlInp").value.trim();if(!n){document.getElementById("stlOut").innerHTML="";return;}const f=["꧁༒☬ "+n+" ☬༒꧂","『🚬┃"+n+"┃💙』","♛ "+n+" ♛","★彡 "+n+" 彡★","【 "+n+" 👑 】"];document.getElementById("stlOut").innerHTML=f.map(x=>"<div class=bot-opt style=padding:8px onclick=cpCmd('"+x+"')><b>"+x+"</b><span>نسخ</span></div>").join("");} async function findAnime(){const search=document.getElementById("aniInp").value.trim();if(!search)return;const r=await fetch("https://anilist.co",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:"query($s:String){Character(search:$s){name{full}image{large}}}",variables:{s:search}})}),d=await r.json(),ch=d?.data?.Character;document.getElementById("aniOut").innerHTML=ch?"<img src="+ch.image.large+" style=width:110px;border-radius:14px;border:2px solid #00d2ff><div style=font-weight:800;margin-top:6px>"+ch.name.full+"</div>":"لم يتم العثور على الشخصية";} function calcGuild(){const lines=document.getElementById("gldInp").value.trim().split("\n").filter(Boolean);let tot=0,arr=[];lines.forEach(l=>{const m=l.match(/(.+?)\s+(\d+)/);if(m){const pts=Number(m[2]);tot+=pts;arr.push({n:m[1].trim(),p:pts});}});arr.sort((a,b)=>b.p-a.p);const out=document.getElementById("gldOut");out.style.display="block";out.textContent="🏆 *نتائج حسبة النقابة* 🏆\n\n"+arr.map((x,i)=>(i+1)+". "+x.n+" ➔ *"+x.p+"* نقطة").join("\n")+"\n\n✨ *المجموع الكلي:* "+tot+" نقطة";cpCmd(out.textContent);} fetch("/api/live-status").then(r=>r.json()).then(s=>{document.getElementById("srvBox").innerHTML="<div class=stat><span>👑 الاستضافة 1 (Master)</span><b style=color:#10b981>متصلة ("+s.master.ping+"ms)</b></div><div class=stat><span>🔗 الاستضافة 2 (Worker)</span><b style=color:"+(s.worker.online?"#10b981":"#fb7185")+">"+(s.worker.online?"متصلة ("+s.worker.ping+"ms)":"قيد الفحص")+"</b></div>";}).catch(()=>{}); </script>
-<div class="mob-bar"><button class="act" onclick="showSec('sec-home',this)"><span>🏠</span>الرئيسية</button><button onclick="showSec('sec-mybot',this)"><span>🤖</span>بوتي</button><button onclick="showSec('sec-tools',this)"><span>🛠️</span>أدوات</button><button onclick="showSec('sec-cmds',this)"><span>📜</span>الأوامر</button><button onclick="showSec('sec-music',this)"><span>🎵</span>أغاني</button></div>
-<script> function makeFrame(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.getElementById("avCv"),x=c.getContext("2d");x.clearRect(0,0,240,240);x.save();x.beginPath();x.arc(120,120,108,0,Math.PI*2);x.clip();x.drawImage(img,12,12,216,216);x.restore();const g=x.createLinearGradient(0,0,240,240);g.addColorStop(0,"#00d2ff");g.addColorStop(1,"#2563eb");x.lineWidth=12;x.strokeStyle=g;x.beginPath();x.arc(120,120,112,0,Math.PI*2);x.stroke();c.style.display="block";const dl=document.getElementById("avDl");dl.href=c.toDataURL("image/png");dl.style.display="block";};img.src=URL.createObjectURL(f);} </script>
 </body>
 </html>
