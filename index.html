@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-
 <title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬 🚬💙</title>
 <style>
 @import url("https://googleapis.com");
@@ -14,6 +13,7 @@ body {
   background: #03060f;
   color: #f8fafc;
   min-height: 100vh;
+  overflow-x: hidden;
   background-image:
     radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.14), transparent 40%),
     radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.16), transparent 45%);
@@ -49,9 +49,8 @@ body {
   background: rgba(11, 18, 36, 0.88); backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 22px;
   padding: 24px; margin-bottom: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
 }
-.card { overflow: hidden; }
-.bitem, .bitem > div { min-width: 0; max-width: 100%; }
 .sec { display: none; animation: up 0.35s ease; }
 .sec.act { display: block; }
 @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -72,7 +71,9 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
 .bitem {
   background: rgba(4, 8, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 15px; padding: 13px 10px; text-align: center; cursor: pointer; transition: 0.2s;
+  min-width: 0; max-width: 100%;
 }
+.bitem > div { min-width: 0; }
 .bitem.sel, .bitem:hover { border-color: #00d2ff; background: rgba(0, 210, 255, 0.12); transform: translateY(-2px); }
 .mbar { display: none; }
 @media (max-width: 768px) {
@@ -167,9 +168,9 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
       <canvas id="avCv" width="220" height="220" style="display:none;margin:12px auto;border-radius:50%"></canvas>
       <a id="avDl" class="btn" style="display:none;text-align:center;text-decoration:none;margin-top:8px" download="rion-avatar.png">⬇️ تحميل الصورة بالإطار</a>
 
-      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث شخصيات الأنمي المباشر</h3>
+      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 12 صورة متجددة)</h3>
       <div style="display:flex;gap:8px">
-        <input id="aniQ" placeholder="اكتب اسم الشخصية (مثل: Rion Akao)...">
+        <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي (مثل: ريون اكاو)..." onkeydown="if(event.key==='Enter')getAni()">
         <button class="btn" style="width:auto;padding:0 20px" onclick="getAni()">بحث</button>
       </div>
       <div id="aniOut" style="margin-top:12px;text-align:center"></div>
@@ -218,16 +219,15 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
 
       <div id="nowPlay" style="display:none;background:linear-gradient(145deg,#070d1b,#0c1830);border:1px solid #00d2ff66;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
         <img id="npImg" src="/rion.jpg" class="rion-pic" style="width:84px;height:84px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 20px #00d2ff66;object-fit:cover;animation:spin 10s linear infinite">
-        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 6px"></div>
-        <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;accent-color:#00d2ff;margin-bottom:8px">
+        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <input type="range" id="seekBar" value="0" min="0" max="100" oninput="seekAudio(this.value)" style="padding:0;accent-color:#00d2ff;margin-bottom:8px">
         <div style="display:flex;justify-content:center;gap:10px">
-          <button class="nb" onclick="au.currentTime=Math.max(0,au.currentTime-10)">⏪ -10s</button>
+          <button class="nb" onclick="skipAudio(-10)">⏪ -10s</button>
           <button class="nb act" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
-          <button class="nb" onclick="au.currentTime=Math.min(au.duration||0,au.currentTime+10)">+10s ⏩</button>
+          <button class="nb" onclick="skipAudio(10)">+10s ⏩</button>
         </div>
       </div>
 
-      <audio id="au" ontimeupdate="if(au.duration)seekBar.value=(au.currentTime/au.duration)*100" onended="ppBtn.textContent='▶️ تشغيل'"></audio>
       <div id="mList" style="display:grid;gap:8px"></div>
     </div>
   </div>
@@ -312,9 +312,72 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   <button onclick="go('s-tkt',this)"><span>🎫</span>الدعم</button>
   <button onclick="go('s-about',this)"><span>👑</span>المطورة</button>
 </div>
+<div id="ytPlayerBox" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"><div id="ytPlayer"></div></div>
+<script src="https://youtube.com"></script>
 <script>
 let B = "1", CB = "1", CUR = "", STF = "";
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
+let ytP = null, ytReady = false, progTimer = null, pendingVid = null;
+
+function onYouTubeIframeAPIReady() {
+  ytP = new YT.Player("ytPlayer", {
+    height: "1", width: "1",
+    playerVars: { autoplay: 1, controls: 0, playsinline: 1 },
+    events: {
+      onReady: () => {
+        ytReady = true;
+        if (pendingVid) { ytP.loadVideoById(pendingVid); ytP.playVideo(); pendingVid = null; }
+      },
+      onStateChange: e => {
+        if (e.data === 1) {
+          ppBtn.textContent = "⏸️ إيقاف";
+          npImg.style.animationPlayState = "running";
+          clearInterval(progTimer);
+          progTimer = setInterval(() => {
+            if (ytP && ytP.getDuration) {
+              const d = ytP.getDuration(), c = ytP.getCurrentTime();
+              if (d > 0) seekBar.value = (c / d) * 100;
+            }
+          }, 500);
+        } else if (e.data === 2 || e.data === 0) {
+          ppBtn.textContent = "▶️ تشغيل";
+          npImg.style.animationPlayState = "paused";
+        }
+      }
+    }
+  });
+}
+
+function togglePlay() {
+  if (!ytP || !ytReady) return;
+  if (ytP.getPlayerState() === 1) ytP.pauseVideo();
+  else ytP.playVideo();
+}
+
+function seekAudio(val) {
+  if (ytP && ytReady && ytP.getDuration) {
+    ytP.seekTo((val / 100) * ytP.getDuration(), true);
+  }
+}
+
+function skipAudio(sec) {
+  if (ytP && ytReady && ytP.getCurrentTime) {
+    ytP.seekTo(Math.max(0, ytP.getCurrentTime() + sec), true);
+  }
+}
+
+function playTrack(id, title, thumb) {
+  nowPlay.style.display = "block";
+  npTitle.textContent = "🎵 " + title;
+  if (thumb) npImg.src = thumb;
+  ppBtn.textContent = "⏳ جاري التشغيل...";
+  if (ytP && ytReady) {
+    ytP.loadVideoById(id);
+    ytP.playVideo();
+  } else {
+    pendingVid = id;
+  }
+}
 
 const cp = t => { navigator.clipboard?.writeText(t); alert("✅ تم النسخ: " + t); };
 
@@ -386,17 +449,17 @@ async function getAni(customQuery) {
   if (customQuery) aniQ.value = customQuery;
   const s = aniQ.value.trim();
   if (!s) return;
-  aniOut.innerHTML = "⏳ جاري الترجمة والبحث عن 10 صور...";
+  aniOut.innerHTML = "⏳ جاري الترجمة والبحث عن 12 صورة جديدة...";
   try {
     const r = await fetch("/api/anime?q=" + encodeURIComponent(s));
     const d = await r.json();
     const list = d.list || [];
     aniOut.innerHTML = list.length
-      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:12px">` +
+      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px">` +
         list.map(ch => `
           <div class="bitem" style="padding:10px;display:flex;flex-direction:column;align-items:center">
-            <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:105px;height:105px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
-            <div style="margin-top:6px;font-size:12px;font-weight:800">${ch.name.full}</div>
+            <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:100px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
+            <div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div>
             <div style="display:flex;gap:4px;margin-top:6px">
               <a href="${ch.image.large}" target="_blank" class="nb act" style="text-decoration:none;padding:4px 8px;font-size:10px">🖼️ فتح</a>
               <button class="nb" style="padding:4px 8px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
@@ -408,8 +471,6 @@ async function getAni(customQuery) {
     aniOut.innerHTML = "⚠️ تعذر الاتصال بالاستضافة";
   }
 }
-
-
 
 function calcG() {
   const ls = gTxt.value.trim().split("\n");
@@ -443,22 +504,8 @@ function drawC() {
   const l = (CM[CB] || []).filter(x => x.toLowerCase().includes(q));
   cCount.textContent = "✅ عدد الأوامر الحقيقية: " + l.length;
   cGrid.innerHTML = l.length
-    ? l.map(x => `<div class="bitem" style="padding:9px" onclick="cp('${x}')"><b>${x}</b></div>`).join("")
+    ? l.map(x => `<div class="bitem" style="padding:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" onclick="cp('${x}')"><b>${x}</b></div>`).join("")
     : `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:12px">⏳ جاري التحميل أو لا توجد أوامر مطابقة</div>`;
-}
-
-function togglePlay() {
-  if (au.paused) { au.play(); ppBtn.textContent = "⏸️ إيقاف"; npImg.style.animationPlayState = "running"; }
-  else { au.pause(); ppBtn.textContent = "▶️ تشغيل"; npImg.style.animationPlayState = "paused"; }
-}
-
-function playTrack(id, title, thumb) {
-  nowPlay.style.display = "block";
-  npTitle.textContent = "🎵 " + title;
-  if (thumb) npImg.src = thumb;
-  ppBtn.textContent = "⏳ جاري التحميل...";
-  au.src = "/api/stream?id=" + encodeURIComponent(id);
-  au.play().then(() => { ppBtn.textContent = "⏸️ إيقاف"; }).catch(() => { ppBtn.textContent = "▶️ اضغط للتشغيل"; });
 }
 
 async function findS() {
@@ -474,7 +521,7 @@ async function findS() {
     const thumb = `https://${imgHost}/vi/${t.id}/hqdefault.jpg`;
     return `
       <div class="bitem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')">
-        <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden;min-width:0">
           <img src="${thumb}" referrerpolicy="no-referrer" style="width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid #00d2ff66;flex-shrink:0">
           <b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeTitle}</b>
         </div>
@@ -482,8 +529,6 @@ async function findS() {
       </div>`;
   }).join("") || "❌ لا توجد نتائج";
 }
-
-
 
 async function newTkt() {
   if (!tkM.value.trim()) return;
