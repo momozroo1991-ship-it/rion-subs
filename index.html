@@ -455,16 +455,24 @@ function playTrack(id, title, thumb) {
 
 async function findS() {
   if (!mQ.value.trim()) return;
-  mList.innerHTML = "⏳ جاري جلب الصوتيات من الاستضافة...";
+  mList.innerHTML = "⏳ جاري جلب الصوتيات والصور من الاستضافة...";
   const r = await fetch("/api/music?q=" + encodeURIComponent(mQ.value));
   const d = await r.json();
   const list = d.tracks || d.results || d.items || [];
   mList.innerHTML = list.map(t => {
     const safeTitle = String(t.title || "").replace(/['"\\]/g, "");
-    const thumb = t.thumbnail || t.thumb || "";
-    return `<div class="bitem" style="display:flex;align-items:center;justify-content:space-between;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')"><b>🎵 ${safeTitle}</b><span class="nb act" style="padding:4px 10px">▶️ تشغيل</span></div>`;
-  }).join("") || "لا توجد نتائج";
+    const thumb = t.thumbnail || t.thumb || ("https://ytimg.com" + t.id + "/hqdefault.jpg");
+    return `
+      <div class="bitem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
+          <img src="${thumb}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00d2ff66;flex-shrink:0">
+          <b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeTitle}</b>
+        </div>
+        <span class="nb act" style="padding:5px 12px;flex-shrink:0">▶️ تشغيل</span>
+      </div>`;
+  }).join("") || "❌ لا توجد نتائج";
 }
+
 
 async function newTkt() {
   if (!tkM.value.trim()) return;
