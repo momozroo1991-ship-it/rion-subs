@@ -168,7 +168,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
       <canvas id="avCv" width="220" height="220" style="display:none;margin:12px auto;border-radius:50%"></canvas>
       <a id="avDl" class="btn" style="display:none;text-align:center;text-decoration:none;margin-top:8px" download="rion-avatar.png">⬇️ تحميل الصورة بالإطار</a>
 
-      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 15 صورة متجددة + تحميل مباشر)</h3>
+      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 15 صورة متجددة)</h3>
       <div style="display:flex;gap:8px">
         <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي (مثل: ريون اكاو)..." onkeydown="if(event.key==='Enter')getAni()">
         <button class="btn" style="width:auto;padding:0 20px" onclick="getAni()">بحث</button>
@@ -203,10 +203,10 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
     </div>
   </div>
 
-  <!-- 6. مشغل الصوتيات الفخم -->
+  <!-- 6. مشغل الصوتيات MP3 في الخلفية -->
   <div class="sec" id="s-music">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#00d2ff">🎵 مشغل الصوتيات والأنمي</h2>
+      <h2 style="margin:0 0 12px;color:#00d2ff">🎵 مشغل الصوتيات (صوت MP3 يعمل في الخلفية)</h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
         <button class="nb" onclick="mQ.value='Sakamoto Days OP';findS()">🔥 Sakamoto Days</button>
         <button class="nb" onclick="mQ.value='SPECIALZ King Gnu';findS()">⚡ SPECIALZ</button>
@@ -219,10 +219,16 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
 
       <div id="nowPlay" style="display:none;background:linear-gradient(145deg,#070d1b,#0c1830);border:1px solid #00d2ff66;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
         <img id="npImg" src="/rion.jpg" class="rion-pic" style="width:84px;height:84px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 20px #00d2ff66;object-fit:cover;animation:spin 10s linear infinite">
-        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-        <div id="ytPlayerBox" style="max-width:320px;margin:0 auto 10px;border-radius:12px;overflow:hidden;border:1px solid #00d2ff44"></div>
+        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;accent-color:#00d2ff;margin-bottom:8px">
+        <div style="display:flex;justify-content:center;gap:10px">
+          <button class="nb" onclick="au.currentTime=Math.max(0,au.currentTime-10)">⏪ -10s</button>
+          <button class="nb act" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
+          <button class="nb" onclick="au.currentTime=Math.min(au.duration||0,au.currentTime+10)">+10s ⏩</button>
+        </div>
       </div>
 
+      <audio id="au" ontimeupdate="if(au.duration)seekBar.value=(au.currentTime/au.duration)*100" onended="ppBtn.textContent='▶️ تشغيل';npImg.style.animationPlayState='paused'"></audio>
       <div id="mList" style="display:grid;gap:8px"></div>
     </div>
   </div>
@@ -307,18 +313,41 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   <button onclick="go('s-about',this)"><span>👑</span>المطورة</button>
 </div>
 <script>
-let B = "1", CB = "1", CUR = "", STF = "";
+let B = "1", CB = "1", CUR = "", STF = "", pollTimer = null;
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
 
+function togglePlay() {
+  if (au.paused) { au.play(); ppBtn.textContent = "⏸️ إيقاف"; npImg.style.animationPlayState = "running"; }
+  else { au.pause(); ppBtn.textContent = "▶️ تشغيل"; npImg.style.animationPlayState = "paused"; }
+}
+
 function playTrack(id, title, thumb) {
+  clearInterval(pollTimer);
   nowPlay.style.display = "block";
   npTitle.textContent = "🎵 " + title;
   if (thumb) npImg.src = thumb;
-  npImg.style.animationPlayState = "running";
+  ppBtn.textContent = "⏳ جاري تجهيز الصوت...";
+  npImg.style.animationPlayState = "paused";
 
-  const ytHost = "www." + "youtube.com";
-  const embedUrl = `https://${ytHost}/embed/${id}?autoplay=1&playsinline=1&rel=0`;
-  ytPlayerBox.innerHTML = `<iframe width="100%" height="90" src="${embedUrl}" allow="autoplay; encrypted-media" allowfullscreen frameborder="0"></iframe>`;
+  const checkReady = async () => {
+    try {
+      const r = await fetch("/api/prepare?id=" + encodeURIComponent(id));
+      const d = await r.json();
+      if (d.ready) {
+        clearInterval(pollTimer);
+        au.src = "/api/stream?id=" + encodeURIComponent(id);
+        au.play().then(() => {
+          ppBtn.textContent = "⏸️ إيقاف";
+          npImg.style.animationPlayState = "running";
+        }).catch(() => {
+          ppBtn.textContent = "▶️ اضغط للتشغيل";
+        });
+      }
+    } catch {}
+  };
+
+  checkReady();
+  pollTimer = setInterval(checkReady, 2000);
 }
 
 const cp = t => { navigator.clipboard?.writeText(t); alert("✅ تم النسخ: " + t); };
@@ -397,14 +426,15 @@ async function getAni(customQuery) {
     const d = await r.json();
     const list = d.list || [];
     aniOut.innerHTML = list.length
-      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px">` +
+      ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:12px">` +
         list.map(ch => `
           <div class="bitem" style="padding:10px;display:flex;flex-direction:column;align-items:center">
-            <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:100px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
+            <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:105px;height:105px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
             <div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div>
-            <div style="display:flex;gap:4px;margin-top:6px">
-              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="nb act" style="text-decoration:none;padding:4px 8px;font-size:10px">⬇️ تحميل</a>
-              <button class="nb" style="padding:4px 8px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
+            <div style="display:flex;gap:3px;margin-top:6px;flex-wrap:wrap;justify-content:center">
+              <a href="${ch.image.large}" target="_blank" class="nb" style="text-decoration:none;padding:3px 6px;font-size:10px">👁️ عرض</a>
+              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="nb act" style="text-decoration:none;padding:3px 6px;font-size:10px">⬇️ تحميل</a>
+              <button class="nb" style="padding:3px 6px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
             </div>
           </div>`).join("") +
         `</div>`
@@ -499,7 +529,7 @@ async function getTkt() {
 function drawT(t) {
   tkOut.innerHTML = `<div style="background:rgba(4,8,20,.9);padding:14px;border-radius:14px;border:1px solid #00d2ff44">
     <div style="font-size:12px;color:#00d2ff"><b>🎫 ${t.id}</b> • المشرف: ${t.claimedBy || "بانتظار الاستلام"}</div>
-    <div style="margin:10px 0;display:grid;gap:6px">${t.msgs.map(m => `<div style="background:rgba(255,255,255,.04);padding:8px;border-radius:8px;font-size:12px"><b>${m.from}:</b> ${m.text}</div>`).join("")}</div>
+    <div style="margin:10px 0;display:grid;gap:6px">${t.msgs.map(m => `<div style="background:rgba(255,255,255,.04);padding:8px;border-radius:8px;font-size:12px"><b>m.from:</b> {m.text}</div>`).join("")}</div>
     <div style="display:flex;gap:6px;margin-bottom:8px"><input id="tkR" placeholder="اكتب ردك..."><button class="nb act" onclick="repT('reply')">إرسال</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="nb" onclick="repT('escalate')">👑 استدعاء المطورة</button>
