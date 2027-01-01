@@ -50,6 +50,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 22px;
   padding: 24px; margin-bottom: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
+.card { overflow: hidden; }
+.bitem, .bitem > div { min-width: 0; max-width: 100%; }
 .sec { display: none; animation: up 0.35s ease; }
 .sec.act { display: block; }
 @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
