@@ -86,7 +86,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
 <body>
 
 <div class="topbar">
-  <div class="brand"><img src="https://anilist.co"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬</span></div>
+  <div class="brand"><img src="/rion.jpg" class="rion-pic"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬</span></div>
   <div class="nav">
     <button class="nb act" onclick="go('s-home',this)">🏠 الرئيسية</button>
     <button class="nb" onclick="go('s-mybot',this)">🤖 بوتي</button>
@@ -105,7 +105,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   <!-- 1. الرئيسية والتنصيب -->
   <div class="sec act" id="s-home">
     <div class="card" style="text-align:center">
-      <img src="https://anilist.co" class="av">
+      <img src="/rion.jpg" class="av rion-pic">
       <h1 style="margin:12px 0 4px;font-size:24px;color:#fff">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬 🚬💙</h1>
       <p style="margin:0 0 14px;color:#94a3b8;font-size:13px">أقوى منظومة سحابية لتنصيب وإدارة بوتات واتساب خلال 3 ثوانٍ</p>
       <div style="display:inline-flex;gap:16px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);padding:8px 18px;border-radius:99px;font-size:12px;font-weight:800">
@@ -213,7 +213,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
       </div>
 
       <div id="nowPlay" style="display:none;background:linear-gradient(145deg,#070d1b,#0c1830);border:1px solid #00d2ff66;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
-        <img id="npImg" src="https://anilist.co" style="width:84px;height:84px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 20px #00d2ff66;object-fit:cover;animation:spin 10s linear infinite">
+        <img id="npImg" src="/rion.jpg" class="rion-pic" style="width:84px;height:84px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 20px #00d2ff66;object-fit:cover;animation:spin 10s linear infinite">
         <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 6px"></div>
         <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;accent-color:#00d2ff;margin-bottom:8px">
         <div style="display:flex;justify-content:center;gap:10px">
@@ -567,6 +567,17 @@ fetch("/api/public-config" + (localStorage.getItem("rv") ? "" : "?new=1")).then(
   lWa.href = fixUrl(c.whatsapp, "https://wa.me");
   lTg.href = fixUrl(c.telegram, "https://t.me");
   lCh.href = fixUrl(c.channel, "https://whatsapp.com");
+}).catch(() => {});
+
+fetch("https://anilist.co", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ query: 'query{Character(search:"Rion Akao"){image{large}}}' })
+}).then(r => r.json()).then(d => {
+  const imgUrl = d?.data?.Character?.image?.large;
+  if (imgUrl) {
+    document.querySelectorAll(".rion-pic").forEach(el => { el.src = imgUrl; });
+  }
 }).catch(() => {});
 </script>
 </body>
