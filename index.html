@@ -168,7 +168,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
       <canvas id="avCv" width="220" height="220" style="display:none;margin:12px auto;border-radius:50%"></canvas>
       <a id="avDl" class="btn" style="display:none;text-align:center;text-decoration:none;margin-top:8px" download="rion-avatar.png">⬇️ تحميل الصورة بالإطار</a>
 
-      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 15 صورة متجددة)</h3>
+      <h3 style="font-size:15px;color:#00d2ff;margin-top:16px">🔎 باحث الصور والخلفيات (يجلب 15 صورة متجددة + تحميل مباشر)</h3>
       <div style="display:flex;gap:8px">
         <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي (مثل: ريون اكاو)..." onkeydown="if(event.key==='Enter')getAni()">
         <button class="btn" style="width:auto;padding:0 20px" onclick="getAni()">بحث</button>
@@ -203,7 +203,7 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
     </div>
   </div>
 
-  <!-- 6. مشغل الصوتيات الفوري -->
+  <!-- 6. مشغل الصوتيات الفخم -->
   <div class="sec" id="s-music">
     <div class="card">
       <h2 style="margin:0 0 12px;color:#00d2ff">🎵 مشغل الصوتيات والأنمي</h2>
@@ -219,13 +219,8 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
 
       <div id="nowPlay" style="display:none;background:linear-gradient(145deg,#070d1b,#0c1830);border:1px solid #00d2ff66;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
         <img id="npImg" src="/rion.jpg" class="rion-pic" style="width:84px;height:84px;border-radius:50%;border:3px solid #00d2ff;box-shadow:0 0 20px #00d2ff66;object-fit:cover;animation:spin 10s linear infinite">
-        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-        <input type="range" id="seekBar" value="0" min="0" max="100" oninput="seekAudio(this.value)" style="padding:0;accent-color:#00d2ff;margin-bottom:8px">
-        <div style="display:flex;justify-content:center;gap:10px">
-          <button class="nb" onclick="skipAudio(-10)">⏪ -10s</button>
-          <button class="nb act" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
-          <button class="nb" onclick="skipAudio(10)">+10s ⏩</button>
-        </div>
+        <div id="npTitle" style="font-size:14px;font-weight:900;color:#fff;margin:10px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="ytPlayerBox" style="max-width:320px;margin:0 auto 10px;border-radius:12px;overflow:hidden;border:1px solid #00d2ff44"></div>
       </div>
 
       <div id="mList" style="display:grid;gap:8px"></div>
@@ -303,7 +298,6 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   </div>
 </div>
 
-<!-- شريط التنقل السفلي للجوال -->
 <div class="mbar">
   <button class="act" onclick="go('s-home',this)"><span>🏠</span>الرئيسية</button>
   <button onclick="go('s-mybot',this)"><span>🤖</span>بوتي</button>
@@ -312,63 +306,19 @@ input:focus, select:focus, textarea:focus { border-color: #00d2ff; box-shadow: 0
   <button onclick="go('s-tkt',this)"><span>🎫</span>الدعم</button>
   <button onclick="go('s-about',this)"><span>👑</span>المطورة</button>
 </div>
-<div id="ytPlayerBox" style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden"></div>
 <script>
 let B = "1", CB = "1", CUR = "", STF = "";
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
-let isPlaying = false, fakeSec = 0, progTimer = null;
 
 function playTrack(id, title, thumb) {
-  isPlaying = true;
-  fakeSec = 0;
   nowPlay.style.display = "block";
   npTitle.textContent = "🎵 " + title;
   if (thumb) npImg.src = thumb;
-  ppBtn.textContent = "⏸️ إيقاف";
   npImg.style.animationPlayState = "running";
 
   const ytHost = "www." + "youtube.com";
-  const embedUrl = `https://${ytHost}/embed/${id}?autoplay=1&enablejsapi=1&playsinline=1`;
-  ytPlayerBox.innerHTML = `<iframe id="ytFrame" width="200" height="200" src="${embedUrl}" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
-
-  clearInterval(progTimer);
-  progTimer = setInterval(() => {
-    if (isPlaying) {
-      fakeSec = Math.min(240, fakeSec + 1);
-      seekBar.value = (fakeSec / 240) * 100;
-    }
-  }, 1000);
-}
-
-function togglePlay() {
-  const f = document.getElementById("ytFrame");
-  if (!f || !f.contentWindow) return;
-  if (isPlaying) {
-    f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
-    isPlaying = false;
-    ppBtn.textContent = "▶️ تشغيل";
-    npImg.style.animationPlayState = "paused";
-  } else {
-    f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', "*");
-    isPlaying = true;
-    ppBtn.textContent = "⏸️ إيقاف";
-    npImg.style.animationPlayState = "running";
-  }
-}
-
-function seekAudio(val) {
-  const f = document.getElementById("ytFrame");
-  if (!f || !f.contentWindow) return;
-  fakeSec = Math.floor((val / 100) * 240);
-  f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [fakeSec, true] }), "*");
-}
-
-function skipAudio(sec) {
-  const f = document.getElementById("ytFrame");
-  if (!f || !f.contentWindow) return;
-  fakeSec = Math.max(0, Math.min(240, fakeSec + sec));
-  seekBar.value = (fakeSec / 240) * 100;
-  f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [fakeSec, true] }), "*");
+  const embedUrl = `https://${ytHost}/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+  ytPlayerBox.innerHTML = `<iframe width="100%" height="90" src="${embedUrl}" allow="autoplay; encrypted-media" allowfullscreen frameborder="0"></iframe>`;
 }
 
 const cp = t => { navigator.clipboard?.writeText(t); alert("✅ تم النسخ: " + t); };
@@ -453,7 +403,7 @@ async function getAni(customQuery) {
             <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:100px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
             <div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div>
             <div style="display:flex;gap:4px;margin-top:6px">
-              <a href="${ch.image.large}" target="_blank" class="nb act" style="text-decoration:none;padding:4px 8px;font-size:10px">🖼️ فتح</a>
+              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="nb act" style="text-decoration:none;padding:4px 8px;font-size:10px">⬇️ تحميل</a>
               <button class="nb" style="padding:4px 8px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
             </div>
           </div>`).join("") +
