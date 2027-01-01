@@ -379,26 +379,29 @@ function mkFrame(i) {
 }
 
 async function getAni() {
-  const s = aniQ.value.trim(); if (!s) return;
-  aniOut.innerHTML = "⏳ جاري البحث...";
+  const s = aniQ.value.trim();
+  if (!s) return;
+  aniOut.innerHTML = "⏳ جاري جلب صور الشخصية من الاستضافة...";
   try {
-    const r = await fetch("https://anilist.co", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        query: "query($s:String){Character(search:$s){name{full native}image{large}}}",
-        variables: { s }
-      })
-    });
+    const r = await fetch("/api/anime?q=" + encodeURIComponent(s));
     const d = await r.json();
-    const ch = d?.data?.Character;
-    aniOut.innerHTML = ch
-      ? `<img src="${ch.image.large}" style="width:120px;height:120px;object-fit:cover;border-radius:16px;border:2px solid #00d2ff;box-shadow:0 0 20px #00d2ff55"><div style="margin-top:8px;font-size:15px"><b>${ch.name.full}</b></div><div style="font-size:12px;color:#94a3b8">${ch.name.native || ""}</div>`
-      : "❌ لم يتم العثور على الشخصية";
+    const list = d.list || [];
+    aniOut.innerHTML = list.length
+      ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px">` +
+        list.map(ch => `
+          <div class="bitem" style="padding:10px">
+            <img src="${ch.image.large}" style="width:100px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #00d2ff">
+            <div style="margin-top:6px;font-size:13px"><b>${ch.name.full}</b></div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px">${ch.name.native || ""}</div>
+            <a href="${ch.image.large}" target="_blank" class="nb act" style="display:inline-block;text-decoration:none;padding:4px 10px;font-size:11px">🖼️ فتح الصورة</a>
+          </div>`).join("") +
+        `</div>`
+      : "❌ لم يتم العثور على صور لهذه الشخصية";
   } catch {
-    aniOut.innerHTML = "⚠️ تعذر الاتصال بمكتبة الأنمي";
+    aniOut.innerHTML = "⚠️ تعذر الاتصال بالاستضافة";
   }
 }
+
 
 function calcG() {
   const ls = gTxt.value.trim().split("\n");
