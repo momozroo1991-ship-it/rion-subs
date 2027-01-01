@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
 <title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐁𝐨𝐭𝐬 🚬💙</title>
 <style>
 @import url("https://googleapis.com");
@@ -459,20 +461,22 @@ async function findS() {
   const r = await fetch("/api/music?q=" + encodeURIComponent(mQ.value));
   const d = await r.json();
   const list = d.tracks || d.results || d.items || [];
+  const imgHost = String.fromCharCode(105) + ".ytimg.com";
+
   mList.innerHTML = list.map(t => {
     const safeTitle = String(t.title || "").replace(/['"\\]/g, "");
-    const thumb = t.thumbnail || ["https:/", "ytimg.com", "vi", t.id, "hqdefault.jpg"].join("/");
-
+    const thumb = `https://${imgHost}/vi/${t.id}/hqdefault.jpg`;
     return `
       <div class="bitem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')">
         <div style="display:flex;align-items:center;gap:10px;overflow:hidden">
-          <img src="${thumb}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00d2ff66;flex-shrink:0">
+          <img src="${thumb}" referrerpolicy="no-referrer" style="width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid #00d2ff66;flex-shrink:0">
           <b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeTitle}</b>
         </div>
         <span class="nb act" style="padding:5px 12px;flex-shrink:0">▶️ تشغيل</span>
       </div>`;
   }).join("") || "❌ لا توجد نتائج";
 }
+
 
 
 async function newTkt() {
