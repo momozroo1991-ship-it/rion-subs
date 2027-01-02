@@ -10,117 +10,143 @@
 * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
 body {
   margin: 0;
-  background: #03050a;
+  background: #040711;
   color: #f8fafc;
   min-height: 100vh;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.16), transparent 35%),
-    radial-gradient(circle at 90% 90%, rgba(139, 92, 246, 0.15), transparent 40%);
+    radial-gradient(circle at 15% 8%, rgba(14, 165, 233, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 92%, rgba(99, 102, 241, 0.14), transparent 42%);
 }
 
 /* شاشة الدخولية */
 #splash {
-  position: fixed; inset: 0; background: #020408; z-index: 999;
+  position: fixed; inset: 0; background: #020409; z-index: 999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 .sp-ring {
-  width: 108px; height: 108px; border-radius: 30px; padding: 3px;
+  width: 104px; height: 104px; border-radius: 28px; padding: 3px;
   background: linear-gradient(135deg, #38bdf8, #818cf8, #0ea5e9);
-  box-shadow: 0 0 50px rgba(56, 189, 248, 0.45);
-  animation: floatY 2.5s infinite ease-in-out;
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.45);
+  animation: floatY 2.4s infinite ease-in-out;
 }
-.sp-ring img { width: 100%; height: 100%; border-radius: 27px; object-fit: cover; }
+.sp-ring img { width: 100%; height: 100%; border-radius: 25px; object-fit: cover; }
 
-/* تخطيط الكمبيوتر (PC Layout: Sidebar + Main Workspace) */
-.app-shell { display: flex; min-height: 100vh; }
-.sidebar {
-  width: 260px; background: rgba(7, 11, 22, 0.94); backdrop-filter: blur(20px);
-  border-left: 1px solid rgba(56, 189, 248, 0.14); padding: 22px 16px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+/* الشريط العلوي */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 68px;
+  background: rgba(4, 7, 17, 0.88); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  padding: 0 26px; display: flex; justify-content: space-between; align-items: center; z-index: 60;
 }
-.main-area { flex: 1; margin-right: 260px; padding: 26px 32px 90px; max-width: 1200px; }
-
-.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 0 6px; }
-.brand img { width: 44px; height: 44px; border-radius: 14px; border: 2px solid #38bdf8; object-fit: cover; box-shadow: 0 0 18px rgba(56,189,248,0.35); }
-.s-nav { display: grid; gap: 6px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: #fff; cursor: pointer; }
+.brand img { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #38bdf8; object-fit: cover; }
+.nav { display: flex; gap: 6px; align-items: center; }
 .nb {
-  width: 100%; text-align: right; background: transparent; border: 1px solid transparent;
-  color: #94a3b8; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 700;
-  cursor: pointer; transition: 0.25s; display: flex; align-items: center; gap: 10px;
+  background: transparent; border: 1px solid transparent; color: #94a3b8;
+  padding: 7px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.25s;
 }
-.nb:hover, .nb.act {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(99, 102, 241, 0.2));
-  color: #fff; border-color: rgba(56, 189, 248, 0.35); transform: translateX(-4px);
-}
-
-/* شريط علوي للموبايل فقط */
-.mob-top { display: none; }
-.mbar { display: none; }
-
-@media (max-width: 860px) {
-  .sidebar { display: none; }
-  .main-area { margin-right: 0; padding: 78px 14px 86px; }
-  .mob-top {
-    display: flex; position: fixed; top: 0; left: 0; right: 0; height: 62px;
-    background: rgba(5, 9, 20, 0.94); backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(56, 189, 248, 0.16); padding: 0 16px;
-    justify-content: space-between; align-items: center; z-index: 65;
-  }
-  .mbar {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-    background: rgba(5, 9, 20, 0.97); border-top: 1px solid rgba(56, 189, 248, 0.2);
-    justify-content: space-around; align-items: center; z-index: 70;
-  }
-  .mbar button { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; }
-  .mbar button.act { color: #38bdf8; }
-}
-
-.sec { display: none; animation: fadeUp 0.4s ease; }
-.sec.act { display: block; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@keyframes spinSlow { 100% { transform: rotate(360deg); } }
-
-/* بطاقة VIP ثلاثية الأبعاد فخمة */
-.vip-card {
-  width: 310px; max-width: 100%; height: 185px; border-radius: 22px; padding: 20px;
-  background: linear-gradient(135deg, #0f172a, #1e1b4b, #0c4a6e);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 20px 50px rgba(14, 165, 233, 0.28), inset 0 1px 1px rgba(255,255,255,0.3);
-  display: flex; flex-direction: column; justify-content: space-between;
-  transition: transform 0.2s ease; position: relative; overflow: hidden;
-}
-.vip-card::after {
-  content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: radial-gradient(circle, rgba(56,189,248,0.18), transparent 60%); pointer-events: none;
-}
-
-.hero-grid {
-  background: linear-gradient(145deg, rgba(11, 18, 36, 0.92), rgba(6, 10, 22, 0.96));
-  border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 26px;
-  padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-}
-.card {
-  background: rgba(11, 18, 36, 0.85); border: 1px solid rgba(56, 189, 248, 0.15);
-  border-radius: 22px; padding: 22px; margin-bottom: 18px; overflow: hidden;
-}
+.nb:hover, .nb.act { color: #fff; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); }
 .pill-accent {
   background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none;
-  padding: 10px 20px; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+  padding: 9px 18px; border-radius: 99px; font-size: 12px; font-weight: 900; cursor: pointer;
   transition: 0.25s; display: inline-flex; align-items: center; gap: 6px;
   box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
 }
-.pill-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(14, 165, 233, 0.45); }
+.pill-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(14, 165, 233, 0.48); }
 .pill-dark {
-  background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.22);
-  padding: 9px 16px; border-radius: 13px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.25s;
+  background: rgba(12, 18, 36, 0.9); color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 8px 15px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.25s;
 }
 .pill-dark:hover { border-color: #38bdf8; }
 
+.wrap { max-width: 1060px; width: 92%; margin: 90px auto 95px; }
+.sec { display: none; animation: fadeUp 0.4s ease; }
+.sec.act { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+
+/* 1. قسم البطل + لوحة الجزيئات المتطايرة (Particle Morphing) */
+.hero-split {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 28px 10px; flex-wrap: wrap;
+}
+#particleCanvas {
+  width: 320px; height: 320px; max-width: 100%; border-radius: 28px;
+  background: radial-gradient(circle, rgba(14,165,233,0.08), transparent 72%);
+}
+.sys-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 12px; }
+.sys-ic {
+  width: 42px; height: 42px; border-radius: 12px; background: rgba(12, 18, 36, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.18); color: #94a3b8;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.25s;
+}
+.sys-ic.act, .sys-ic:hover { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; transform: translateY(-3px); }
+
+/* 2. معاينة لوحة التحكم التفاعلية (Sandbox Preview مثل الفيديو الثاني) */
+.sandbox {
+  background: rgba(9, 14, 28, 0.94); border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 24px; padding: 20px; margin: 28px 0;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+.sb-card {
+  background: #060a16; border: 1px solid rgba(56, 189, 248, 0.14); border-radius: 15px;
+  padding: 14px; display: flex; justify-content: space-between; align-items: center;
+}
+.tog {
+  width: 42px; height: 22px; background: #1e293b; border-radius: 99px; position: relative;
+  cursor: pointer; transition: 0.25s; flex-shrink: 0;
+}
+.tog.on { background: #0ea5e9; }
+.tog::after {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; top: 3px; right: 3px; transition: 0.25s;
+}
+.tog.on::after { right: 23px; }
+
+/* 3. مدار القروبات ثلاثي الأبعاد (3D Perspective Orbit مثل الفيديو الثاني) */
+.orbit-stage {
+  position: relative; height: 310px; margin: 24px auto; max-width: 720px;
+  display: flex; align-items: center; justify-content: center; perspective: 900px;
+}
+.orbit-plane {
+  position: relative; width: 460px; height: 460px; max-width: 90vw; max-height: 90vw;
+  border-radius: 50%; border: 1px dashed rgba(56, 189, 248, 0.28);
+  transform: rotateX(64deg); transform-style: preserve-3d;
+  animation: spinSlow 24s linear infinite;
+}
+.orb-badge {
+  position: absolute; background: rgba(11, 18, 36, 0.95); border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 8px 14px; border-radius: 14px; font-size: 11px; font-weight: 800;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8); animation: floatY 3s ease-in-out infinite;
+}
+
+/* 4. جدار التقييمات المتحرك عمودياً (Infinite Marquee مثل الفيديو الثالث) */
+.reviews-split {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; margin: 34px 0;
+}
+@media (max-width: 780px) { .reviews-split { grid-template-columns: 1fr; } }
+.marquee-box {
+  height: 310px; overflow: hidden; position: relative;
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+}
+.marquee-track { display: grid; gap: 10px; animation: scrollUp 16s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+.rev-card {
+  background: rgba(11, 18, 36, 0.9); border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 16px; padding: 14px;
+}
+
+/* البطاقات والأدوات */
+.card {
+  background: rgba(11, 18, 36, 0.86); border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 22px; padding: 22px; margin-bottom: 18px; overflow: hidden;
+}
 .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
 .pcard {
   background: rgba(7, 12, 26, 0.94); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 20px;
@@ -136,306 +162,334 @@ input, select, textarea {
   width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.2);
   background: #050914; color: #fff; font-size: 13px; outline: none;
 }
-input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
 .sw { display: flex; justify-content: space-between; align-items: center; background: #070c1a; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.15); }
-
-/* شريط التعديل المباشر للمطورة */
 #editBar {
   display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
   background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
   padding: 10px 20px; border-radius: 99px; z-index: 900; gap: 10px; align-items: center;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7); font-size: 13px; font-weight: 800;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75); font-size: 12px; font-weight: 800; flex-wrap: wrap;
 }
 .editable-active { outline: 2px dashed #38bdf8 !important; background: rgba(56, 189, 248, 0.08) !important; border-radius: 8px; padding: 2px 6px; cursor: text; }
+.mbar { display: none; }
+@media (max-width: 820px) {
+  .nav { display: none; }
+  .mbar {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+    background: rgba(4, 7, 17, 0.97); border-top: 1px solid rgba(56, 189, 248, 0.2);
+    justify-content: space-around; align-items: center; z-index: 70;
+  }
+  .mbar button { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; }
+  .mbar button.act { color: #38bdf8; }
+}
 </style>
 </head>
 <body>
 
-<!-- شريط وضع التعديل المباشر للمطورة -->
 <div id="editBar">
-  <span>✏️ وضع التعديل المباشر نشط (اضغط على أي نص لتعديله)</span>
-  <button class="pill-dark" style="padding:5px 12px" onclick="changeLogoPrompt()">🖼️ تغيير الشعار</button>
-  <button class="pill-dark" style="padding:5px 12px" onclick="addProductDirect()">➕ إضافة منتج</button>
-  <button class="pill-dark" style="background:#10b981;color:#fff;border:none;padding:5px 14px" onclick="saveLiveEdits()">💾 حفظ التعديلات</button>
-  <button class="pill-dark" style="padding:5px 10px" onclick="exitEditMode()">✕</button>
+  <span>✏️ وضع التعديل المباشر</span>
+  <button class="pill-dark" style="padding:4px 10px" onclick="changeLogoPrompt()">🖼️ الشعار</button>
+  <button class="pill-dark" style="padding:4px 10px" onclick="addProductDirect()">➕ منتج</button>
+  <button class="pill-dark" style="background:#10b981;color:#fff;border:none;padding:4px 12px" onclick="saveLiveEdits()">💾 حفظ</button>
+  <button class="pill-dark" style="padding:4px 8px" onclick="exitEditMode()">✕</button>
 </div>
 
 <div id="splash">
   <div class="sp-ring"><img src="https://pinimg.com" class="rion-pic"></div>
   <h2 style="margin:16px 0 4px;font-weight:900;color:#38bdf8">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐂𝐥𝐨𝐮𝐝 🚬💙</h2>
-  <div style="font-size:12px;color:#94a3b8">جاري تهيئة المنظومة السحابية...</div>
+  <div style="font-size:12px;color:#94a3b8">جاري تحميل الجزيئات والأنظمة...</div>
 </div>
 
-<!-- شريط الموبايل العلوي -->
-<div class="mob-top">
-  <div style="display:flex;align-items:center;gap:8px;font-weight:900">
-    <img src="https://pinimg.com" class="rion-pic" style="width:34px;height:34px;border-radius:10px;border:1.5px solid #38bdf8;object-fit:cover">
-    <span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</span>
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="pill-accent" onclick="go('s-mybot')">لوحتي</button>
+    <button class="pill-dark" onclick="go('s-cart')">🛒 السلة <span id="cartCnt" style="background:#38bdf8;color:#020409;padding:0 6px;border-radius:99px;margin-right:4px">0</span></button>
+    <button class="pill-dark" id="curBtn" onclick="toggleCurrency()">₽ روبل</button>
+    <button class="pill-dark" onclick="enableEditMode()" title="تعديل الموقع">✏️</button>
   </div>
-  <div style="display:flex;gap:6px">
-    <button class="pill-dark" id="curBtnMob" onclick="toggleCurrency()">₽ روبل</button>
-    <button class="pill-accent" style="padding:6px 12px;font-size:11px" onclick="enableEditMode()">✏️ تعديل</button>
+
+  <div class="nav">
+    <button class="nb act" onclick="go('s-home',this)">الرئيسية</button>
+    <button class="nb" onclick="go('s-store',this)">المتجر والأسعار</button>
+    <button class="nb" onclick="go('s-pair',this)">التنصيب</button>
+    <button class="nb" onclick="go('s-cmds',this)">الأوامر</button>
+    <button class="nb" onclick="go('s-tools',this)">الأدوات والصور</button>
+    <button class="nb" onclick="go('s-music',this)">الصوتيات</button>
+    <button class="nb" onclick="go('s-tkt',this)">الدعم</button>
   </div>
+
+  <div class="brand" onclick="go('s-home')"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</span><img src="https://pinimg.com" class="rion-pic"></div>
 </div>
+<div class="wrap">
+  <div id="annBox" style="display:none;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:10px 16px;border-radius:14px;text-align:center;font-size:13px;font-weight:800;margin-bottom:16px"></div>
 
-<div class="app-shell">
-  <!-- القائمة الجانبية للكمبيوتر (PC Sidebar) -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">
-        <img src="https://pinimg.com" class="rion-pic">
-        <div>
-          <div style="font-weight:900;font-size:16px">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</div>
-          <div style="font-size:11px;color:#38bdf8">Cloud Store & Bots</div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:14px">
-        <button class="pill-dark" style="flex:1" id="curBtn" onclick="toggleCurrency()">₽ روبل (RUB)</button>
-        <button class="pill-dark" onclick="go('s-cart')">🛒 <span id="cartCnt">0</span></button>
-      </div>
-
-      <div class="s-nav">
-        <button class="nb act" onclick="go('s-home',this)">🏠 الواجهة الرئيسية</button>
-        <button class="nb" onclick="go('s-store',this)">🛍️ متجر القروبات والتأسيس</button>
-        <button class="nb" onclick="go('s-pair',this)">⚡ التنصيب الفوري</button>
-        <button class="nb" onclick="go('s-mybot',this)">🎛️ لوحة تحكم بوتي</button>
-        <button class="nb" onclick="go('s-cmds',this)">📜 دليل الأوامر</button>
-        <button class="nb" onclick="go('s-tools',this)">🛠️ الأدوات والصور (16)</button>
-        <button class="nb" onclick="go('s-music',this)">🎵 مشغل الصوتيات</button>
-        <button class="nb" onclick="go('s-tkt',this)">🎫 الدعم والمبيعات</button>
-      </div>
-    </div>
-
-    <div style="display:grid;gap:8px">
-      <button class="pill-accent" style="justify-content:center" onclick="enableEditMode()">✏️ تعديل الموقع مباشرة</button>
-      <a href="/admin" target="_blank" class="pill-dark" style="text-align:center;text-decoration:none">👑 إدارة الطلبات المتقدمة</a>
-    </div>
-  </aside>
-  <main class="main-area">
-    <div id="annBox" style="display:none;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:10px 16px;border-radius:14px;text-align:center;font-size:13px;font-weight:800;margin-bottom:16px"></div>
-
-    <!-- 1. الرئيسية -->
-    <div class="sec act" id="s-home">
-      <div class="hero-grid">
-        <div style="max-width:540px">
-          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.14);color:#38bdf8;padding:5px 14px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:12px">
-            <span>● متصل بالسحابة</span> • <span id="liveTicker">تم تأسيس نقابة جديدة منذ لحظات ✨</span>
-          </div>
-          <h1 id="uiHeroTitle" class="ed-text" style="font-size:34px;font-weight:900;line-height:1.25;margin:0 0 12px">منظومة ريون السحابية لإدارة القروبات والبوتات 🚬💙</h1>
-          <p id="uiHeroSub" class="ed-text" style="color:#94a3b8;font-size:14px;margin:0 0 20px">امتلك قروبك الجاهز، أسّس نقابتك باحترافية، وفعّل بوتك الخاص باسمك وصورتك خلال ثوانٍ.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="pill-accent" style="padding:12px 24px" onclick="go('s-store')">🛍️ تصفح المتجر والباقات</button>
-            <button class="pill-dark" style="padding:12px 20px" onclick="go('s-pair')">⚡ تنصيب مجاني / VIP</button>
-          </div>
+  <!-- 1. الرئيسية (تضم جميع التأثيرات الحية) -->
+  <div class="sec act" id="s-home">
+    <div class="hero-split">
+      <div style="max-width:540px">
+        <h1 id="uiHeroTitle" class="ed-text" style="font-size:40px;font-weight:900;line-height:1.2;margin:0 0 12px">كل اللي يحتاجه<br>قروبك ونقابتك<br>في منظومة واحدة</h1>
+        <p id="uiHeroSub" class="ed-text" style="color:#94a3b8;font-size:14px;margin:0 0 18px">باسم قروبك وصورته، وتضبطه من لوحة وحدة، مع متجر متكامل للقروبات والتأسيسات.</p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <button class="pill-accent" style="padding:12px 24px;font-size:13px" onclick="go('s-store')">شوف الأنظمة والأسعار ←</button>
+          <span style="font-size:12px;color:#38bdf8;font-weight:800">★★★★★ 5.0 من 48 تقييم</span>
         </div>
 
-        <!-- بطاقة VIP ثلاثية الأبعاد تفاعلية -->
-        <div class="vip-card" id="vipCard3d" onmousemove="tiltCard(event,this)" onmouseleave="this.style.transform=''">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span style="font-size:12px;font-weight:900;color:#38bdf8;letter-spacing:1px">RION VIP PASS</span>
-            <img src="https://pinimg.com" class="rion-pic" style="width:42px;height:42px;border-radius:12px;border:1.5px solid #38bdf8;object-fit:cover">
-          </div>
+        <!-- شريط أيقونات يغير شكل الجزيئات فوراً -->
+        <div class="sys-bar">
+          <div class="sys-ic act" onclick="morphTo('shield','🛡️ درع الحماية المتقدم','أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان.',this)">🛡️</div>
+          <div class="sys-ic" onclick="morphTo('crown','👑 القروبات الجاهزة','قروبات مفعلة ومجهزة بالكامل بأعضائها وقوانينها.',this)">👑</div>
+          <div class="sys-ic" onclick="morphTo('castle','🏗️ تأسيس النقابات','تأسيس كامل للنقابة مع بوت الحسبة والفروع والرتب.',this)">🏗️</div>
+          <div class="sys-ic" onclick="morphTo('music','🎵 استوديو الصوتيات والصور','تشغيل الأغاني في الخلفية وبحث 16 صورة بالتحميل المباشر.',this)">🎵</div>
+          <div class="sys-ic" onclick="morphTo('heart','💖 مساعد ريون الذكي','ذكاء اصطناعي يرد على الأعضاء ويدير الفعاليات تلقائياً.',this)">💖</div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(11,18,36,0.92);border:1px solid rgba(56,189,248,0.22);padding:14px 18px;border-radius:16px">
           <div>
-            <div style="font-size:18px;font-weight:900;color:#fff">عضوية النخبة السحابية</div>
-            <div style="font-size:11px;color:#94a3b8;margin-top:2px">المقاعد المتاحة الآن: <b id="slotsTxt" style="color:#10b981">15</b> / 15</div>
+            <b id="sysTitle" style="font-size:15px;color:#38bdf8">🛡️ درع الحماية المتقدم</b>
+            <div id="sysDesc" style="font-size:12px;color:#cbd5e1;margin-top:2px">أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان.</div>
           </div>
+          <button class="pill-accent" onclick="go('s-store')">أبي هذا</button>
         </div>
       </div>
 
-      <!-- بطاقات المزايا السريعة -->
-      <div class="bento" style="margin-top:18px">
-        <div class="card" style="margin:0"><b style="color:#38bdf8">👑 قروبات جاهزة</b><p style="font-size:12px;color:#94a3b8;margin:6px 0 0">قروبات نشطة بأعضاء حقيقيين جاهزة للنقل الفوري باسمك.</p></div>
-        <div class="card" style="margin:0"><b style="color:#38bdf8">🏗️ تأسيس نقابات</b><p style="font-size:12px;color:#94a3b8;margin:6px 0 0">إعداد القوانين والرتب والفروع وبوت الحسبة والحماية.</p></div>
-        <div class="card" style="margin:0"><b style="color:#38bdf8">🤖 بوتات خاصة 24/7</b><p style="font-size:12px;color:#94a3b8;margin:6px 0 0">بوت باسمك وصورتك مع لوحة تحكم لتشغيل وإيقاف الأنظمة.</p></div>
+      <!-- لوحة الجزيئات المتطايرة (Particle Morphing) -->
+      <canvas id="particleCanvas" width="320" height="320"></canvas>
+    </div>
+
+    <!-- معاينة لوحة التحكم الحية (جرّبها بنفسك) -->
+    <div style="text-align:center;margin-top:26px">
+      <h2 style="font-size:24px;font-weight:900;margin:0">الشكل اللي تبي. باللي يناسبك.</h2>
+      <p style="color:#94a3b8;font-size:13px;margin:4px 0 0">شغّل الأنظمة، عدّل رسائلك، وشوف التغيير قبل ما تحفظه.</p>
+    </div>
+    <div class="sandbox">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(56,189,248,0.14);padding-bottom:12px">
+        <b style="color:#38bdf8">🎛️ معاينة الأنظمة التفاعلية (اضغط للتجربة)</b>
+        <span style="font-size:11px;color:#10b981;font-weight:800">● المقاعد المتاحة: <span id="slotsTxt">15</span> / 15</span>
+      </div>
+      <div class="sb-grid">
+        <div class="sb-card"><div><b>🛡️ مضاد الروابط والتخريب</b><div style="font-size:11px;color:#94a3b8">طرد تلقائي للمخربين</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sb-card"><div><b>👋 الترحيب التلقائي</b><div style="font-size:11px;color:#94a3b8">يرحّب بالأعضاء الجدد بصورة</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sb-card"><div><b>⚔️ حسبة النقابات</b><div style="font-size:11px;color:#94a3b8">فرز النقاط والرتب تلقائياً</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="sb-card"><div><b>💖 الردود الذكية AI</b><div style="font-size:11px;color:#94a3b8">مساعد متفاعل 24 ساعة</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
       </div>
     </div>
 
-    <!-- 2. المتجر والباقات -->
-    <div class="sec" id="s-store">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-        <div>
-          <h2 id="uiStoreTitle" class="ed-text" style="font-size:24px;font-weight:900;margin:0;color:#38bdf8">🛍️ متجر القروبات والتأسيسات والبوتات</h2>
-          <p style="color:#94a3b8;font-size:12px;margin:4px 0 0">بدّل العملة بين الروبل (₽) واليوان (¥) وأضف طلبك للسلة</p>
-        </div>
-        <button class="pill-accent" onclick="go('s-cart')">🛒 عرض السلة (<span id="cartCnt2">0</span>)</button>
-      </div>
-      <div class="bento" id="storeGrid"></div>
-    </div>
-
-    <!-- 3. السلة وإتمام الطلب -->
-    <div class="sec" id="s-cart">
-      <div class="card">
-        <h2 style="margin:0 0 14px;color:#38bdf8">🛒 سلة المشتريات</h2>
-        <div id="cartList" style="display:grid;gap:8px;margin-bottom:14px"></div>
-        <div style="background:#050914;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border:1px solid rgba(56,189,248,0.2)">
-          <span>الإجمالي:</span>
-          <b style="font-size:20px;color:#38bdf8" id="cartTotal">0 ₽</b>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
-          <input id="ordName" placeholder="اسمك">
-          <input id="ordPh" placeholder="رقم واتسابك 974..." dir="ltr">
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
-          <button class="pill-accent" style="justify-content:center;padding:13px" onclick="checkout('تذكرة شراء تلقائية')">🎫 فتح تذكرة شراء</button>
-          <button class="pill-dark" style="padding:13px" onclick="checkout('واتساب المطورة')">💬 إرسال الطلب لواتساب</button>
-        </div>
+    <!-- مدار القروبات ثلاثي الأبعاد -->
+    <div style="text-align:center;margin-top:34px">
+      <h2 style="font-size:24px;font-weight:900;margin:0">قروبات ونقابات تشتغل على 𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</h2>
+      <div class="orbit-stage">
+        <div class="orbit-plane"></div>
+        <img src="https://pinimg.com" class="rion-pic" style="width:74px;height:74px;border-radius:22px;border:2px solid #38bdf8;z-index:2;object-fit:cover;box-shadow:0 0 30px rgba(56,189,248,0.4)">
+        <div class="orb-badge" style="top:18px;left:18%">⚔️ نقابة الشادو <span style="color:#38bdf8">1,096 عضو</span></div>
+        <div class="orb-badge" style="top:35px;right:15%">🚬 عائلة أكاو <span style="color:#38bdf8">840 عضو</span></div>
+        <div class="orb-badge" style="bottom:22px;left:20%">👑 مملكة النخبة <span style="color:#38bdf8">615 عضو</span></div>
+        <div class="orb-badge" style="bottom:28px;right:18%">⚡ قروب ساكاموتو <span style="color:#38bdf8">547 عضو</span></div>
       </div>
     </div>
 
-    <!-- 4. لوحة تحكم بوتي -->
-    <div class="sec" id="s-mybot">
-      <div class="card">
-        <h2 style="margin:0 0 12px;color:#38bdf8">🎛️ لوحة تحكم البوت والقروب</h2>
-        <div style="display:flex;gap:8px;margin-bottom:14px">
-          <input id="mbPh" placeholder="أدخل رقمك المنصّب 974..." dir="ltr">
-          <button class="pill-accent" onclick="loadMyBot()">دخول اللوحة</button>
+    <!-- جدار التقييمات المتحرك عمودياً (مثل الفيديو الثالث) -->
+    <div class="reviews-split">
+      <div class="marquee-box">
+        <div class="marquee-track">
+          <div class="rev-card"><b>👑 KHALED • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">بوت جامد ومستقل، استلمت التأسيس خلال دقائق!</p></div>
+          <div class="rev-card"><b>💙 LAMA • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">أفضل متجر بوتات وقروبات تعاملت معه، سرعة وفخامة.</p></div>
+          <div class="rev-card"><b>⚔️ DEXTER • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">حسبة النقابات والحماية شغالة 24 ساعة بدون أي تعليق.</p></div>
+          <div class="rev-card"><b>✨ TARK • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">شريت قروب جاهز مع البوت وكل شي مرتب على أكمل وجه.</p></div>
+          <div class="rev-card"><b>👑 KHALED • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">بوت جامد ومستقل، استلمت التأسيس خلال دقائق!</p></div>
+          <div class="rev-card"><b>💙 LAMA • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">أفضل متجر بوتات وقروبات تعاملت معه، سرعة وفخامة.</p></div>
         </div>
-        <div id="mbPanel" style="display:none">
-          <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px">
-            <div><label style="font-size:12px;color:#94a3b8">اسم البوت</label><input id="cBotName" placeholder="Rion Akao Bot"></div>
-            <div><label style="font-size:12px;color:#94a3b8">بادئة الأوامر</label><input id="cPrefix" placeholder="." dir="ltr"></div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:14px">
-            <label class="sw"><span>🛡️ نظام الحماية</span><input type="checkbox" id="sysProt" style="width:auto"></label>
-            <label class="sw"><span>👋 الترحيب</span><input type="checkbox" id="sysWelc" style="width:auto"></label>
-            <label class="sw"><span>🎮 الألعاب</span><input type="checkbox" id="sysGame" style="width:auto"></label>
-            <label class="sw"><span>💖 الذكاء AI</span><input type="checkbox" id="sysAi" style="width:auto"></label>
-            <label class="sw"><span>🎀 التحميل</span><input type="checkbox" id="sysMedia" style="width:auto"></label>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="pill-accent" style="flex:2;justify-content:center;padding:12px" onclick="saveMyBot()">💾 حفظ التغييرات</button>
-            <button class="pill-dark" style="flex:1;padding:12px" onclick="mbRun('restart')">🔄 إعادة تشغيل</button>
-            <button class="pill-dark" style="flex:1;padding:12px;color:#fb7185" onclick="mbRun('stop')">🗑️ إيقاف</button>
-          </div>
+      </div>
+      <div style="text-align:right">
+        <h2 style="font-size:28px;font-weight:900;margin:0">وش يقولون<br>عملاءنا عنا</h2>
+        <div style="font-size:52px;font-weight:900;color:#38bdf8;line-height:1.1;margin:8px 0">5.0</div>
+        <div style="color:#38bdf8;font-size:18px">★★★★★</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px">من 48 تقييم حقيقي من أصحاب القروبات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. المتجر والأسعار -->
+  <div class="sec" id="s-store">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+      <div>
+        <h2 id="uiStoreTitle" class="ed-text" style="font-size:24px;font-weight:900;margin:0;color:#38bdf8">🛍️ متجر القروبات والتأسيسات والبوتات</h2>
+        <p style="color:#94a3b8;font-size:12px;margin:4px 0 0">بدّل العملة بين الروبل (₽) واليوان (¥) وأضف طلبك للسلة</p>
+      </div>
+      <button class="pill-accent" onclick="go('s-cart')">🛒 عرض السلة (<span id="cartCnt2">0</span>)</button>
+    </div>
+    <div class="bento" id="storeGrid"></div>
+  </div>
+
+  <!-- 3. السلة -->
+  <div class="sec" id="s-cart">
+    <div class="card">
+      <h2 style="margin:0 0 14px;color:#38bdf8">🛒 سلة المشتريات</h2>
+      <div id="cartList" style="display:grid;gap:8px;margin-bottom:14px"></div>
+      <div style="background:#050914;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border:1px solid rgba(56,189,248,0.2)">
+        <span>الإجمالي:</span>
+        <b style="font-size:20px;color:#38bdf8" id="cartTotal">0 ₽</b>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <input id="ordName" placeholder="اسمك">
+        <input id="ordPh" placeholder="رقم واتسابك 974..." dir="ltr">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
+        <button class="pill-accent" style="justify-content:center;padding:13px" onclick="checkout('تذكرة شراء تلقائية')">🎫 فتح تذكرة شراء</button>
+        <button class="pill-dark" style="padding:13px" onclick="checkout('واتساب المطورة')">💬 إرسال الطلب لواتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. لوحتي -->
+  <div class="sec" id="s-mybot">
+    <div class="card">
+      <h2 style="margin:0 0 12px;color:#38bdf8">🎛️ لوحة تحكم البوت والقروب</h2>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <input id="mbPh" placeholder="أدخل رقمك المنصّب 974..." dir="ltr">
+        <button class="pill-accent" onclick="loadMyBot()">دخول اللوحة</button>
+      </div>
+      <div id="mbPanel" style="display:none">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px">
+          <div><label style="font-size:12px;color:#94a3b8">اسم البوت</label><input id="cBotName" placeholder="Rion Akao Bot"></div>
+          <div><label style="font-size:12px;color:#94a3b8">بادئة الأوامر</label><input id="cPrefix" placeholder="." dir="ltr"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:14px">
+          <label class="sw"><span>🛡️ نظام الحماية</span><input type="checkbox" id="sysProt" style="width:auto"></label>
+          <label class="sw"><span>👋 الترحيب</span><input type="checkbox" id="sysWelc" style="width:auto"></label>
+          <label class="sw"><span>🎮 الألعاب</span><input type="checkbox" id="sysGame" style="width:auto"></label>
+          <label class="sw"><span>💖 الذكاء AI</span><input type="checkbox" id="sysAi" style="width:auto"></label>
+          <label class="sw"><span>🎀 التحميل</span><input type="checkbox" id="sysMedia" style="width:auto"></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="pill-accent" style="flex:2;justify-content:center;padding:12px" onclick="saveMyBot()">💾 حفظ التغييرات</button>
+          <button class="pill-dark" style="flex:1;padding:12px" onclick="mbRun('restart')">🔄 إعادة تشغيل</button>
+          <button class="pill-dark" style="flex:1;padding:12px;color:#fb7185" onclick="mbRun('stop')">🗑️ إيقاف</button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- 5. التنصيب الفوري -->
-    <div class="sec" id="s-pair">
-      <div class="card">
-        <h2 style="margin:0 0 12px;color:#38bdf8">⚡ تنصيب وتفعيل البوت</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px">
-          <div class="bitem sel" onclick="pick('1',this)"><b>🛡️ الحماية</b></div>
-          <div class="bitem" onclick="pick('2',this)"><b>🎀 التحميل</b></div>
-          <div class="bitem" onclick="pick('3',this)"><b>✨ النقابات</b></div>
-          <div class="bitem" onclick="pick('4',this)"><b>💖 الذكاء AI</b></div>
-          <div class="bitem" onclick="pick('5',this)"><b>🚬 الزرف</b></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-          <input id="phInp" placeholder="رقم الواتساب مع رمز الدولة 974..." dir="ltr">
-          <input id="invInp" placeholder="كود الدعوة أو كود التفعيل VIP" dir="ltr">
-        </div>
-        <button class="pill-accent" style="width:100%;justify-content:center;padding:13px" onclick="pairNow()">🔑 استخراج كود الاقتران</button>
-        <div id="pairOut" style="display:none;margin-top:14px;background:#050914;padding:16px;border-radius:14px;text-align:center"></div>
+  <!-- 5. التنصيب -->
+  <div class="sec" id="s-pair">
+    <div class="card">
+      <h2 style="margin:0 0 12px;color:#38bdf8">⚡ تنصيب وتفعيل البوت</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px">
+        <div class="bitem sel" onclick="pick('1',this)"><b>🛡️ الحماية</b></div>
+        <div class="bitem" onclick="pick('2',this)"><b>🎀 التحميل</b></div>
+        <div class="bitem" onclick="pick('3',this)"><b>✨ النقابات</b></div>
+        <div class="bitem" onclick="pick('4',this)"><b>💖 الذكاء AI</b></div>
+        <div class="bitem" onclick="pick('5',this)"><b>🚬 الزرف</b></div>
       </div>
-    </div>
-
-    <!-- 6. الأوامر -->
-    <div class="sec" id="s-cmds">
-      <div class="card">
-        <h2 style="margin:0 0 12px;color:#38bdf8">📜 دليل الأوامر الحقيقية</h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-          <button class="nb act ctb" onclick="setCb('1',this)">🛡️ الحماية</button>
-          <button class="nb ctb" onclick="setCb('2',this)">🎀 التحميل</button>
-          <button class="nb ctb" onclick="setCb('3',this)">✨ النقابات</button>
-          <button class="nb ctb" onclick="setCb('4',this)">💖 الذكاء AI</button>
-          <button class="nb ctb" onclick="setCb('5',this)">🚬 الزرف</button>
-        </div>
-        <input id="cQ" oninput="drawC()" placeholder="🔎 ابحث عن أمر..." style="margin-bottom:10px">
-        <div id="cCount" style="font-size:12px;color:#94a3b8;margin-bottom:8px"></div>
-        <div id="cGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;max-height:320px;overflow-y:auto"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <input id="phInp" placeholder="رقم الواتساب مع رمز الدولة 974..." dir="ltr">
+        <input id="invInp" placeholder="كود الدعوة أو كود التفعيل VIP" dir="ltr">
       </div>
+      <button class="pill-accent" style="width:100%;justify-content:center;padding:13px" onclick="pairNow()">🔑 استخراج كود الاقتران</button>
+      <div id="pairOut" style="display:none;margin-top:14px;background:#050914;padding:16px;border-radius:14px;text-align:center"></div>
     </div>
+  </div>
 
-    <!-- 7. الأدوات والصور الـ 16 وحاسبة النقابات -->
-    <div class="sec" id="s-tools">
-      <div class="card">
-        <h2 style="margin:0 0 12px;color:#38bdf8">🛠️ استوديو الأدوات وباحث الصور (16 صورة)</h2>
-        <input id="stIn" oninput="mkNames()" placeholder="✨ اكتب اسمك لزخرفته فوراً..." style="margin-bottom:10px">
-        <div id="stOut" style="display:grid;gap:8px;margin-bottom:16px"></div>
-
-        <h3 style="font-size:15px;color:#38bdf8">🔎 باحث الصور والخلفيات (16 صورة + تحميل مباشر)</h3>
-        <div style="display:flex;gap:8px">
-          <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي..." onkeydown="if(event.key==='Enter')getAni()">
-          <button class="pill-accent" onclick="getAni()">بحث</button>
-        </div>
-        <div id="aniOut" style="margin-top:12px;text-align:center"></div>
-
-        <h3 style="font-size:15px;margin-top:18px;color:#38bdf8">⚔️ حاسبة نقاط النقابات</h3>
-        <textarea id="gTxt" rows="3" placeholder="ريون 150&#10;رانيا 120" style="margin-bottom:8px"></textarea>
-        <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="calcG()">📊 حساب الترتيب ونسخ النتيجة</button>
-        <pre id="gOut" style="display:none;background:#050914;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre>
+  <!-- 6. الأوامر -->
+  <div class="sec" id="s-cmds">
+    <div class="card">
+      <h2 style="margin:0 0 12px;color:#38bdf8">📜 دليل الأوامر الحقيقية</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="nb act ctb" onclick="setCb('1',this)">🛡️ الحماية</button>
+        <button class="nb ctb" onclick="setCb('2',this)">🎀 التحميل</button>
+        <button class="nb ctb" onclick="setCb('3',this)">✨ النقابات</button>
+        <button class="nb ctb" onclick="setCb('4',this)">💖 الذكاء AI</button>
+        <button class="nb ctb" onclick="setCb('5',this)">🚬 الزرف</button>
       </div>
+      <input id="cQ" oninput="drawC()" placeholder="🔎 ابحث عن أمر..." style="margin-bottom:10px">
+      <div id="cCount" style="font-size:12px;color:#94a3b8;margin-bottom:8px"></div>
+      <div id="cGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;max-height:320px;overflow-y:auto"></div>
     </div>
+  </div>
 
-    <!-- 8. الصوتيات -->
-    <div class="sec" id="s-music">
-      <div class="card">
-        <h2 style="margin:0 0 12px;color:#38bdf8">🎵 مشغل الصوتيات في الخلفية</h2>
-        <div style="display:flex;gap:8px;margin-bottom:14px">
-          <input id="mQ" placeholder="ابحث عن أي أغنية أو شارة أنمي..." onkeydown="if(event.key==='Enter')findS()">
-          <button class="pill-accent" onclick="findS()">بحث</button>
-        </div>
-        <div id="nowPlay" style="display:none;background:#050914;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
-          <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #38bdf8;object-fit:cover;animation:spinSlow 10s linear infinite">
-          <div id="npTitle" style="font-size:14px;font-weight:900;margin:10px 0 6px"></div>
-          <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;margin-bottom:8px">
-          <div style="display:flex;justify-content:center;gap:10px">
-            <button class="pill-dark" onclick="au.currentTime=Math.max(0,au.currentTime-10)">⏪ -10s</button>
-            <button class="pill-accent" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
-            <button class="pill-dark" onclick="au.currentTime=Math.min(au.duration||0,au.currentTime+10)">+10s ⏩</button>
-          </div>
-        </div>
-        <audio id="au" ontimeupdate="if(au.duration)seekBar.value=(au.currentTime/au.duration)*100" onended="ppBtn.textContent='▶️ تشغيل'"></audio>
-        <div id="mList" style="display:grid;gap:8px"></div>
+  <!-- 7. الأدوات والصور الـ 16 وحاسبة النقابات -->
+  <div class="sec" id="s-tools">
+    <div class="card">
+      <h2 style="margin:0 0 12px;color:#38bdf8">🛠️ استوديو الأدوات وباحث الصور (16 صورة)</h2>
+      <input id="stIn" oninput="mkNames()" placeholder="✨ اكتب اسمك لزخرفته فوراً..." style="margin-bottom:10px">
+      <div id="stOut" style="display:grid;gap:8px;margin-bottom:16px"></div>
+
+      <h3 style="font-size:15px;color:#38bdf8">🔎 باحث الصور والخلفيات (16 صورة + تحميل مباشر)</h3>
+      <div style="display:flex;gap:8px">
+        <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي..." onkeydown="if(event.key==='Enter')getAni()">
+        <button class="pill-accent" onclick="getAni()">بحث</button>
       </div>
+      <div id="aniOut" style="margin-top:12px;text-align:center"></div>
+
+      <h3 style="font-size:15px;margin-top:18px;color:#38bdf8">⚔️ حاسبة نقاط النقابات</h3>
+      <textarea id="gTxt" rows="3" placeholder="ريون 150&#10;رانيا 120" style="margin-bottom:8px"></textarea>
+      <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="calcG()">📊 حساب الترتيب ونسخ النتيجة</button>
+      <pre id="gOut" style="display:none;background:#050914;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre>
     </div>
+  </div>
 
-    <!-- 9. الدعم والتذاكر -->
-    <div class="sec" id="s-tkt">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0;color:#38bdf8">🎫 مركز الدعم والمبيعات</h2>
-          <button class="pill-dark" onclick="stfBox.style.display=stfBox.style.display==='block'?'none':'block'">🛡️ دخول المشرفين</button>
-        </div>
-        <div id="stfBox" style="display:none;background:#050914;padding:12px;border-radius:14px;margin-bottom:12px">
-          <div style="display:flex;gap:6px;margin-bottom:6px">
-            <input id="stfPh" placeholder="رقم واتساب المشرف 974..." dir="ltr">
-            <button class="pill-accent" onclick="otpStf()">إرسال كود</button>
-          </div>
-          <div style="display:flex;gap:6px">
-            <input id="stfOtp" placeholder="كود التحقق" dir="ltr">
-            <button class="pill-accent" onclick="logStf()">دخول</button>
-          </div>
-          <div id="stfList" style="margin-top:8px"></div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-          <input id="tkU" placeholder="اسمك أو رقمك">
-          <select id="tkC"><option>شراء قروب أو تأسيس</option><option>طلب بوت VIP</option><option>مشكلة تنصيب</option></select>
-        </div>
-        <input id="tkM" placeholder="اكتب تفاصيل طلبك أو استفسارك..." style="margin-bottom:10px">
-        <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="newTkt()">📩 فتح تذكرة</button>
-
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <input id="tkId" placeholder="رقم التذكرة مثل T-1234" dir="ltr">
-          <button class="pill-dark" onclick="getTkt()">متابعة</button>
-        </div>
-        <div id="tkOut" style="margin-top:10px"></div>
-
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
-          <a id="lWa" href="https://wa.me" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">💬 واتساب</a>
-          <a id="lTg" href="https://t.me" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">✈️ تيليجرام</a>
-          <a id="lCh" href="https://whatsapp.com" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">📢 القناة</a>
+  <!-- 8. الصوتيات -->
+  <div class="sec" id="s-music">
+    <div class="card">
+      <h2 style="margin:0 0 12px;color:#38bdf8">🎵 مشغل الصوتيات في الخلفية</h2>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <input id="mQ" placeholder="ابحث عن أي أغنية أو شارة أنمي..." onkeydown="if(event.key==='Enter')findS()">
+        <button class="pill-accent" onclick="findS()">بحث</button>
+      </div>
+      <div id="nowPlay" style="display:none;background:#050914;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
+        <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #38bdf8;object-fit:cover;animation:spinSlow 10s linear infinite">
+        <div id="npTitle" style="font-size:14px;font-weight:900;margin:10px 0 6px"></div>
+        <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;margin-bottom:8px">
+        <div style="display:flex;justify-content:center;gap:10px">
+          <button class="pill-dark" onclick="au.currentTime=Math.max(0,au.currentTime-10)">⏪ -10s</button>
+          <button class="pill-accent" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
+          <button class="pill-dark" onclick="au.currentTime=Math.min(au.duration||0,au.currentTime+10)">+10s ⏩</button>
         </div>
       </div>
+      <audio id="au" ontimeupdate="if(au.duration)seekBar.value=(au.currentTime/au.duration)*100" onended="ppBtn.textContent='▶️ تشغيل'"></audio>
+      <div id="mList" style="display:grid;gap:8px"></div>
     </div>
-  </main>
+  </div>
+
+  <!-- 9. الدعم والتذاكر -->
+  <div class="sec" id="s-tkt">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0;color:#38bdf8">🎫 مركز الدعم والمبيعات</h2>
+        <button class="pill-dark" onclick="stfBox.style.display=stfBox.style.display==='block'?'none':'block'">🛡️ دخول المشرفين</button>
+      </div>
+      <div id="stfBox" style="display:none;background:#050914;padding:12px;border-radius:14px;margin-bottom:12px">
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <input id="stfPh" placeholder="رقم واتساب المشرف 974..." dir="ltr">
+          <button class="pill-accent" onclick="otpStf()">إرسال كود</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <input id="stfOtp" placeholder="كود التحقق" dir="ltr">
+          <button class="pill-accent" onclick="logStf()">دخول</button>
+        </div>
+        <div id="stfList" style="margin-top:8px"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+        <input id="tkU" placeholder="اسمك أو رقمك">
+        <select id="tkC"><option>شراء قروب أو تأسيس</option><option>طلب بوت VIP</option><option>مشكلة تنصيب</option></select>
+      </div>
+      <input id="tkM" placeholder="اكتب تفاصيل طلبك أو استفسارك..." style="margin-bottom:10px">
+      <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="newTkt()">📩 فتح تذكرة</button>
+
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input id="tkId" placeholder="رقم التذكرة مثل T-1234" dir="ltr">
+        <button class="pill-dark" onclick="getTkt()">متابعة</button>
+      </div>
+      <div id="tkOut" style="margin-top:10px"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+        <a id="lWa" href="https://wa.me" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">💬 واتساب</a>
+        <a id="lTg" href="https://t.me" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">✈️ تيليجرام</a>
+        <a id="lCh" href="https://whatsapp.com" target="_blank" class="pill-dark" style="text-decoration:none;text-align:center">📢 القناة</a>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- شريط التنقل السفلي للجوال -->
 <div class="mbar">
   <button class="act" onclick="go('s-home',this)"><span>🏠</span>الرئيسية</button>
   <button onclick="go('s-store',this)"><span>🛍️</span>المتجر</button>
@@ -450,7 +504,7 @@ setTimeout(() => { document.getElementById("splash")?.classList.add("hide"); }, 
 let B = "1", CB = "1", CUR = "", STF = "", pollTimer = null, CUR_MODE = "RUB", ADMIN_PASS = "", EDIT_MODE = false;
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
 let CART = JSON.parse(localStorage.getItem("rion_cart") || "[]");
-let CURRENT_LOGO = "https://pinimg.com";
+let CURRENT_LOGO = "https://anilist.co";
 
 let CATALOG = [
   { name: "👑 قروب واتساب جاهز ومفعّل", desc: "قروب نشط بأعضاء حقيقيين جاهز للنقل الفوري باسمك.", rub: 450, cny: 35, tag: "قروبات" },
@@ -459,7 +513,6 @@ let CATALOG = [
   { name: "🛡️ نظام الحماية والطرد التلقائي", desc: "حماية متقدمة ضد الروابط والتخريب مع سجل كامل.", rub: 200, cny: 16, tag: "أنظمة" }
 ];
 
-// حركة البطاقة ثلاثية الأبعاد
 function tiltCard(e, el) {
   const r = el.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5;
@@ -467,7 +520,6 @@ function tiltCard(e, el) {
   el.style.transform = `perspective(700px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
 }
 
-// شريط التحديثات الحية المتحرك
 const tickers = [
   "تم تأسيس نقابة جديدة بنجاح ✨",
   "تم تفعيل بوت VIP سحابي 24/7 🤖",
@@ -481,7 +533,6 @@ setInterval(() => {
   if (el) el.textContent = tickers[tIdx];
 }, 4000);
 
-// وضع التعديل المباشر في الموقع (Live Visual Editor)
 async function enableEditMode() {
   const p = prompt("👑 أدخل كلمة مرور المطورة لتعديل النصوص والأسعار مباشرة:");
   if (!p) return;
@@ -560,18 +611,19 @@ function renderCatalog() {
     <div class="pcard">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:11px;color:#38bdf8;font-weight:800" ${EDIT_MODE ? `contenteditable="true" onblur="CATALOG[\${idx}].tag=this.textContent"` : ""}>${it.tag}</span>
-          ${EDIT_MODE ? `<button class="pill-dark" style="padding:2px 8px;color:#fb7185" onclick="CATALOG.splice(\${idx},1);renderCatalog()">حذف</button>` : ""}
+          <span style="font-size:11px;color:#38bdf8;font-weight:800" ${EDIT_MODE ? `contenteditable="true" onblur="CATALOG[${idx}].tag=this.textContent"` : ""}>${it.tag}</span>
+          ${EDIT_MODE ? `<button class="pill-dark" style="padding:2px 8px;color:#fb7185" onclick="CATALOG.splice(${idx},1);renderCatalog()">حذف</button>` : ""}
         </div>
-        <h3 style="margin:6px 0;font-size:16px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[\({idx}].name=this.textContent"` : ""}>${it.name}</h3> <p style="font-size:12px;color:#94a3b8;line-height:1.6;margin:0 0 14px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[\){idx}].desc=this.textContent"` : ""}>${it.desc}</p>
+        <h3 style="margin:6px 0;font-size:16px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[${idx}].name=this.textContent"` : ""}>${it.name}</h3>
+        <p style="font-size:12px;color:#94a3b8;line-height:1.6;margin:0 0 14px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[${idx}].desc=this.textContent"` : ""}>${it.desc}</p>
       </div>
       <div>
         ${EDIT_MODE
           ? `<div style="display:flex;gap:6px;margin-bottom:8px">
-               <input type="number" value="\({it.rub}" onchange="CATALOG[\){idx}].rub=+this.value" placeholder="روبل ₽">
-               <input type="number" value="\({it.cny}" onchange="CATALOG[\){idx}].cny=+this.value" placeholder="يوان ¥">
+               <input type="number" value="${it.rub}" onchange="CATALOG[${idx}].rub=+this.value" placeholder="روبل ₽">
+               <input type="number" value="${it.cny}" onchange="CATALOG[${idx}].cny=+this.value" placeholder="يوان ¥">
              </div>`
-          : `<div style="font-size:20px;font-weight:900;margin-bottom:10px;color:#fff">\${fmtPrice(it)}</div>`
+          : `<div style="font-size:20px;font-weight:900;margin-bottom:10px;color:#fff">${fmtPrice(it)}</div>`
         }
         <button class="pill-accent" style="width:100%;justify-content:center;padding:11px" onclick="addCart(${idx})">أضف للسلة 🛒</button>
       </div>
@@ -799,7 +851,7 @@ async function getTkt() {
   const d = await r.json();
   if (!d.success) { tkOut.innerHTML = d.error; return; }
   CUR = d.ticket.id;
-  tkOut.innerHTML = `<div style="background:#050914;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#0f172a;padding:8px;border-radius:8px;font-size:12px"><b>m.from:</b> {m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-accent" onclick="repT('reply')">إرسال</button></div></div>`;
+  tkOut.innerHTML = `<div style="background:#050914;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#0f172a;padding:8px;border-radius:8px;font-size:12px"><b>${m.from}:</b> ${m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-accent" onclick="repT('reply')">إرسال</button></div></div>`;
 }
 
 async function repT(act) {
@@ -807,27 +859,19 @@ async function repT(act) {
   const d = await r.json();
   if (d.ticket) getTkt();
 }
+
 async function otpStf() {
-  const r = await fetch("/api/ticket/staff-otp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone: stfPh.value })
-  });
+  const r = await fetch("/api/ticket/staff-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: stfPh.value }) });
   const d = await r.json();
   alert(d.success ? "✅ أُرسل كود التحقق إلى واتسابك!" : d.error);
 }
 
 async function logStf() {
-  const r = await fetch("/api/ticket/staff-login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone: stfPh.value, code: stfOtp.value })
-  });
+  const r = await fetch("/api/ticket/staff-login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: stfPh.value, code: stfOtp.value }) });
   const d = await r.json();
   if (!d.success) return alert(d.error);
   STF = d.staffName;
-  stfList.innerHTML = d.tickets.filter(t => t.status === "open")
-    .map(t => `<div style="padding:6px;font-size:12px"><b>${t.id}</b> - ${t.user} <button class="pill-accent" onclick="tkId.value='${t.id}';getTkt()">فتح</button></div>`).join("");
+  stfList.innerHTML = d.tickets.filter(t => t.status === "open").map(t => `<div style="padding:6px;font-size:12px"><b>${t.id}</b> - ${t.user} <button class="pill-accent" onclick="tkId.value='${t.id}';getTkt()">فتح</button></div>`).join("");
 }
 
 function fixUrl(u, fallback) {
