@@ -25,14 +25,14 @@ body {
 }
 #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 .sp-ring {
-  width: 105px; height: 105px; border-radius: 28px; padding: 3px;
+  width: 96px; height: 96px; border-radius: 26px; padding: 3px;
   background: linear-gradient(135deg, #ffffff, #3f3f46, #09090b);
   box-shadow: 0 0 60px rgba(255, 255, 255, 0.18);
   animation: floatY 2.4s infinite ease-in-out;
 }
-.sp-ring img { width: 100%; height: 100%; border-radius: 25px; object-fit: cover; }
+.sp-ring img { width: 100%; height: 100%; border-radius: 23px; object-fit: cover; }
 
-/* الهيدر العلوي الفاخر (نفس ستايل Trivus) */
+/* الهيدر العلوي الفاخر */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; height: 68px;
   background: rgba(5, 5, 5, 0.86); backdrop-filter: blur(22px);
@@ -58,74 +58,87 @@ body {
 }
 .pill-dark:hover { border-color: #fff; color: #fff; }
 
-.wrap { max-width: 980px; width: 92%; margin: 92px auto 95px; }
+.wrap { max-width: 1020px; width: 92%; margin: 90px auto 95px; }
 .sec { display: none; animation: fadeUp 0.45s cubic-bezier(.16,1,.3,1); }
 .sec.act { display: block; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-/* قسم البطل العائم */
+/* 1. قسم البطل + محرك الجزيئات ثلاثي الأبعاد (3D Particle Morphing Canvas) */
 .hero-box {
-  display: flex; align-items: center; justify-content: space-between; gap: 30px;
-  padding: 36px 8px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 24px 6px; flex-wrap: wrap;
 }
-.hero-shield {
-  width: 230px; height: 230px; border-radius: 46px;
-  background: radial-gradient(circle at 30% 30%, #27272a, #09090b);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+.particle-stage {
+  width: 310px; height: 310px; max-width: 100%; position: relative;
   display: flex; align-items: center; justify-content: center;
-  animation: floatY 4s ease-in-out infinite;
 }
-.hero-shield img { width: 165px; height: 165px; border-radius: 34px; object-fit: cover; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85); }
+#particleCanvas { width: 310px; height: 310px; filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.15)); }
 
-/* شريط الأنظمة التفاعلي مع التلاشي التلقائي (Auto-Fade) */
-.sys-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 14px; }
+.sys-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 14px; }
 .sys-ic {
-  width: 44px; height: 44px; border-radius: 13px; background: #111114;
+  width: 42px; height: 42px; border-radius: 12px; background: #111114;
   border: 1px solid rgba(255, 255, 255, 0.08); color: #a1a1aa;
-  display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.3s;
+  display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; transition: 0.3s;
 }
 .sys-ic.act, .sys-ic:hover { background: #fff; color: #050505; transform: translateY(-3px); }
-.fade-box { transition: opacity 0.45s ease, transform 0.45s ease; }
+.fade-box { transition: opacity 0.4s ease, transform 0.4s ease; }
 .fade-out { opacity: 0; transform: translateY(6px); }
-
-/* شريط التقدم للتلاشي التلقائي */
 .prog-line { height: 2px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; margin-top: 10px; }
-.prog-fill { height: 100%; width: 0%; background: #fff; transition: width 4s linear; }
+.prog-fill { height: 100%; width: 0%; background: #fff; transition: width 4.5s linear; }
 
-/* الإحصائيات والمدار الدوّار */
+/* 2. الإحصائيات */
 .stats-row {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 28px 0; margin: 36px 0; text-align: center;
+  padding: 28px 0; margin: 34px 0; text-align: center;
 }
 .stat-num { font-size: 32px; font-weight: 900; color: #fff; }
 .stat-lbl { font-size: 12px; color: #71717a; margin-top: 2px; }
 
-.orbit-wrap {
-  position: relative; height: 290px; margin: 26px auto; max-width: 620px;
-  display: flex; align-items: center; justify-content: center;
+/* 3. المدار البيضاوي 3D الدوّار (3D Elliptical Orbit) */
+.orbit-3d-stage {
+  position: relative; height: 320px; margin: 20px auto 40px; max-width: 720px;
+  display: flex; align-items: center; justify-content: center; perspective: 1000px;
 }
-.orbit-ring {
-  position: absolute; width: 250px; height: 250px; border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.16); animation: spinSlow 28s linear infinite;
+.orbit-ellipse {
+  position: absolute; width: 580px; max-width: 92vw; height: 185px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.04) inset;
 }
-.orbit-ring2 {
-  position: absolute; width: 430px; height: 430px; max-width: 90vw; max-height: 90vw; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.07); animation: spinSlow 42s linear infinite reverse;
+.orbit-ellipse-inner {
+  position: absolute; width: 340px; max-width: 65vw; height: 110px; border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
 }
-.orb-node {
-  position: absolute; background: #111114; border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 8px 13px; border-radius: 14px; text-align: center; font-size: 11px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85); animation: floatY 3.5s ease-in-out infinite;
+.orbit-center-logo {
+  width: 74px; height: 74px; border-radius: 22px; background: #121215;
+  border: 1.5px solid rgba(255, 255, 255, 0.35); z-index: 10;
+  box-shadow: 0 0 45px rgba(255, 255, 255, 0.2); overflow: hidden;
 }
+.orbit-center-logo img { width: 100%; height: 100%; object-fit: cover; }
+.orb-3d-item {
+  position: absolute; background: rgba(17, 17, 21, 0.92); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16); padding: 8px 14px; border-radius: 16px;
+  text-align: center; font-size: 11px; white-space: nowrap;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85); transition: border-color 0.2s;
+}
+
+/* 4. قسم التقييمات المتحركة عمودياً (5.0 Reviews) */
+.reviews-sec {
+  display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center;
+  background: #0a0a0d; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 26px; margin-top: 28px;
+}
+@media (max-width: 760px) { .reviews-sec { grid-template-columns: 1fr; text-align: center; } }
+.rev-marquee { height: 220px; overflow: hidden; position: relative; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.rev-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; animation: scrollRev 18s linear infinite; }
+.rev-track:hover { animation-play-state: paused; }
+@keyframes scrollRev { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+.rev-card { background: #111115; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 12px 14px; text-align: right; }
 
 .card { background: #0c0c0f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 24px; margin-bottom: 18px; overflow: hidden; }
 .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
 .pcard { background: #111115; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
-.pcard:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-4px); }
+.pcard:hover { border-color: rgba(255, 255, 255, 0.45); transform: translateY(-4px); }
 .bitem { background: #111115; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; min-width: 0; }
 .bitem.sel, .bitem:hover { border-color: #fff; background: #18181d; }
 input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); background: #08080a; color: #fff; font-size: 13px; outline: none; }
@@ -168,7 +181,7 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
 
   <div class="nav">
     <button class="nb act" onclick="go('s-home',this)">الرئيسية</button>
-    <button class="nb" onclick="go('s-store',this)">المتجر والأسعار</button>
+    <button class="nb" onclick="go('s-store',this)">الأنظمة والأسعار</button>
     <button class="nb" onclick="go('s-pair',this)">التنصيب</button>
     <button class="nb" onclick="go('s-cmds',this)">الأوامر</button>
     <button class="nb" onclick="go('s-tools',this)">الأدوات والصور</button>
@@ -181,25 +194,25 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
 <div class="wrap">
   <div id="annBox" style="display:none;background:#121215;border:1px solid rgba(255,255,255,0.15);padding:10px 16px;border-radius:14px;text-align:center;font-size:13px;font-weight:800;margin-bottom:16px"></div>
 
-  <!-- 1. الرئيسية مع التلاشي التلقائي كل 4 ثوانٍ -->
+  <!-- 1. الرئيسية (3D Particle Morphing + 3D Orbit + Auto Reviews) -->
   <div class="sec act" id="s-home">
     <div class="hero-box">
-      <div style="max-width:520px">
-        <h1 id="uiHeroTitle" class="ed-text" style="font-size:40px;font-weight:900;line-height:1.2;margin:0 0 12px">كل اللي يحتاجه قروبك ونقابتك في مكان واحد</h1>
+      <div style="max-width:540px">
+        <h1 id="uiHeroTitle" class="ed-text" style="font-size:42px;font-weight:900;line-height:1.18;margin:0 0 12px">كل اللي يحتاجه قروبك في مكان واحد</h1>
         <p id="uiHeroSub" class="ed-text" style="color:#a1a1aa;font-size:14px;margin:0 0 18px">باسم قروبك وصورته، وتضبطه من لوحة وحدة، مع متجر متكامل للقروبات الجاهزة والتأسيسات.</p>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <button class="pill-white" style="padding:12px 24px;font-size:13px" onclick="go('s-store')">شوف الأنظمة والأسعار ←</button>
           <span style="font-size:12px;color:#a1a1aa">★★★★★ 5.0 من 48 تقييم</span>
         </div>
 
-        <!-- شريط الأنظمة مع التلاشي التلقائي -->
-        <div class="sys-bar" id="sysBar">
+        <!-- أيقونات الأنظمة (تغيّر شكل الجزيئات 3D وتعمل بتلاشي تلقائي كل 4.5 ثانية) -->
+        <div class="sys-bar">
           <div class="sys-ic act" onclick="manualSys(0)">🛡️</div>
           <div class="sys-ic" onclick="manualSys(1)">👑</div>
           <div class="sys-ic" onclick="manualSys(2)">🏗️</div>
-          <div class="sys-ic" onclick="manualSys(3)">🎵</div>
-          <div class="sys-ic" onclick="manualSys(4)">💖</div>
-          <div class="sys-ic" onclick="manualSys(5)">🎫</div>
+          <div class="sys-ic" onclick="manualSys(3)">🎧</div>
+          <div class="sys-ic" onclick="manualSys(4)">🎮</div>
+          <div class="sys-ic" onclick="manualSys(5)">💎</div>
         </div>
 
         <div style="background:#0e0e11;border:1px solid rgba(255,255,255,0.09);padding:14px 18px;border-radius:16px">
@@ -214,33 +227,52 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
         </div>
       </div>
 
-      <div class="hero-shield">
-        <img src="https://pinimg.com" class="rion-pic">
+      <!-- مسرح الجزيئات الفضية المتطايرة ثلاثية الأبعاد (3D Particle Canvas) -->
+      <div class="particle-stage">
+        <canvas id="particleCanvas" width="310" height="310"></canvas>
       </div>
     </div>
 
+    <!-- الإحصائيات -->
     <div class="stats-row">
       <div><div class="stat-num" id="slotsTxt">15</div><div class="stat-lbl">مقعد متاح الآن</div></div>
-      <div><div class="stat-num">16,767</div><div class="stat-lbl">عضو في القروبات</div></div>
+      <div><div class="stat-num">16,772</div><div class="stat-lbl">عضو في القروبات</div></div>
       <div><div class="stat-num">32</div><div class="stat-lbl">نظام وتأسيس جاهز</div></div>
-      <div><div class="stat-num">24/7</div><div class="stat-lbl">استضافة سحابية</div></div>
+      <div><div class="stat-num">37</div><div class="stat-lbl">قروب ونقابة مفعلة</div></div>
     </div>
 
+    <!-- المدار الثلاثي الأبعاد الحقيقي (3D Elliptical Orbit) -->
     <div style="text-align:center;margin-top:26px">
-      <h2 style="font-size:24px;font-weight:900;margin:0">قروبات ونقابات تشتغل على 𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</h2>
-      <div class="orbit-wrap">
-        <div class="orbit-ring"></div>
-        <div class="orbit-ring2"></div>
-        <img src="https://pinimg.com" class="rion-pic" style="width:68px;height:68px;border-radius:20px;border:2px solid #fff;z-index:2;object-fit:cover">
-        <div class="orb-node" style="top:14px;left:18%"><b>⚔️ نقابة الشادو</b><div style="color:#71717a">1,096 عضو</div></div>
-        <div class="orb-node" style="top:35px;right:16%"><b>🚬 عائلة أكاو</b><div style="color:#71717a">840 عضو</div></div>
-        <div class="orb-node" style="bottom:20px;left:22%"><b>👑 مملكة النخبة</b><div style="color:#71717a">615 عضو</div></div>
-        <div class="orb-node" style="bottom:25px;right:20%"><b>⚡ قروب ساكاموتو</b><div style="color:#71717a">547 عضو</div></div>
+      <h2 style="font-size:26px;font-weight:900;margin:0">قروبات ونقابات تشتغل على 𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</h2>
+      <div class="orbit-3d-stage" id="orbitStage">
+        <div class="orbit-ellipse"></div>
+        <div class="orbit-ellipse-inner"></div>
+        <div class="orbit-center-logo"><img src="https://pinimg.com" class="rion-pic"></div>
+      </div>
+    </div>
+
+    <!-- قسم التقييمات المتحركة عمودياً (5.0 Reviews) -->
+    <div class="reviews-sec">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:22px;font-weight:900">وش يقولون عملاءنا</h3>
+        <div style="font-size:52px;font-weight:900;line-height:1;margin:8px 0">5.0</div>
+        <div style="color:#fff;font-size:15px;letter-spacing:2px">★★★★★</div>
+        <div style="font-size:12px;color:#71717a;margin-top:4px">من 48 تقييم في المتجر</div>
+      </div>
+      <div class="rev-marquee">
+        <div class="rev-track">
+          <div class="rev-card"><b>👑 Satoru • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">استلمت القروب المؤسس خلال دقائق والتعامل راقي جداً!</div></div>
+          <div class="rev-card"><b>⚔️ Akao • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">بوت النقابات والحسبة فخم وسريع 24 ساعة بدون تعليق.</div></div>
+          <div class="rev-card"><b>🚬 Rania • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">أفضل متجر بوتات وتأسيسات جربته، لوحة التحكم تفتح النفس.</div></div>
+          <div class="rev-card"><b>💙 Kaiser • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">التعامل بالروبل واليوان سهل وسريع والتفعيل فوري.</div></div>
+          <div class="rev-card"><b>👑 Satoru • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">استلمت القروب المؤسس خلال دقائق والتعامل راقي جداً!</div></div>
+          <div class="rev-card"><b>⚔️ Akao • ★★★★★</b><div style="font-size:11px;color:#a1a1aa;margin-top:4px">بوت النقابات والحسبة فخم وسريع 24 ساعة بدون تعليق.</div></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. المتجر والباقات -->
+  <!-- 2. المتجر والأسعار -->
   <div class="sec" id="s-store">
     <div style="text-align:center;margin-bottom:22px">
       <h2 style="font-size:28px;font-weight:900;margin:0 0 6px">متجر القروبات والتأسيسات والبوتات</h2>
@@ -335,7 +367,7 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
     </div>
   </div>
 
-  <!-- 7. الأدوات والصور الـ 16 وحاسبة النقابات -->
+  <!-- 7. الأدوات والصور الـ 16 -->
   <div class="sec" id="s-tools">
     <div class="card">
       <h2 style="margin:0 0 12px">🛠️ استوديو الأدوات وباحث الصور (16 صورة)</h2>
@@ -365,7 +397,7 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
         <button class="pill-white" onclick="findS()">بحث</button>
       </div>
       <div id="nowPlay" style="display:none;background:#111115;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
-        <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #fff;object-fit:cover;animation:spinSlow 10s linear infinite">
+        <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #fff;object-fit:cover">
         <div id="npTitle" style="font-size:14px;font-weight:900;margin:10px 0 6px"></div>
         <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;margin-bottom:8px">
         <div style="display:flex;justify-content:center;gap:10px">
@@ -429,38 +461,116 @@ input:focus, select:focus, textarea:focus { border-color: #fff; }
   <button onclick="go('s-cart',this)"><span>🛒</span>السلة</button>
 </div>
 <script>
-setTimeout(() => { document.getElementById("splash")?.classList.add("hide"); }, 1100);
+setTimeout(() => { document.getElementById("splash")?.classList.add("hide"); }, 1000);
 
 let B = "1", CB = "1", CUR = "", STF = "", pollTimer = null, CUR_MODE = "RUB", ADMIN_PASS = "", EDIT_MODE = false;
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
 let CART = JSON.parse(localStorage.getItem("rion_cart") || "[]");
 let CURRENT_LOGO = "https://pinimg.com";
 
-// التلاشي التلقائي كل 4 ثوانٍ لشريط الأنظمة
+// 1. محرك الجزيئات ثلاثية الأبعاد (3D Particle Morphing Engine)
+const pCanvas = document.getElementById("particleCanvas");
+const pCtx = pCanvas.getContext("2d");
+const PARTICLE_COUNT = 950;
+const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+  x: (Math.random() - 0.5) * 300,
+  y: (Math.random() - 0.5) * 300,
+  z: (Math.random() - 0.5) * 200,
+  tx: 0, ty: 0, tz: 0,
+  vx: 0, vy: 0, vz: 0
+}));
+
+function sampleShapePoints(emoji) {
+  const off = document.createElement("canvas");
+  off.width = 160; off.height = 160;
+  const octx = off.getContext("2d");
+  octx.fillStyle = "#fff";
+  octx.font = "bold 115px serif";
+  octx.textAlign = "center";
+  octx.textBaseline = "middle";
+  octx.fillText(emoji, 80, 86);
+  const data = octx.getImageData(0, 0, 160, 160).data;
+  const pts = [];
+  for (let y = 0; y < 160; y += 3) {
+    for (let x = 0; x < 160; x += 3) {
+      if (data[(y * 160 + x) * 4 + 3] > 128) {
+        pts.push({ x: (x - 80) * 1.65, y: (y - 80) * 1.65, z: (Math.random() - 0.5) * 26 });
+      }
+    }
+  }
+  return pts;
+}
+
+const SHAPE_EMOJIS = ["🛡️", "👑", "🏗️", "🎧", "🎮", "💎"];
+const SHAPE_CLOUDS = SHAPE_EMOJIS.map(e => sampleShapePoints(e));
+
+function morphToShape(idx) {
+  const cloud = SHAPE_CLOUDS[idx] || SHAPE_CLOUDS[0];
+  particles.forEach((p, i) => {
+    // انفجار وتناثر سريع قبل التجمع في الشكل الجديد
+    p.vx += (Math.random() - 0.5) * 22;
+    p.vy += (Math.random() - 0.5) * 22;
+    p.vz += (Math.random() - 0.5) * 22;
+    const target = cloud[i % cloud.length] || { x: 0, y: 0, z: 0 };
+    p.tx = target.x;
+    p.ty = target.y;
+    p.tz = target.z;
+  });
+}
+
+let rotAngle = 0;
+function animateParticles() {
+  pCtx.clearRect(0, 0, 310, 310);
+  rotAngle += 0.012;
+  const cos = Math.cos(Math.sin(rotAngle) * 0.35);
+  const sin = Math.sin(Math.sin(rotAngle) * 0.35);
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.vx = (p.vx + (p.tx - p.x) * 0.065) * 0.82;
+    p.vy = (p.vy + (p.ty - p.y) * 0.065) * 0.82;
+    p.vz = (p.vz + (p.tz - p.z) * 0.065) * 0.82;
+    p.x += p.vx; p.y += p.vy; p.z += p.vz;
+
+    const rx = p.x * cos - p.z * sin;
+    const rz = p.x * sin + p.z * cos;
+    const scale = 280 / (280 + rz);
+    const sx = 155 + rx * scale;
+    const sy = 155 + p.y * scale;
+    const alpha = Math.max(0.25, Math.min(1, scale * 0.9));
+
+    pCtx.fillStyle = `rgba(235, 240, 248, ${alpha})`;
+    pCtx.fillRect(sx, sy, 1.8 * scale, 1.8 * scale);
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// 2. التلاشي التلقائي كل 4.5 ثانية
 const SYS_SLIDES = [
   { t: "🛡️ الحماية", d: "أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان." },
   { t: "👑 القروبات الجاهزة", d: "قروبات مفعلة ومجهزة بالكامل بأعضائها وقوانينها للنقل الفوري." },
   { t: "🏗️ تأسيس النقابات", d: "تأسيس كامل للنقابة مع بوت الحسبة والفروع والرتب." },
-  { t: "🎵 الصوتيات والأنمي", d: "تشغيل الأغاني في الخلفية وبحث 16 صورة بالتحميل المباشر." },
-  { t: "💖 الذكاء الاصطناعي", d: "مساعد ذكي يرد على الأعضاء ويدير الفعاليات تلقائياً." },
-  { t: "🎫 نظام التذاكر", d: "استقبل طلبات الأعضاء والمبيعات في تذاكر خاصة." }
+  { t: "🎧 الصوتيات والأنمي", d: "تشغيل الأغاني في الخلفية وبحث 16 صورة بالتحميل المباشر." },
+  { t: "🎮 الألعاب والفعاليات", d: "فعاليات تفاعلية وألعاب جماعية ترفع تفاعل الأعضاء." },
+  { t: "💎 باقات VIP الخاصة", d: "بوت باسم قروبك وصورتك الخاصة ولوحة تحكم متكاملة." }
 ];
 let sysIdx = 0, autoSysTimer = null;
 
 function applySysSlide(i) {
   sysIdx = i;
-  const icons = document.querySelectorAll(".sys-ic");
-  icons.forEach((el, idx) => el.classList.toggle("act", idx === i));
+  morphToShape(i);
+  document.querySelectorAll(".sys-ic").forEach((el, idx) => el.classList.toggle("act", idx === i));
   fadeContent.classList.add("fade-out");
   setTimeout(() => {
     sysTitle.textContent = SYS_SLIDES[i].t;
     sysDesc.textContent = SYS_SLIDES[i].d;
     fadeContent.classList.remove("fade-out");
-  }, 280);
+  }, 260);
   progFill.style.transition = "none";
   progFill.style.width = "0%";
   setTimeout(() => {
-    progFill.style.transition = "width 4s linear";
+    progFill.style.transition = "width 4.5s linear";
     progFill.style.width = "100%";
   }, 50);
 }
@@ -470,15 +580,47 @@ function startAutoFade() {
   applySysSlide(sysIdx);
   autoSysTimer = setInterval(() => {
     applySysSlide((sysIdx + 1) % SYS_SLIDES.length);
-  }, 4000);
+  }, 4500);
 }
-
-function manualSys(i) {
-  sysIdx = i;
-  startAutoFade();
-}
+function manualSys(i) { sysIdx = i; startAutoFade(); }
 startAutoFade();
 
+// 3. المدار الثلاثي الأبعاد الحقيقي (3D Elliptical Orbit)
+const ORBIT_NODES = [
+  { title: "⚔️ نقابة الشادو", sub: "1,096 عضو", angle: 0 },
+  { title: "🚬 عائلة أكاو", sub: "840 عضو", angle: 1.25 },
+  { title: "👑 مملكة النخبة", sub: "615 عضو", angle: 2.5 },
+  { title: "⚡ ساكاموتو", sub: "547 عضو", angle: 3.75 },
+  { title: "💎 قروب VIP", sub: "430 عضو", angle: 5.0 }
+];
+const orbitStage = document.getElementById("orbitStage");
+const orbEls = ORBIT_NODES.map(n => {
+  const d = document.createElement("div");
+  d.className = "orb-3d-item";
+  d.innerHTML = `<b>${n.title}</b><div style="color:#71717a">${n.sub}</div>`;
+  orbitStage.appendChild(d);
+  return { el: d, a: n.angle };
+});
+
+function animateOrbit3D() {
+  const rx = Math.min(275, window.innerWidth * 0.4);
+  const ry = 88;
+  orbEls.forEach(item => {
+    item.a += 0.008;
+    const x = Math.cos(item.a) * rx;
+    const y = Math.sin(item.a) * ry;
+    const depth = (Math.sin(item.a) + 1) / 2; // 0 في الخلف -> 1 في الأمام
+    const scale = 0.72 + depth * 0.36;
+    const opacity = 0.45 + depth * 0.55;
+    item.el.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    item.el.style.opacity = opacity;
+    item.el.style.zIndex = Math.round(depth * 20);
+  });
+  requestAnimationFrame(animateOrbit3D);
+}
+animateOrbit3D();
+
+// 4. المتجر والتعديل المباشر
 let CATALOG = [
   { name: "👑 قروب واتساب جاهز ومفعّل", desc: "قروب نشط بأعضاء حقيقيين جاهز للنقل الفوري باسمك.", rub: 450, cny: 35, tag: "قروبات" },
   { name: "🏗️ تأسيس نقابة أو قروب متكامل", desc: "إعداد القوانين، الرتب، الفروع، وربط بوت الحسبة والحماية.", rub: 300, cny: 24, tag: "تأسيسات" },
@@ -492,66 +634,39 @@ async function enableEditMode() {
   const r = await fetch("/api/admin/data", { headers: { "x-admin-pass": p } });
   const d = await r.json();
   if (!d.success) return alert("❌ كلمة المرور غير صحيحة");
-  ADMIN_PASS = p;
-  EDIT_MODE = true;
-  editBar.style.display = "flex";
-  document.querySelectorAll(".ed-text").forEach(el => {
-    el.contentEditable = "true";
-    el.classList.add("editable-active");
-  });
+  ADMIN_PASS = p; EDIT_MODE = true; editBar.style.display = "flex";
+  document.querySelectorAll(".ed-text").forEach(el => { el.contentEditable = "true"; el.classList.add("editable-active"); });
   renderCatalog();
 }
 
 function exitEditMode() {
-  EDIT_MODE = false;
-  editBar.style.display = "none";
-  document.querySelectorAll(".ed-text").forEach(el => {
-    el.contentEditable = "false";
-    el.classList.remove("editable-active");
-  });
+  EDIT_MODE = false; editBar.style.display = "none";
+  document.querySelectorAll(".ed-text").forEach(el => { el.contentEditable = "false"; el.classList.remove("editable-active"); });
   renderCatalog();
 }
 
 function changeLogoPrompt() {
   const u = prompt("🖼️ الصق رابط صورة الشعار الجديدة:", CURRENT_LOGO);
-  if (u && u.startsWith("http")) {
-    CURRENT_LOGO = u.trim();
-    document.querySelectorAll(".rion-pic").forEach(el => { el.src = CURRENT_LOGO; });
-  }
+  if (u && u.startsWith("http")) { CURRENT_LOGO = u.trim(); document.querySelectorAll(".rion-pic").forEach(el => { el.src = CURRENT_LOGO; }); }
 }
 
 function addProductDirect() {
   CATALOG.push({ name: "✨ منتج جديد", desc: "اكتب وصف المنتج هنا", rub: 250, cny: 20, tag: "قروبات" });
-  renderCatalog();
-  go("s-store");
+  renderCatalog(); go("s-store");
 }
 
 async function saveLiveEdits() {
   const r = await fetch("/api/admin/store-cms", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-admin-pass": ADMIN_PASS },
-    body: JSON.stringify({
-      cms: { title: uiHeroTitle.textContent.trim(), sub: uiHeroSub.textContent.trim(), logo: CURRENT_LOGO },
-      catalog: CATALOG
-    })
+    body: JSON.stringify({ cms: { title: uiHeroTitle.textContent.trim(), sub: uiHeroSub.textContent.trim(), logo: CURRENT_LOGO }, catalog: CATALOG })
   });
   const d = await r.json();
-  if (d.success) {
-    alert("✅ تم حفظ جميع التعديلات والأسعار والشعار بنجاح!");
-    exitEditMode();
-  }
+  if (d.success) { alert("✅ تم حفظ جميع التعديلات والأسعار والشعار بنجاح!"); exitEditMode(); }
 }
 
-function fmtPrice(item) {
-  return CUR_MODE === "RUB" ? `${item.rub} ₽` : `${item.cny} ¥`;
-}
-
-function toggleCurrency() {
-  CUR_MODE = CUR_MODE === "RUB" ? "CNY" : "RUB";
-  curBtn.textContent = CUR_MODE === "RUB" ? "₽ روبل" : "¥ يوان";
-  renderCatalog();
-  saveCart();
-}
+function fmtPrice(item) { return CUR_MODE === "RUB" ? `${item.rub} ₽` : `${item.cny} ¥`; }
+function toggleCurrency() { CUR_MODE = CUR_MODE === "RUB" ? "CNY" : "RUB"; curBtn.textContent = CUR_MODE === "RUB" ? "₽ روبل" : "¥ يوان"; renderCatalog(); saveCart(); }
 
 function renderCatalog() {
   storeGrid.innerHTML = CATALOG.map((it, idx) => `
@@ -565,10 +680,7 @@ function renderCatalog() {
       </div>
       <div>
         ${EDIT_MODE
-          ? `<div style="display:flex;gap:6px;margin-bottom:8px">
-               <input type="number" value="\({it.rub}" onchange="CATALOG[\){idx}].rub=+this.value" placeholder="روبل ₽">
-               <input type="number" value="\({it.cny}" onchange="CATALOG[\){idx}].cny=+this.value" placeholder="يوان ¥">
-             </div>`
+          ? `<div style="display:flex;gap:6px;margin-bottom:8px"><input type="number" value="\({it.rub}" onchange="CATALOG[\){idx}].rub=+this.value"><input type="number" value="\({it.cny}" onchange="CATALOG[\){idx}].cny=+this.value"></div>`
           : `<div style="font-size:20px;font-weight:900;margin-bottom:10px">\${fmtPrice(it)}</div>`
         }
         <button class="pill-white" style="width:100%;justify-content:center;padding:11px" onclick="addCart(${idx})">أبي هذا 🛒</button>
@@ -587,41 +699,28 @@ function saveCart() {
     : `<div style="text-align:center;color:#71717a;padding:16px">السلة فارغة حالياً</div>`;
 }
 
-function addCart(idx) {
-  CART.push(CATALOG[idx]);
-  saveCart();
-  alert("✅ تمت إضافة (" + CATALOG[idx].name + ") إلى السلة!");
-}
+function addCart(idx) { CART.push(CATALOG[idx]); saveCart(); alert("✅ تمت إضافة (" + CATALOG[idx].name + ") إلى السلة!"); }
 
 async function checkout(method) {
   if (!CART.length) return alert("❌ السلة فارغة!");
   const totalStr = cartTotal.textContent;
   const items = CART.map(x => x.name);
-  const r = await fetch("/api/store/order", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ user: ordName.value, phone: ordPh.value, items, totalPts: totalStr, method })
-  });
+  const r = await fetch("/api/store/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user: ordName.value, phone: ordPh.value, items, totalPts: totalStr, method }) });
   const d = await r.json();
   if (method === "واتساب المطورة") {
     const msg = encodeURIComponent(`مرحباً ريون، أود شراء:\n• ${items.join("\n• ")}\nالإجمالي: ${totalStr}\nرقم الطلب: ${d.orderId || ""}`);
     window.open(lWa.href + "?text=" + msg, "_blank");
   } else {
-    tkU.value = ordName.value || ordPh.value;
-    tkC.value = "شراء قروب أو تأسيس";
+    tkU.value = ordName.value || ordPh.value; tkC.value = "شراء قروب أو تأسيس";
     tkM.value = `طلب شراء (${d.orderId || "NEW"}): ${items.join(" + ")} | الإجمالي: ${totalStr}`;
-    go("s-tkt");
-    newTkt();
+    go("s-tkt"); newTkt();
   }
-  CART = [];
-  saveCart();
+  CART = []; saveCart();
 }
 
-renderCatalog();
-saveCart();
+renderCatalog(); saveCart();
 
 const cp = t => { navigator.clipboard?.writeText(t); alert("✅ تم النسخ: " + t); };
-
 function go(id, b) {
   document.querySelectorAll(".sec").forEach(x => x.classList.remove("act"));
   document.querySelectorAll(".nb,.mbar button").forEach(x => x.classList.remove("act"));
@@ -629,44 +728,23 @@ function go(id, b) {
   if (b) b.classList.add("act");
   scrollTo({ top: 0, behavior: "smooth" });
 }
-
-function pick(id, el) {
-  B = id;
-  document.querySelectorAll(".bitem").forEach(x => x.classList.remove("sel"));
-  el.classList.add("sel");
-}
+function pick(id, el) { B = id; document.querySelectorAll(".bitem").forEach(x => x.classList.remove("sel")); el.classList.add("sel"); }
 
 async function pairNow() {
-  pairOut.style.display = "block";
-  pairOut.innerHTML = "⏳ جاري استخراج كود الاقتران...";
-  const r = await fetch("/api/pair", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone: phInp.value, invite: invInp.value, botType: B })
-  });
+  pairOut.style.display = "block"; pairOut.innerHTML = "⏳ جاري استخراج كود الاقتران...";
+  const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: phInp.value, invite: invInp.value, botType: B }) });
   const d = await r.json();
-  pairOut.innerHTML = d.success
-    ? `<div style="color:#10b981;font-weight:800">✅ كود الربط جاهز:</div><div style="font-size:26px;font-weight:900;margin:8px 0">${d.code}</div><button class="pill-white" onclick="cp('${d.code}')">📋 نسخ الكود</button>`
-    : `<div style="color:#fb7185">${d.error}</div>`;
+  pairOut.innerHTML = d.success ? `<div style="color:#10b981;font-weight:800">✅ كود الربط جاهز:</div><div style="font-size:26px;font-weight:900;margin:8px 0">${d.code}</div><button class="pill-white" onclick="cp('${d.code}')">📋 نسخ الكود</button>` : `<div style="color:#fb7185">${d.error}</div>`;
 }
 
 async function loadMyBot() {
   if (!mbPh.value.trim()) return;
-  const r = await fetch("/api/bot/customize", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone: mbPh.value, action: "get" })
-  });
+  const r = await fetch("/api/bot/customize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone: mbPh.value, action: "get" }) });
   const d = await r.json();
   if (!d.success) return alert(d.error);
-  mbPanel.style.display = "block";
-  cBotName.value = d.botName;
-  cPrefix.value = d.prefix;
-  sysProt.checked = !!d.systems.protection;
-  sysWelc.checked = !!d.systems.welcome;
-  sysGame.checked = !!d.systems.games;
-  sysAi.checked = !!d.systems.ai;
-  sysMedia.checked = !!d.systems.media;
+  mbPanel.style.display = "block"; cBotName.value = d.botName; cPrefix.value = d.prefix;
+  sysProt.checked = !!d.systems.protection; sysWelc.checked = !!d.systems.welcome; sysGame.checked = !!d.systems.games;
+  sysAi.checked = !!d.systems.ai; sysMedia.checked = !!d.systems.media;
 }
 
 async function saveMyBot() {
@@ -694,10 +772,7 @@ async function mbRun(action) {
 
 function mkNames() {
   const n = stIn.value.trim();
-  stOut.innerHTML = n
-    ? [`꧁༒☬ ${n} ☬༒꧂`, `『🚬┃${n}┃💙』`, `♛ ${n} ♛`, `★彡 ${n} 彡★`]
-        .map(x => `<div class="bitem" onclick="cp('${x}')"><b>${x}</b></div>`).join("")
-    : "";
+  stOut.innerHTML = n ? [`꧁༒☬ ${n} ☬༒꧂`, `『🚬┃${n}┃💙』`, `♛ ${n} ♛`, `★彡 ${n} 彡★`].map(x => `<div class="bitem" onclick="cp('${x}')"><b>${x}</b></div>`).join("") : "";
 }
 
 async function getAni(customQuery) {
@@ -711,16 +786,7 @@ async function getAni(customQuery) {
     const list = d.list || [];
     aniOut.innerHTML = list.length
       ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:12px">` +
-        list.map(ch => `
-          <div class="bitem" style="padding:10px;display:flex;flex-direction:column;align-items:center">
-            <img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:105px;height:105px;object-fit:cover;border-radius:14px">
-            <div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div>
-            <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;justify-content:center">
-              <a href="${ch.image.large}" target="_blank" class="pill-dark" style="text-decoration:none;padding:3px 7px;font-size:10px">👁️ عرض</a>
-              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="pill-white" style="text-decoration:none;padding:3px 7px;font-size:10px">⬇️ تحميل</a>
-              <button class="pill-dark" style="padding:3px 7px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
-            </div>
-          </div>`).join("") + `</div>`
+        list.map(ch => `<div class="bitem" style="padding:10px;display:flex;flex-direction:column;align-items:center"><img src="${ch.image.large}" referrerpolicy="no-referrer" style="width:105px;height:105px;object-fit:cover;border-radius:14px"><div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div><div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;justify-content:center"><a href="${ch.image.large}" target="_blank" class="pill-dark" style="text-decoration:none;padding:3px 7px;font-size:10px">👁️ عرض</a><a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="pill-white" style="text-decoration:none;padding:3px 7px;font-size:10px">⬇️ تحميل</a><button class="pill-dark" style="padding:3px 7px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button></div></div>`).join("") + `</div>`
       : "❌ لم يتم العثور على صور";
   } catch { aniOut.innerHTML = "⚠️ تعذر الاتصال بالاستضافة"; }
 }
@@ -745,8 +811,8 @@ function drawC() {
 }
 
 function togglePlay() {
-  if (au.paused) { au.play(); ppBtn.textContent = "⏸️ إيقاف"; npImg.style.animationPlayState = "running"; }
-  else { au.pause(); ppBtn.textContent = "▶️ تشغيل"; npImg.style.animationPlayState = "paused"; }
+  if (au.paused) { au.play(); ppBtn.textContent = "⏸️ إيقاف"; }
+  else { au.pause(); ppBtn.textContent = "▶️ تشغيل"; }
 }
 
 function playTrack(id, title, thumb) {
@@ -796,7 +862,7 @@ async function getTkt() {
   const d = await r.json();
   if (!d.success) { tkOut.innerHTML = d.error; return; }
   CUR = d.ticket.id;
-  tkOut.innerHTML = `<div style="background:#111115;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#18181d;padding:8px;border-radius:8px;font-size:12px"><b>m.from:</b> {m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-white" onclick="repT('reply')">إرسال</button></div></div>`;
+  tkOut.innerHTML = `<div style="background:#111115;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#18181d;padding:8px;border-radius:8px;font-size:12px"><b>${m.from}:</b> ${m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-white" onclick="repT('reply')">إرسال</button></div></div>`;
 }
 
 async function repT(act) {
@@ -821,7 +887,6 @@ async function logStf() {
 
 function fixUrl(u, fallback) {
   if (!u) return fallback;
-  
   u = u.trim();
   if (u.startsWith("http://") || u.startsWith("https://")) return u;
   if (u.startsWith("@")) return "https://t.me" + u.slice(1);
