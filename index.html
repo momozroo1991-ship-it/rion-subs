@@ -4,189 +4,148 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 · المنظومة السحابية الفاخرة 🚬💙</title>
+<title>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 · متجر البوتات والقروبات والتأسيسات</title>
 <style>
 @import url("https://googleapis.com");
 * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
 body {
   margin: 0;
-  background: #040711;
+  background: #050505;
   color: #f8fafc;
   min-height: 100vh;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 15% 8%, rgba(14, 165, 233, 0.14), transparent 38%),
-    radial-gradient(circle at 85% 92%, rgba(99, 102, 241, 0.14), transparent 42%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.055), transparent 55%);
 }
 
-/* شاشة الدخولية */
+/* شاشة الدخولية بتلاشي ناعم */
 #splash {
-  position: fixed; inset: 0; background: #020409; z-index: 999;
+  position: fixed; inset: 0; background: #030303; z-index: 999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 .sp-ring {
-  width: 104px; height: 104px; border-radius: 28px; padding: 3px;
-  background: linear-gradient(135deg, #38bdf8, #818cf8, #0ea5e9);
-  box-shadow: 0 0 45px rgba(56, 189, 248, 0.45);
+  width: 105px; height: 105px; border-radius: 28px; padding: 3px;
+  background: linear-gradient(135deg, #ffffff, #3f3f46, #09090b);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.18);
   animation: floatY 2.4s infinite ease-in-out;
 }
 .sp-ring img { width: 100%; height: 100%; border-radius: 25px; object-fit: cover; }
 
-/* الشريط العلوي */
+/* الهيدر العلوي الفاخر (نفس ستايل Trivus) */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; height: 68px;
-  background: rgba(4, 7, 17, 0.88); backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
-  padding: 0 26px; display: flex; justify-content: space-between; align-items: center; z-index: 60;
+  background: rgba(5, 5, 5, 0.86); backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0 28px; display: flex; justify-content: space-between; align-items: center; z-index: 60;
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: #fff; cursor: pointer; }
-.brand img { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid #38bdf8; object-fit: cover; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.25); object-fit: cover; }
 .nav { display: flex; gap: 6px; align-items: center; }
 .nb {
-  background: transparent; border: 1px solid transparent; color: #94a3b8;
-  padding: 7px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.25s;
+  background: transparent; border: none; color: #a1a1aa;
+  padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.25s;
 }
-.nb:hover, .nb.act { color: #fff; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); }
-.pill-accent {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none;
-  padding: 9px 18px; border-radius: 99px; font-size: 12px; font-weight: 900; cursor: pointer;
-  transition: 0.25s; display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+.nb:hover, .nb.act { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.pill-white {
+  background: #ffffff; color: #050505; border: none; padding: 9px 20px; border-radius: 99px;
+  font-size: 12px; font-weight: 900; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 6px;
 }
-.pill-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(14, 165, 233, 0.48); }
+.pill-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25); }
 .pill-dark {
-  background: rgba(12, 18, 36, 0.9); color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.22);
-  padding: 8px 15px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.25s;
+  background: #121215; color: #e4e4e7; border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.25s;
 }
-.pill-dark:hover { border-color: #38bdf8; }
+.pill-dark:hover { border-color: #fff; color: #fff; }
 
-.wrap { max-width: 1060px; width: 92%; margin: 90px auto 95px; }
-.sec { display: none; animation: fadeUp 0.4s ease; }
+.wrap { max-width: 980px; width: 92%; margin: 92px auto 95px; }
+.sec { display: none; animation: fadeUp 0.45s cubic-bezier(.16,1,.3,1); }
 .sec.act { display: block; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes spinSlow { 100% { transform: rotate(360deg); } }
 
-/* 1. قسم البطل + لوحة الجزيئات المتطايرة (Particle Morphing) */
-.hero-split {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding: 28px 10px; flex-wrap: wrap;
+/* قسم البطل العائم */
+.hero-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 30px;
+  padding: 36px 8px; flex-wrap: wrap;
 }
-#particleCanvas {
-  width: 320px; height: 320px; max-width: 100%; border-radius: 28px;
-  background: radial-gradient(circle, rgba(14,165,233,0.08), transparent 72%);
+.hero-shield {
+  width: 230px; height: 230px; border-radius: 46px;
+  background: radial-gradient(circle at 30% 30%, #27272a, #09090b);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  display: flex; align-items: center; justify-content: center;
+  animation: floatY 4s ease-in-out infinite;
 }
-.sys-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 12px; }
+.hero-shield img { width: 165px; height: 165px; border-radius: 34px; object-fit: cover; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85); }
+
+/* شريط الأنظمة التفاعلي مع التلاشي التلقائي (Auto-Fade) */
+.sys-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 14px; }
 .sys-ic {
-  width: 42px; height: 42px; border-radius: 12px; background: rgba(12, 18, 36, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.18); color: #94a3b8;
-  display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.25s;
+  width: 44px; height: 44px; border-radius: 13px; background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08); color: #a1a1aa;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.3s;
 }
-.sys-ic.act, .sys-ic:hover { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; transform: translateY(-3px); }
+.sys-ic.act, .sys-ic:hover { background: #fff; color: #050505; transform: translateY(-3px); }
+.fade-box { transition: opacity 0.45s ease, transform 0.45s ease; }
+.fade-out { opacity: 0; transform: translateY(6px); }
 
-/* 2. معاينة لوحة التحكم التفاعلية (Sandbox Preview مثل الفيديو الثاني) */
-.sandbox {
-  background: rgba(9, 14, 28, 0.94); border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 24px; padding: 20px; margin: 28px 0;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-}
-.sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-.sb-card {
-  background: #060a16; border: 1px solid rgba(56, 189, 248, 0.14); border-radius: 15px;
-  padding: 14px; display: flex; justify-content: space-between; align-items: center;
-}
-.tog {
-  width: 42px; height: 22px; background: #1e293b; border-radius: 99px; position: relative;
-  cursor: pointer; transition: 0.25s; flex-shrink: 0;
-}
-.tog.on { background: #0ea5e9; }
-.tog::after {
-  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
-  background: #fff; top: 3px; right: 3px; transition: 0.25s;
-}
-.tog.on::after { right: 23px; }
+/* شريط التقدم للتلاشي التلقائي */
+.prog-line { height: 2px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.prog-fill { height: 100%; width: 0%; background: #fff; transition: width 4s linear; }
 
-/* 3. مدار القروبات ثلاثي الأبعاد (3D Perspective Orbit مثل الفيديو الثاني) */
-.orbit-stage {
-  position: relative; height: 310px; margin: 24px auto; max-width: 720px;
-  display: flex; align-items: center; justify-content: center; perspective: 900px;
+/* الإحصائيات والمدار الدوّار */
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 0; margin: 36px 0; text-align: center;
 }
-.orbit-plane {
-  position: relative; width: 460px; height: 460px; max-width: 90vw; max-height: 90vw;
-  border-radius: 50%; border: 1px dashed rgba(56, 189, 248, 0.28);
-  transform: rotateX(64deg); transform-style: preserve-3d;
-  animation: spinSlow 24s linear infinite;
+.stat-num { font-size: 32px; font-weight: 900; color: #fff; }
+.stat-lbl { font-size: 12px; color: #71717a; margin-top: 2px; }
+
+.orbit-wrap {
+  position: relative; height: 290px; margin: 26px auto; max-width: 620px;
+  display: flex; align-items: center; justify-content: center;
 }
-.orb-badge {
-  position: absolute; background: rgba(11, 18, 36, 0.95); border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 8px 14px; border-radius: 14px; font-size: 11px; font-weight: 800;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8); animation: floatY 3s ease-in-out infinite;
+.orbit-ring {
+  position: absolute; width: 250px; height: 250px; border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.16); animation: spinSlow 28s linear infinite;
+}
+.orbit-ring2 {
+  position: absolute; width: 430px; height: 430px; max-width: 90vw; max-height: 90vw; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07); animation: spinSlow 42s linear infinite reverse;
+}
+.orb-node {
+  position: absolute; background: #111114; border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 13px; border-radius: 14px; text-align: center; font-size: 11px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85); animation: floatY 3.5s ease-in-out infinite;
 }
 
-/* 4. جدار التقييمات المتحرك عمودياً (Infinite Marquee مثل الفيديو الثالث) */
-.reviews-split {
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center; margin: 34px 0;
-}
-@media (max-width: 780px) { .reviews-split { grid-template-columns: 1fr; } }
-.marquee-box {
-  height: 310px; overflow: hidden; position: relative;
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-}
-.marquee-track { display: grid; gap: 10px; animation: scrollUp 16s linear infinite; }
-.marquee-track:hover { animation-play-state: paused; }
-@keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
-.rev-card {
-  background: rgba(11, 18, 36, 0.9); border: 1px solid rgba(56, 189, 248, 0.16);
-  border-radius: 16px; padding: 14px;
-}
-
-/* البطاقات والأدوات */
-.card {
-  background: rgba(11, 18, 36, 0.86); border: 1px solid rgba(56, 189, 248, 0.15);
-  border-radius: 22px; padding: 22px; margin-bottom: 18px; overflow: hidden;
-}
+.card { background: #0c0c0f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 24px; margin-bottom: 18px; overflow: hidden; }
 .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
-.pcard {
-  background: rgba(7, 12, 26, 0.94); border: 1px solid rgba(56, 189, 248, 0.16); border-radius: 20px;
-  padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
-}
-.pcard:hover { border-color: #38bdf8; transform: translateY(-4px); }
-.bitem {
-  background: rgba(7, 12, 26, 0.85); border: 1px solid rgba(56, 189, 248, 0.14);
-  border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; min-width: 0;
-}
-.bitem.sel, .bitem:hover { border-color: #38bdf8; background: rgba(14, 165, 233, 0.14); }
-input, select, textarea {
-  width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.2);
-  background: #050914; color: #fff; font-size: 13px; outline: none;
-}
-.sw { display: flex; justify-content: space-between; align-items: center; background: #070c1a; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.15); }
-#editBar {
-  display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
-  padding: 10px 20px; border-radius: 99px; z-index: 900; gap: 10px; align-items: center;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75); font-size: 12px; font-weight: 800; flex-wrap: wrap;
-}
-.editable-active { outline: 2px dashed #38bdf8 !important; background: rgba(56, 189, 248, 0.08) !important; border-radius: 8px; padding: 2px 6px; cursor: text; }
+.pcard { background: #111115; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+.pcard:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-4px); }
+.bitem { background: #111115; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; min-width: 0; }
+.bitem.sel, .bitem:hover { border-color: #fff; background: #18181d; }
+input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); background: #08080a; color: #fff; font-size: 13px; outline: none; }
+input:focus, select:focus, textarea:focus { border-color: #fff; }
+.sw { display: flex; justify-content: space-between; align-items: center; background: #111115; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+#editBar { display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #fff; color: #050505; padding: 8px 18px; border-radius: 99px; z-index: 900; gap: 8px; align-items: center; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8); font-size: 12px; font-weight: 900; }
+.editable-active { outline: 2px dashed #fff !important; background: rgba(255, 255, 255, 0.08) !important; border-radius: 8px; padding: 2px 6px; cursor: text; }
 .mbar { display: none; }
 @media (max-width: 820px) {
   .nav { display: none; }
-  .mbar {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-    background: rgba(4, 7, 17, 0.97); border-top: 1px solid rgba(56, 189, 248, 0.2);
-    justify-content: space-around; align-items: center; z-index: 70;
-  }
-  .mbar button { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; }
-  .mbar button.act { color: #38bdf8; }
+  .mbar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: rgba(5, 5, 5, 0.97); border-top: 1px solid rgba(255, 255, 255, 0.1); justify-content: space-around; align-items: center; z-index: 70; }
+  .mbar button { background: none; border: none; color: #71717a; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; }
+  .mbar button.act { color: #fff; }
 }
 </style>
 </head>
 <body>
 
 <div id="editBar">
-  <span>✏️ وضع التعديل المباشر</span>
+  <span>✏️ التعديل المباشر</span>
   <button class="pill-dark" style="padding:4px 10px" onclick="changeLogoPrompt()">🖼️ الشعار</button>
   <button class="pill-dark" style="padding:4px 10px" onclick="addProductDirect()">➕ منتج</button>
   <button class="pill-dark" style="background:#10b981;color:#fff;border:none;padding:4px 12px" onclick="saveLiveEdits()">💾 حفظ</button>
@@ -195,16 +154,16 @@ input, select, textarea {
 
 <div id="splash">
   <div class="sp-ring"><img src="https://pinimg.com" class="rion-pic"></div>
-  <h2 style="margin:16px 0 4px;font-weight:900;color:#38bdf8">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐂𝐥𝐨𝐮𝐝 🚬💙</h2>
-  <div style="font-size:12px;color:#94a3b8">جاري تحميل الجزيئات والأنظمة...</div>
+  <h2 style="margin:18px 0 4px;font-weight:900;letter-spacing:1px">𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨 𝐒𝐭𝐨𝐫𝐞</h2>
+  <div style="font-size:12px;color:#71717a">جاري تهيئة المنظومة السحابية...</div>
 </div>
 
 <div class="topbar">
   <div style="display:flex;align-items:center;gap:8px">
-    <button class="pill-accent" onclick="go('s-mybot')">لوحتي</button>
-    <button class="pill-dark" onclick="go('s-cart')">🛒 السلة <span id="cartCnt" style="background:#38bdf8;color:#020409;padding:0 6px;border-radius:99px;margin-right:4px">0</span></button>
+    <button class="pill-white" onclick="go('s-mybot')">لوحتي</button>
+    <button class="pill-dark" onclick="go('s-cart')">🛒 <span id="cartCnt">0</span></button>
     <button class="pill-dark" id="curBtn" onclick="toggleCurrency()">₽ روبل</button>
-    <button class="pill-dark" onclick="enableEditMode()" title="تعديل الموقع">✏️</button>
+    <button class="pill-dark" onclick="enableEditMode()">✏️</button>
   </div>
 
   <div class="nav">
@@ -220,101 +179,72 @@ input, select, textarea {
   <div class="brand" onclick="go('s-home')"><span>𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</span><img src="https://pinimg.com" class="rion-pic"></div>
 </div>
 <div class="wrap">
-  <div id="annBox" style="display:none;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:10px 16px;border-radius:14px;text-align:center;font-size:13px;font-weight:800;margin-bottom:16px"></div>
+  <div id="annBox" style="display:none;background:#121215;border:1px solid rgba(255,255,255,0.15);padding:10px 16px;border-radius:14px;text-align:center;font-size:13px;font-weight:800;margin-bottom:16px"></div>
 
-  <!-- 1. الرئيسية (تضم جميع التأثيرات الحية) -->
+  <!-- 1. الرئيسية مع التلاشي التلقائي كل 4 ثوانٍ -->
   <div class="sec act" id="s-home">
-    <div class="hero-split">
-      <div style="max-width:540px">
-        <h1 id="uiHeroTitle" class="ed-text" style="font-size:40px;font-weight:900;line-height:1.2;margin:0 0 12px">كل اللي يحتاجه<br>قروبك ونقابتك<br>في منظومة واحدة</h1>
-        <p id="uiHeroSub" class="ed-text" style="color:#94a3b8;font-size:14px;margin:0 0 18px">باسم قروبك وصورته، وتضبطه من لوحة وحدة، مع متجر متكامل للقروبات والتأسيسات.</p>
+    <div class="hero-box">
+      <div style="max-width:520px">
+        <h1 id="uiHeroTitle" class="ed-text" style="font-size:40px;font-weight:900;line-height:1.2;margin:0 0 12px">كل اللي يحتاجه قروبك ونقابتك في مكان واحد</h1>
+        <p id="uiHeroSub" class="ed-text" style="color:#a1a1aa;font-size:14px;margin:0 0 18px">باسم قروبك وصورته، وتضبطه من لوحة وحدة، مع متجر متكامل للقروبات الجاهزة والتأسيسات.</p>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-          <button class="pill-accent" style="padding:12px 24px;font-size:13px" onclick="go('s-store')">شوف الأنظمة والأسعار ←</button>
-          <span style="font-size:12px;color:#38bdf8;font-weight:800">★★★★★ 5.0 من 48 تقييم</span>
+          <button class="pill-white" style="padding:12px 24px;font-size:13px" onclick="go('s-store')">شوف الأنظمة والأسعار ←</button>
+          <span style="font-size:12px;color:#a1a1aa">★★★★★ 5.0 من 48 تقييم</span>
         </div>
 
-        <!-- شريط أيقونات يغير شكل الجزيئات فوراً -->
-        <div class="sys-bar">
-          <div class="sys-ic act" onclick="morphTo('shield','🛡️ درع الحماية المتقدم','أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان.',this)">🛡️</div>
-          <div class="sys-ic" onclick="morphTo('crown','👑 القروبات الجاهزة','قروبات مفعلة ومجهزة بالكامل بأعضائها وقوانينها.',this)">👑</div>
-          <div class="sys-ic" onclick="morphTo('castle','🏗️ تأسيس النقابات','تأسيس كامل للنقابة مع بوت الحسبة والفروع والرتب.',this)">🏗️</div>
-          <div class="sys-ic" onclick="morphTo('music','🎵 استوديو الصوتيات والصور','تشغيل الأغاني في الخلفية وبحث 16 صورة بالتحميل المباشر.',this)">🎵</div>
-          <div class="sys-ic" onclick="morphTo('heart','💖 مساعد ريون الذكي','ذكاء اصطناعي يرد على الأعضاء ويدير الفعاليات تلقائياً.',this)">💖</div>
+        <!-- شريط الأنظمة مع التلاشي التلقائي -->
+        <div class="sys-bar" id="sysBar">
+          <div class="sys-ic act" onclick="manualSys(0)">🛡️</div>
+          <div class="sys-ic" onclick="manualSys(1)">👑</div>
+          <div class="sys-ic" onclick="manualSys(2)">🏗️</div>
+          <div class="sys-ic" onclick="manualSys(3)">🎵</div>
+          <div class="sys-ic" onclick="manualSys(4)">💖</div>
+          <div class="sys-ic" onclick="manualSys(5)">🎫</div>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(11,18,36,0.92);border:1px solid rgba(56,189,248,0.22);padding:14px 18px;border-radius:16px">
-          <div>
-            <b id="sysTitle" style="font-size:15px;color:#38bdf8">🛡️ درع الحماية المتقدم</b>
-            <div id="sysDesc" style="font-size:12px;color:#cbd5e1;margin-top:2px">أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان.</div>
+        <div style="background:#0e0e11;border:1px solid rgba(255,255,255,0.09);padding:14px 18px;border-radius:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div id="fadeContent" class="fade-box">
+              <b id="sysTitle" style="font-size:15px;color:#fff">🛡️ الحماية</b>
+              <div id="sysDesc" style="font-size:12px;color:#a1a1aa;margin-top:2px">أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان.</div>
+            </div>
+            <button class="pill-white" onclick="go('s-store')">أبي هذا</button>
           </div>
-          <button class="pill-accent" onclick="go('s-store')">أبي هذا</button>
+          <div class="prog-line"><div class="prog-fill" id="progFill"></div></div>
         </div>
       </div>
 
-      <!-- لوحة الجزيئات المتطايرة (Particle Morphing) -->
-      <canvas id="particleCanvas" width="320" height="320"></canvas>
+      <div class="hero-shield">
+        <img src="https://pinimg.com" class="rion-pic">
+      </div>
     </div>
 
-    <!-- معاينة لوحة التحكم الحية (جرّبها بنفسك) -->
+    <div class="stats-row">
+      <div><div class="stat-num" id="slotsTxt">15</div><div class="stat-lbl">مقعد متاح الآن</div></div>
+      <div><div class="stat-num">16,767</div><div class="stat-lbl">عضو في القروبات</div></div>
+      <div><div class="stat-num">32</div><div class="stat-lbl">نظام وتأسيس جاهز</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-lbl">استضافة سحابية</div></div>
+    </div>
+
     <div style="text-align:center;margin-top:26px">
-      <h2 style="font-size:24px;font-weight:900;margin:0">الشكل اللي تبي. باللي يناسبك.</h2>
-      <p style="color:#94a3b8;font-size:13px;margin:4px 0 0">شغّل الأنظمة، عدّل رسائلك، وشوف التغيير قبل ما تحفظه.</p>
-    </div>
-    <div class="sandbox">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(56,189,248,0.14);padding-bottom:12px">
-        <b style="color:#38bdf8">🎛️ معاينة الأنظمة التفاعلية (اضغط للتجربة)</b>
-        <span style="font-size:11px;color:#10b981;font-weight:800">● المقاعد المتاحة: <span id="slotsTxt">15</span> / 15</span>
-      </div>
-      <div class="sb-grid">
-        <div class="sb-card"><div><b>🛡️ مضاد الروابط والتخريب</b><div style="font-size:11px;color:#94a3b8">طرد تلقائي للمخربين</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
-        <div class="sb-card"><div><b>👋 الترحيب التلقائي</b><div style="font-size:11px;color:#94a3b8">يرحّب بالأعضاء الجدد بصورة</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
-        <div class="sb-card"><div><b>⚔️ حسبة النقابات</b><div style="font-size:11px;color:#94a3b8">فرز النقاط والرتب تلقائياً</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
-        <div class="sb-card"><div><b>💖 الردود الذكية AI</b><div style="font-size:11px;color:#94a3b8">مساعد متفاعل 24 ساعة</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
-      </div>
-    </div>
-
-    <!-- مدار القروبات ثلاثي الأبعاد -->
-    <div style="text-align:center;margin-top:34px">
       <h2 style="font-size:24px;font-weight:900;margin:0">قروبات ونقابات تشتغل على 𝐑𝐢𝐨𝐧 𝐀𝐤𝐚𝐨</h2>
-      <div class="orbit-stage">
-        <div class="orbit-plane"></div>
-        <img src="https://pinimg.com" class="rion-pic" style="width:74px;height:74px;border-radius:22px;border:2px solid #38bdf8;z-index:2;object-fit:cover;box-shadow:0 0 30px rgba(56,189,248,0.4)">
-        <div class="orb-badge" style="top:18px;left:18%">⚔️ نقابة الشادو <span style="color:#38bdf8">1,096 عضو</span></div>
-        <div class="orb-badge" style="top:35px;right:15%">🚬 عائلة أكاو <span style="color:#38bdf8">840 عضو</span></div>
-        <div class="orb-badge" style="bottom:22px;left:20%">👑 مملكة النخبة <span style="color:#38bdf8">615 عضو</span></div>
-        <div class="orb-badge" style="bottom:28px;right:18%">⚡ قروب ساكاموتو <span style="color:#38bdf8">547 عضو</span></div>
-      </div>
-    </div>
-
-    <!-- جدار التقييمات المتحرك عمودياً (مثل الفيديو الثالث) -->
-    <div class="reviews-split">
-      <div class="marquee-box">
-        <div class="marquee-track">
-          <div class="rev-card"><b>👑 KHALED • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">بوت جامد ومستقل، استلمت التأسيس خلال دقائق!</p></div>
-          <div class="rev-card"><b>💙 LAMA • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">أفضل متجر بوتات وقروبات تعاملت معه، سرعة وفخامة.</p></div>
-          <div class="rev-card"><b>⚔️ DEXTER • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">حسبة النقابات والحماية شغالة 24 ساعة بدون أي تعليق.</p></div>
-          <div class="rev-card"><b>✨ TARK • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">شريت قروب جاهز مع البوت وكل شي مرتب على أكمل وجه.</p></div>
-          <div class="rev-card"><b>👑 KHALED • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">بوت جامد ومستقل، استلمت التأسيس خلال دقائق!</p></div>
-          <div class="rev-card"><b>💙 LAMA • ★★★★★</b><p style="margin:4px 0 0;font-size:12px;color:#cbd5e1">أفضل متجر بوتات وقروبات تعاملت معه، سرعة وفخامة.</p></div>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <h2 style="font-size:28px;font-weight:900;margin:0">وش يقولون<br>عملاءنا عنا</h2>
-        <div style="font-size:52px;font-weight:900;color:#38bdf8;line-height:1.1;margin:8px 0">5.0</div>
-        <div style="color:#38bdf8;font-size:18px">★★★★★</div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px">من 48 تقييم حقيقي من أصحاب القروبات</div>
+      <div class="orbit-wrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring2"></div>
+        <img src="https://pinimg.com" class="rion-pic" style="width:68px;height:68px;border-radius:20px;border:2px solid #fff;z-index:2;object-fit:cover">
+        <div class="orb-node" style="top:14px;left:18%"><b>⚔️ نقابة الشادو</b><div style="color:#71717a">1,096 عضو</div></div>
+        <div class="orb-node" style="top:35px;right:16%"><b>🚬 عائلة أكاو</b><div style="color:#71717a">840 عضو</div></div>
+        <div class="orb-node" style="bottom:20px;left:22%"><b>👑 مملكة النخبة</b><div style="color:#71717a">615 عضو</div></div>
+        <div class="orb-node" style="bottom:25px;right:20%"><b>⚡ قروب ساكاموتو</b><div style="color:#71717a">547 عضو</div></div>
       </div>
     </div>
   </div>
 
-  <!-- 2. المتجر والأسعار -->
+  <!-- 2. المتجر والباقات -->
   <div class="sec" id="s-store">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-      <div>
-        <h2 id="uiStoreTitle" class="ed-text" style="font-size:24px;font-weight:900;margin:0;color:#38bdf8">🛍️ متجر القروبات والتأسيسات والبوتات</h2>
-        <p style="color:#94a3b8;font-size:12px;margin:4px 0 0">بدّل العملة بين الروبل (₽) واليوان (¥) وأضف طلبك للسلة</p>
-      </div>
-      <button class="pill-accent" onclick="go('s-cart')">🛒 عرض السلة (<span id="cartCnt2">0</span>)</button>
+    <div style="text-align:center;margin-bottom:22px">
+      <h2 style="font-size:28px;font-weight:900;margin:0 0 6px">متجر القروبات والتأسيسات والبوتات</h2>
+      <p style="color:#a1a1aa;font-size:13px;margin:0">اختر العملة من الأعلى (روبل ₽ أو يوان ¥) وأضف طلبك للسلة</p>
     </div>
     <div class="bento" id="storeGrid"></div>
   </div>
@@ -322,18 +252,18 @@ input, select, textarea {
   <!-- 3. السلة -->
   <div class="sec" id="s-cart">
     <div class="card">
-      <h2 style="margin:0 0 14px;color:#38bdf8">🛒 سلة المشتريات</h2>
+      <h2 style="margin:0 0 14px">🛒 سلة المشتريات</h2>
       <div id="cartList" style="display:grid;gap:8px;margin-bottom:14px"></div>
-      <div style="background:#050914;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border:1px solid rgba(56,189,248,0.2)">
+      <div style="background:#111115;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <span>الإجمالي:</span>
-        <b style="font-size:20px;color:#38bdf8" id="cartTotal">0 ₽</b>
+        <b style="font-size:20px" id="cartTotal">0 ₽</b>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
         <input id="ordName" placeholder="اسمك">
         <input id="ordPh" placeholder="رقم واتسابك 974..." dir="ltr">
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
-        <button class="pill-accent" style="justify-content:center;padding:13px" onclick="checkout('تذكرة شراء تلقائية')">🎫 فتح تذكرة شراء</button>
+        <button class="pill-white" style="justify-content:center;padding:13px" onclick="checkout('تذكرة شراء تلقائية')">🎫 فتح تذكرة شراء</button>
         <button class="pill-dark" style="padding:13px" onclick="checkout('واتساب المطورة')">💬 إرسال الطلب لواتساب</button>
       </div>
     </div>
@@ -342,15 +272,15 @@ input, select, textarea {
   <!-- 4. لوحتي -->
   <div class="sec" id="s-mybot">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#38bdf8">🎛️ لوحة تحكم البوت والقروب</h2>
+      <h2 style="margin:0 0 12px">🎛️ لوحة تحكم البوت والقروب</h2>
       <div style="display:flex;gap:8px;margin-bottom:14px">
         <input id="mbPh" placeholder="أدخل رقمك المنصّب 974..." dir="ltr">
-        <button class="pill-accent" onclick="loadMyBot()">دخول اللوحة</button>
+        <button class="pill-white" onclick="loadMyBot()">دخول اللوحة</button>
       </div>
       <div id="mbPanel" style="display:none">
         <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px">
-          <div><label style="font-size:12px;color:#94a3b8">اسم البوت</label><input id="cBotName" placeholder="Rion Akao Bot"></div>
-          <div><label style="font-size:12px;color:#94a3b8">بادئة الأوامر</label><input id="cPrefix" placeholder="." dir="ltr"></div>
+          <div><label style="font-size:12px;color:#a1a1aa">اسم البوت</label><input id="cBotName" placeholder="Rion Akao Bot"></div>
+          <div><label style="font-size:12px;color:#a1a1aa">بادئة الأوامر</label><input id="cPrefix" placeholder="." dir="ltr"></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:14px">
           <label class="sw"><span>🛡️ نظام الحماية</span><input type="checkbox" id="sysProt" style="width:auto"></label>
@@ -360,7 +290,7 @@ input, select, textarea {
           <label class="sw"><span>🎀 التحميل</span><input type="checkbox" id="sysMedia" style="width:auto"></label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="pill-accent" style="flex:2;justify-content:center;padding:12px" onclick="saveMyBot()">💾 حفظ التغييرات</button>
+          <button class="pill-white" style="flex:2;justify-content:center;padding:12px" onclick="saveMyBot()">💾 حفظ التغييرات</button>
           <button class="pill-dark" style="flex:1;padding:12px" onclick="mbRun('restart')">🔄 إعادة تشغيل</button>
           <button class="pill-dark" style="flex:1;padding:12px;color:#fb7185" onclick="mbRun('stop')">🗑️ إيقاف</button>
         </div>
@@ -371,7 +301,7 @@ input, select, textarea {
   <!-- 5. التنصيب -->
   <div class="sec" id="s-pair">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#38bdf8">⚡ تنصيب وتفعيل البوت</h2>
+      <h2 style="margin:0 0 12px">⚡ تنصيب وتفعيل البوت</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px">
         <div class="bitem sel" onclick="pick('1',this)"><b>🛡️ الحماية</b></div>
         <div class="bitem" onclick="pick('2',this)"><b>🎀 التحميل</b></div>
@@ -383,15 +313,15 @@ input, select, textarea {
         <input id="phInp" placeholder="رقم الواتساب مع رمز الدولة 974..." dir="ltr">
         <input id="invInp" placeholder="كود الدعوة أو كود التفعيل VIP" dir="ltr">
       </div>
-      <button class="pill-accent" style="width:100%;justify-content:center;padding:13px" onclick="pairNow()">🔑 استخراج كود الاقتران</button>
-      <div id="pairOut" style="display:none;margin-top:14px;background:#050914;padding:16px;border-radius:14px;text-align:center"></div>
+      <button class="pill-white" style="width:100%;justify-content:center;padding:13px" onclick="pairNow()">🔑 استخراج كود الاقتران</button>
+      <div id="pairOut" style="display:none;margin-top:14px;background:#111115;padding:16px;border-radius:14px;text-align:center"></div>
     </div>
   </div>
 
   <!-- 6. الأوامر -->
   <div class="sec" id="s-cmds">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#38bdf8">📜 دليل الأوامر الحقيقية</h2>
+      <h2 style="margin:0 0 12px">📜 دليل الأوامر الحقيقية</h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
         <button class="nb act ctb" onclick="setCb('1',this)">🛡️ الحماية</button>
         <button class="nb ctb" onclick="setCb('2',this)">🎀 التحميل</button>
@@ -400,7 +330,7 @@ input, select, textarea {
         <button class="nb ctb" onclick="setCb('5',this)">🚬 الزرف</button>
       </div>
       <input id="cQ" oninput="drawC()" placeholder="🔎 ابحث عن أمر..." style="margin-bottom:10px">
-      <div id="cCount" style="font-size:12px;color:#94a3b8;margin-bottom:8px"></div>
+      <div id="cCount" style="font-size:12px;color:#a1a1aa;margin-bottom:8px"></div>
       <div id="cGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;max-height:320px;overflow-y:auto"></div>
     </div>
   </div>
@@ -408,39 +338,39 @@ input, select, textarea {
   <!-- 7. الأدوات والصور الـ 16 وحاسبة النقابات -->
   <div class="sec" id="s-tools">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#38bdf8">🛠️ استوديو الأدوات وباحث الصور (16 صورة)</h2>
+      <h2 style="margin:0 0 12px">🛠️ استوديو الأدوات وباحث الصور (16 صورة)</h2>
       <input id="stIn" oninput="mkNames()" placeholder="✨ اكتب اسمك لزخرفته فوراً..." style="margin-bottom:10px">
       <div id="stOut" style="display:grid;gap:8px;margin-bottom:16px"></div>
 
-      <h3 style="font-size:15px;color:#38bdf8">🔎 باحث الصور والخلفيات (16 صورة + تحميل مباشر)</h3>
+      <h3 style="font-size:15px">🔎 باحث الصور والخلفيات (16 صورة + تحميل مباشر)</h3>
       <div style="display:flex;gap:8px">
         <input id="aniQ" placeholder="اكتب اسم الشخصية بالعربي أو الإنجليزي..." onkeydown="if(event.key==='Enter')getAni()">
-        <button class="pill-accent" onclick="getAni()">بحث</button>
+        <button class="pill-white" onclick="getAni()">بحث</button>
       </div>
       <div id="aniOut" style="margin-top:12px;text-align:center"></div>
 
-      <h3 style="font-size:15px;margin-top:18px;color:#38bdf8">⚔️ حاسبة نقاط النقابات</h3>
+      <h3 style="font-size:15px;margin-top:18px">⚔️ حاسبة نقاط النقابات</h3>
       <textarea id="gTxt" rows="3" placeholder="ريون 150&#10;رانيا 120" style="margin-bottom:8px"></textarea>
-      <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="calcG()">📊 حساب الترتيب ونسخ النتيجة</button>
-      <pre id="gOut" style="display:none;background:#050914;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre>
+      <button class="pill-white" style="width:100%;justify-content:center;padding:12px" onclick="calcG()">📊 حساب الترتيب ونسخ النتيجة</button>
+      <pre id="gOut" style="display:none;background:#111115;padding:12px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:12px"></pre>
     </div>
   </div>
 
   <!-- 8. الصوتيات -->
   <div class="sec" id="s-music">
     <div class="card">
-      <h2 style="margin:0 0 12px;color:#38bdf8">🎵 مشغل الصوتيات في الخلفية</h2>
+      <h2 style="margin:0 0 12px">🎵 مشغل الصوتيات في الخلفية</h2>
       <div style="display:flex;gap:8px;margin-bottom:14px">
         <input id="mQ" placeholder="ابحث عن أي أغنية أو شارة أنمي..." onkeydown="if(event.key==='Enter')findS()">
-        <button class="pill-accent" onclick="findS()">بحث</button>
+        <button class="pill-white" onclick="findS()">بحث</button>
       </div>
-      <div id="nowPlay" style="display:none;background:#050914;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
-        <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #38bdf8;object-fit:cover;animation:spinSlow 10s linear infinite">
+      <div id="nowPlay" style="display:none;background:#111115;padding:16px;border-radius:18px;margin-bottom:14px;text-align:center">
+        <img id="npImg" src="https://pinimg.com" class="rion-pic" style="width:80px;height:80px;border-radius:50%;border:2px solid #fff;object-fit:cover;animation:spinSlow 10s linear infinite">
         <div id="npTitle" style="font-size:14px;font-weight:900;margin:10px 0 6px"></div>
         <input type="range" id="seekBar" value="0" min="0" max="100" oninput="if(au.duration)au.currentTime=(this.value/100)*au.duration" style="padding:0;margin-bottom:8px">
         <div style="display:flex;justify-content:center;gap:10px">
           <button class="pill-dark" onclick="au.currentTime=Math.max(0,au.currentTime-10)">⏪ -10s</button>
-          <button class="pill-accent" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
+          <button class="pill-white" id="ppBtn" onclick="togglePlay()">⏸️ إيقاف</button>
           <button class="pill-dark" onclick="au.currentTime=Math.min(au.duration||0,au.currentTime+10)">+10s ⏩</button>
         </div>
       </div>
@@ -449,21 +379,21 @@ input, select, textarea {
     </div>
   </div>
 
-  <!-- 9. الدعم والتذاكر -->
+  <!-- 9. الدعم -->
   <div class="sec" id="s-tkt">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h2 style="margin:0;color:#38bdf8">🎫 مركز الدعم والمبيعات</h2>
+        <h2 style="margin:0">🎫 مركز الدعم والمبيعات</h2>
         <button class="pill-dark" onclick="stfBox.style.display=stfBox.style.display==='block'?'none':'block'">🛡️ دخول المشرفين</button>
       </div>
-      <div id="stfBox" style="display:none;background:#050914;padding:12px;border-radius:14px;margin-bottom:12px">
+      <div id="stfBox" style="display:none;background:#111115;padding:12px;border-radius:14px;margin-bottom:12px">
         <div style="display:flex;gap:6px;margin-bottom:6px">
           <input id="stfPh" placeholder="رقم واتساب المشرف 974..." dir="ltr">
-          <button class="pill-accent" onclick="otpStf()">إرسال كود</button>
+          <button class="pill-white" onclick="otpStf()">إرسال كود</button>
         </div>
         <div style="display:flex;gap:6px">
           <input id="stfOtp" placeholder="كود التحقق" dir="ltr">
-          <button class="pill-accent" onclick="logStf()">دخول</button>
+          <button class="pill-white" onclick="logStf()">دخول</button>
         </div>
         <div id="stfList" style="margin-top:8px"></div>
       </div>
@@ -473,7 +403,7 @@ input, select, textarea {
         <select id="tkC"><option>شراء قروب أو تأسيس</option><option>طلب بوت VIP</option><option>مشكلة تنصيب</option></select>
       </div>
       <input id="tkM" placeholder="اكتب تفاصيل طلبك أو استفسارك..." style="margin-bottom:10px">
-      <button class="pill-accent" style="width:100%;justify-content:center;padding:12px" onclick="newTkt()">📩 فتح تذكرة</button>
+      <button class="pill-white" style="width:100%;justify-content:center;padding:12px" onclick="newTkt()">📩 فتح تذكرة</button>
 
       <div style="display:flex;gap:8px;margin-top:12px">
         <input id="tkId" placeholder="رقم التذكرة مثل T-1234" dir="ltr">
@@ -492,19 +422,62 @@ input, select, textarea {
 
 <div class="mbar">
   <button class="act" onclick="go('s-home',this)"><span>🏠</span>الرئيسية</button>
-  <button onclick="go('s-store',this)"><span>🛍️</span>المتجر</button>
-  <button onclick="go('s-pair',this)"><span>⚡</span>تنصيب</button>
+  <button onclick="go('s-store',this)"><span>🏪</span>المتجر</button>
   <button onclick="go('s-mybot',this)"><span>🎛️</span>لوحتي</button>
   <button onclick="go('s-tools',this)"><span>🛠️</span>أدوات</button>
+  <button onclick="go('s-music',this)"><span>🎵</span>صوتيات</button>
   <button onclick="go('s-cart',this)"><span>🛒</span>السلة</button>
 </div>
 <script>
-setTimeout(() => { document.getElementById("splash")?.classList.add("hide"); }, 1000);
+setTimeout(() => { document.getElementById("splash")?.classList.add("hide"); }, 1100);
 
 let B = "1", CB = "1", CUR = "", STF = "", pollTimer = null, CUR_MODE = "RUB", ADMIN_PASS = "", EDIT_MODE = false;
 let CM = { "1": [], "2": [], "3": [], "4": [], "5": [] };
 let CART = JSON.parse(localStorage.getItem("rion_cart") || "[]");
-let CURRENT_LOGO = "https://anilist.co";
+let CURRENT_LOGO = "https://pinimg.com";
+
+// التلاشي التلقائي كل 4 ثوانٍ لشريط الأنظمة
+const SYS_SLIDES = [
+  { t: "🛡️ الحماية", d: "أحد يخرب؟ البوت يوقفه ويرجّع كل شي مثل ما كان." },
+  { t: "👑 القروبات الجاهزة", d: "قروبات مفعلة ومجهزة بالكامل بأعضائها وقوانينها للنقل الفوري." },
+  { t: "🏗️ تأسيس النقابات", d: "تأسيس كامل للنقابة مع بوت الحسبة والفروع والرتب." },
+  { t: "🎵 الصوتيات والأنمي", d: "تشغيل الأغاني في الخلفية وبحث 16 صورة بالتحميل المباشر." },
+  { t: "💖 الذكاء الاصطناعي", d: "مساعد ذكي يرد على الأعضاء ويدير الفعاليات تلقائياً." },
+  { t: "🎫 نظام التذاكر", d: "استقبل طلبات الأعضاء والمبيعات في تذاكر خاصة." }
+];
+let sysIdx = 0, autoSysTimer = null;
+
+function applySysSlide(i) {
+  sysIdx = i;
+  const icons = document.querySelectorAll(".sys-ic");
+  icons.forEach((el, idx) => el.classList.toggle("act", idx === i));
+  fadeContent.classList.add("fade-out");
+  setTimeout(() => {
+    sysTitle.textContent = SYS_SLIDES[i].t;
+    sysDesc.textContent = SYS_SLIDES[i].d;
+    fadeContent.classList.remove("fade-out");
+  }, 280);
+  progFill.style.transition = "none";
+  progFill.style.width = "0%";
+  setTimeout(() => {
+    progFill.style.transition = "width 4s linear";
+    progFill.style.width = "100%";
+  }, 50);
+}
+
+function startAutoFade() {
+  clearInterval(autoSysTimer);
+  applySysSlide(sysIdx);
+  autoSysTimer = setInterval(() => {
+    applySysSlide((sysIdx + 1) % SYS_SLIDES.length);
+  }, 4000);
+}
+
+function manualSys(i) {
+  sysIdx = i;
+  startAutoFade();
+}
+startAutoFade();
 
 let CATALOG = [
   { name: "👑 قروب واتساب جاهز ومفعّل", desc: "قروب نشط بأعضاء حقيقيين جاهز للنقل الفوري باسمك.", rub: 450, cny: 35, tag: "قروبات" },
@@ -512,26 +485,6 @@ let CATALOG = [
   { name: "🤖 بوت VIP باسمك وصورتك", desc: "بوت مستقل يعمل 24/7 بجميع الأنظمة ولوحة تحكم كاملة.", rub: 600, cny: 48, tag: "بوتات" },
   { name: "🛡️ نظام الحماية والطرد التلقائي", desc: "حماية متقدمة ضد الروابط والتخريب مع سجل كامل.", rub: 200, cny: 16, tag: "أنظمة" }
 ];
-
-function tiltCard(e, el) {
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.transform = `perspective(700px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
-}
-
-const tickers = [
-  "تم تأسيس نقابة جديدة بنجاح ✨",
-  "تم تفعيل بوت VIP سحابي 24/7 🤖",
-  "توفر قروبات واتساب جاهزة للنقل الفوري 👑",
-  "استكشف باحث الصور الـ 16 بالتحميل المباشر 🖼️"
-];
-let tIdx = 0;
-setInterval(() => {
-  tIdx = (tIdx + 1) % tickers.length;
-  const el = document.getElementById("liveTicker");
-  if (el) el.textContent = tickers[tIdx];
-}, 4000);
 
 async function enableEditMode() {
   const p = prompt("👑 أدخل كلمة مرور المطورة لتعديل النصوص والأسعار مباشرة:");
@@ -578,11 +531,7 @@ async function saveLiveEdits() {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-admin-pass": ADMIN_PASS },
     body: JSON.stringify({
-      cms: {
-        title: uiHeroTitle.textContent.trim(),
-        sub: uiHeroSub.textContent.trim(),
-        logo: CURRENT_LOGO
-      },
+      cms: { title: uiHeroTitle.textContent.trim(), sub: uiHeroSub.textContent.trim(), logo: CURRENT_LOGO },
       catalog: CATALOG
     })
   });
@@ -599,9 +548,7 @@ function fmtPrice(item) {
 
 function toggleCurrency() {
   CUR_MODE = CUR_MODE === "RUB" ? "CNY" : "RUB";
-  const label = CUR_MODE === "RUB" ? "₽ روبل (RUB)" : "¥ يوان (CNY)";
-  if (document.getElementById("curBtn")) curBtn.textContent = label;
-  if (document.getElementById("curBtnMob")) curBtnMob.textContent = CUR_MODE === "RUB" ? "₽ روبل" : "¥ يوان";
+  curBtn.textContent = CUR_MODE === "RUB" ? "₽ روبل" : "¥ يوان";
   renderCatalog();
   saveCart();
 }
@@ -611,21 +558,20 @@ function renderCatalog() {
     <div class="pcard">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:11px;color:#38bdf8;font-weight:800" ${EDIT_MODE ? `contenteditable="true" onblur="CATALOG[${idx}].tag=this.textContent"` : ""}>${it.tag}</span>
-          ${EDIT_MODE ? `<button class="pill-dark" style="padding:2px 8px;color:#fb7185" onclick="CATALOG.splice(${idx},1);renderCatalog()">حذف</button>` : ""}
+          <span style="font-size:11px;color:#71717a;font-weight:800" ${EDIT_MODE ? `contenteditable="true" onblur="CATALOG[\${idx}].tag=this.textContent"` : ""}>${it.tag}</span>
+          ${EDIT_MODE ? `<button class="pill-dark" style="padding:2px 8px;color:#fb7185" onclick="CATALOG.splice(\${idx},1);renderCatalog()">حذف</button>` : ""}
         </div>
-        <h3 style="margin:6px 0;font-size:16px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[${idx}].name=this.textContent"` : ""}>${it.name}</h3>
-        <p style="font-size:12px;color:#94a3b8;line-height:1.6;margin:0 0 14px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[${idx}].desc=this.textContent"` : ""}>${it.desc}</p>
+        <h3 style="margin:6px 0;font-size:16px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[\({idx}].name=this.textContent"` : ""}>${it.name}</h3> <p style="font-size:12px;color:#a1a1aa;line-height:1.6;margin:0 0 14px" ${EDIT_MODE ? `contenteditable="true" class="editable-active" onblur="CATALOG[\){idx}].desc=this.textContent"` : ""}>${it.desc}</p>
       </div>
       <div>
         ${EDIT_MODE
           ? `<div style="display:flex;gap:6px;margin-bottom:8px">
-               <input type="number" value="${it.rub}" onchange="CATALOG[${idx}].rub=+this.value" placeholder="روبل ₽">
-               <input type="number" value="${it.cny}" onchange="CATALOG[${idx}].cny=+this.value" placeholder="يوان ¥">
+               <input type="number" value="\({it.rub}" onchange="CATALOG[\){idx}].rub=+this.value" placeholder="روبل ₽">
+               <input type="number" value="\({it.cny}" onchange="CATALOG[\){idx}].cny=+this.value" placeholder="يوان ¥">
              </div>`
-          : `<div style="font-size:20px;font-weight:900;margin-bottom:10px;color:#fff">${fmtPrice(it)}</div>`
+          : `<div style="font-size:20px;font-weight:900;margin-bottom:10px">\${fmtPrice(it)}</div>`
         }
-        <button class="pill-accent" style="width:100%;justify-content:center;padding:11px" onclick="addCart(${idx})">أضف للسلة 🛒</button>
+        <button class="pill-white" style="width:100%;justify-content:center;padding:11px" onclick="addCart(${idx})">أبي هذا 🛒</button>
       </div>
     </div>
   `).join("");
@@ -634,12 +580,11 @@ function renderCatalog() {
 function saveCart() {
   localStorage.setItem("rion_cart", JSON.stringify(CART));
   cartCnt.textContent = CART.length;
-  if (document.getElementById("cartCnt2")) cartCnt2.textContent = CART.length;
   const total = CART.reduce((s, x) => s + (CUR_MODE === "RUB" ? x.rub : x.cny), 0);
   cartTotal.textContent = total + (CUR_MODE === "RUB" ? " ₽" : " ¥");
   cartList.innerHTML = CART.length
-    ? CART.map((x, i) => `<div class="bitem" style="display:flex;justify-content:space-between;align-items:center;padding:12px"><b>${x.name}</b><div><span style="margin-left:10px;font-weight:800;color:#38bdf8">${fmtPrice(x)}</span><button class="pill-dark" onclick="CART.splice(${i},1);saveCart()">✕</button></div></div>`).join("")
-    : `<div style="text-align:center;color:#94a3b8;padding:16px">السلة فارغة حالياً</div>`;
+    ? CART.map((x, i) => `<div class="bitem" style="display:flex;justify-content:space-between;align-items:center;padding:12px"><b>${x.name}</b><div><span style="margin-left:10px;font-weight:800">${fmtPrice(x)}</span><button class="pill-dark" onclick="CART.splice(${i},1);saveCart()">✕</button></div></div>`).join("")
+    : `<div style="text-align:center;color:#71717a;padding:16px">السلة فارغة حالياً</div>`;
 }
 
 function addCart(idx) {
@@ -701,7 +646,7 @@ async function pairNow() {
   });
   const d = await r.json();
   pairOut.innerHTML = d.success
-    ? `<div style="color:#10b981;font-weight:800">✅ كود الربط جاهز:</div><div style="font-size:26px;font-weight:900;margin:8px 0">${d.code}</div><button class="pill-accent" onclick="cp('${d.code}')">📋 نسخ الكود</button>`
+    ? `<div style="color:#10b981;font-weight:800">✅ كود الربط جاهز:</div><div style="font-size:26px;font-weight:900;margin:8px 0">${d.code}</div><button class="pill-white" onclick="cp('${d.code}')">📋 نسخ الكود</button>`
     : `<div style="color:#fb7185">${d.error}</div>`;
 }
 
@@ -772,7 +717,7 @@ async function getAni(customQuery) {
             <div style="margin-top:6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${ch.name.full}</div>
             <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;justify-content:center">
               <a href="${ch.image.large}" target="_blank" class="pill-dark" style="text-decoration:none;padding:3px 7px;font-size:10px">👁️ عرض</a>
-              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="pill-accent" style="text-decoration:none;padding:3px 7px;font-size:10px">⬇️ تحميل</a>
+              <a href="/api/download-pic?url=${encodeURIComponent(ch.image.large)}" download="rion-pic.jpg" class="pill-white" style="text-decoration:none;padding:3px 7px;font-size:10px">⬇️ تحميل</a>
               <button class="pill-dark" style="padding:3px 7px;font-size:10px" onclick="getAni('${ch.name.full.replace(/#\d+/, "").trim()}')">🔄 المزيد</button>
             </div>
           </div>`).join("") + `</div>`
@@ -834,7 +779,7 @@ async function findS() {
   mList.innerHTML = (d.tracks || []).map(t => {
     const safeTitle = String(t.title || "").replace(/['"\\]/g, "");
     const thumb = `https://${imgHost}/vi/${t.id}/hqdefault.jpg`;
-    return `<div class="bitem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')"><div style="display:flex;align-items:center;gap:10px;overflow:hidden;min-width:0"><img src="${thumb}" referrerpolicy="no-referrer" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeTitle}</b></div><span class="pill-accent" style="padding:4px 12px;flex-shrink:0">▶️</span></div>`;
+    return `<div class="bitem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;padding:10px 14px" onclick="playTrack('${t.id}','${safeTitle}','${thumb}')"><div style="display:flex;align-items:center;gap:10px;overflow:hidden;min-width:0"><img src="${thumb}" referrerpolicy="no-referrer" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0"><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeTitle}</b></div><span class="pill-white" style="padding:4px 12px;flex-shrink:0">▶️</span></div>`;
   }).join("") || "❌ لا توجد نتائج";
 }
 
@@ -851,7 +796,7 @@ async function getTkt() {
   const d = await r.json();
   if (!d.success) { tkOut.innerHTML = d.error; return; }
   CUR = d.ticket.id;
-  tkOut.innerHTML = `<div style="background:#050914;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#0f172a;padding:8px;border-radius:8px;font-size:12px"><b>${m.from}:</b> ${m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-accent" onclick="repT('reply')">إرسال</button></div></div>`;
+  tkOut.innerHTML = `<div style="background:#111115;padding:14px;border-radius:14px"><div style="font-size:12px"><b>🎫 ${d.ticket.id}</b> • المشرف: ${d.ticket.claimedBy || "بانتظار الاستلام"}</div><div style="margin:10px 0;display:grid;gap:6px">${d.ticket.msgs.map(m => `<div style="background:#18181d;padding:8px;border-radius:8px;font-size:12px"><b>m.from:</b> {m.text}</div>`).join("")}</div><div style="display:flex;gap:6px"><input id="tkR" placeholder="اكتب ردك..."><button class="pill-white" onclick="repT('reply')">إرسال</button></div></div>`;
 }
 
 async function repT(act) {
@@ -871,11 +816,12 @@ async function logStf() {
   const d = await r.json();
   if (!d.success) return alert(d.error);
   STF = d.staffName;
-  stfList.innerHTML = d.tickets.filter(t => t.status === "open").map(t => `<div style="padding:6px;font-size:12px"><b>${t.id}</b> - ${t.user} <button class="pill-accent" onclick="tkId.value='${t.id}';getTkt()">فتح</button></div>`).join("");
+  stfList.innerHTML = d.tickets.filter(t => t.status === "open").map(t => `<div style="padding:6px;font-size:12px"><b>${t.id}</b> - ${t.user} <button class="pill-white" onclick="tkId.value='${t.id}';getTkt()">فتح</button></div>`).join("");
 }
 
 function fixUrl(u, fallback) {
   if (!u) return fallback;
+  
   u = u.trim();
   if (u.startsWith("http://") || u.startsWith("https://")) return u;
   if (u.startsWith("@")) return "https://t.me" + u.slice(1);
