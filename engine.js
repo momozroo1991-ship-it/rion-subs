@@ -199,342 +199,350 @@ function animateDisc3D() {
 animateDisc3D();
 
 /* =========================================================
-   تأثير المجسمات المعدنية 3D + تبعثر الخيوط والشظايا (Trivus Style)
+   تأثير المجسمات المعدنية 3D + تبعثر الخيوط والشظايا (محمي ضد الكتابة العكسية)
    ========================================================= */
-(function initCleanTrivusShards() {
-  const oldCv = document.getElementById('particleCanvas');
-  if (!oldCv) return;
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    const oldCv = document.getElementById('particleCanvas');
+    if (!oldCv) return;
 
-  const cv = oldCv.cloneNode(false);
-  oldCv.parentNode.replaceChild(cv, oldCv);
-  const ctx = cv.getContext('2d');
+    const cv = oldCv.cloneNode(false);
+    oldCv.parentNode.replaceChild(cv, oldCv);
+    const ctx = cv.getContext('2d');
 
-  const W = cv.width = 460;
-  const H = cv.height = 460;
-  cv.style.width = '100%';
-  cv.style.maxWidth = '440px';
-  cv.style.height = 'auto';
-  cv.style.transformStyle = 'preserve-3d';
-  cv.style.willChange = 'transform';
+    const W = cv.width = 460;
+    const H = cv.height = 460;
+    cv.style.width = '100%';
+    cv.style.maxWidth = '440px';
+    cv.style.height = 'auto';
+    cv.style.transformStyle = 'preserve-3d';
+    cv.style.willChange = 'transform';
 
-  function createMetallicCanvas(idx) {
-    const off = document.createElement('canvas');
-    off.width = W; off.height = H;
-    const c = off.getContext('2d');
+    function createMetallicCanvas(idx) {
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const c = off.getContext('2d');
 
-    c.save();
-    c.translate(W / 2, H / 2);
-    c.scale(1.52, 1.52);
-    c.fillStyle = '#ffffff';
-    c.strokeStyle = '#ffffff';
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
+      c.save();
+      c.translate(W / 2, H / 2);
+      c.scale(1.52, 1.52);
+      c.fillStyle = '#ffffff';
+      c.strokeStyle = '#ffffff';
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
 
-    if (idx === 0) {
-      // 0: درع الحماية + علامة تعجب
-      c.beginPath();
-      c.moveTo(0, -108);
-      c.bezierCurveTo(45, -95, 82, -92, 92, -85);
-      c.lineTo(92, 5);
-      c.bezierCurveTo(92, 65, 45, 98, 0, 118);
-      c.bezierCurveTo(-45, 98, -92, 65, -92, 5);
-      c.lineTo(-92, -85);
-      c.bezierCurveTo(-82, -92, -45, -95, 0, -108);
-      c.closePath();
-      c.fill();
-      c.globalCompositeOperation = 'destination-out';
-      c.beginPath();
-      c.moveTo(0, -78);
-      c.bezierCurveTo(32, -68, 60, -66, 66, -60);
-      c.lineTo(66, 2);
-      c.bezierCurveTo(66, 46, 32, 72, 0, 88);
-      c.bezierCurveTo(-32, 72, -66, 46, -66, 2);
-      c.lineTo(-66, -60);
-      c.bezierCurveTo(-60, -66, -32, -68, 0, -78);
-      c.closePath();
-      c.fill();
-      c.globalCompositeOperation = 'source-over';
-      c.fillRect(-8, -42, 16, 54);
-      c.beginPath(); c.arc(0, 34, 9, 0, Math.PI * 2); c.fill();
-    } else if (idx === 1) {
-      // 1: سجل القروب
-      c.beginPath();
-      c.roundRect(-68, -95, 136, 190, 18);
-      c.fill();
-      c.globalCompositeOperation = 'destination-out';
-      c.fillRect(-40, -55, 80, 14);
-      c.fillRect(-40, -22, 80, 14);
-      c.fillRect(-40, 11, 55, 14);
-      c.globalCompositeOperation = 'source-over';
-      c.beginPath(); c.roundRect(-82, 62, 164, 34, 17); c.fill();
-    } else if (idx === 2) {
-      // 2: تأسيس النقابات
-      c.beginPath();
-      c.moveTo(0, -102); c.lineTo(105, -45); c.lineTo(-105, -45); c.closePath(); c.fill();
-      c.fillRect(-92, -38, 184, 14);
-      [-68, -23, 23, 68].forEach(px => c.fillRect(px - 11, -18, 22, 92));
-      c.fillRect(-98, 80, 196, 16);
-      c.fillRect(-108, 100, 216, 14);
-    } else if (idx === 3) {
-      // 3: الصوتيات
-      const bars = [-72, -48, -24, 0, 24, 48, 72];
-      const heights = [48, 95, 145, 185, 135, 85, 45];
-      bars.forEach((bx, bi) => {
+      if (idx === 0) {
         c.beginPath();
-        c.roundRect(bx - 8, -heights[bi] / 2, 16, heights[bi], 8);
+        c.moveTo(0, -108);
+        c.bezierCurveTo(45, -95, 82, -92, 92, -85);
+        c.lineTo(92, 5);
+        c.bezierCurveTo(92, 65, 45, 98, 0, 118);
+        c.bezierCurveTo(-45, 98, -92, 65, -92, 5);
+        c.lineTo(-92, -85);
+        c.bezierCurveTo(-82, -92, -45, -95, 0, -108);
+        c.closePath();
         c.fill();
+        c.globalCompositeOperation = 'destination-out';
+        c.beginPath();
+        c.moveTo(0, -78);
+        c.bezierCurveTo(32, -68, 60, -66, 66, -60);
+        c.lineTo(66, 2);
+        c.bezierCurveTo(66, 46, 32, 72, 0, 88);
+        c.bezierCurveTo(-32, 72, -66, 46, -66, 2);
+        c.lineTo(-66, -60);
+        c.bezierCurveTo(-60, -66, -32, -68, 0, -78);
+        c.closePath();
+        c.fill();
+        c.globalCompositeOperation = 'source-over';
+        c.fillRect(-8, -42, 16, 54);
+        c.beginPath(); c.arc(0, 34, 9, 0, Math.PI * 2); c.fill();
+      } else if (idx === 1) {
+        c.beginPath();
+        c.roundRect(-68, -95, 136, 190, 18);
+        c.fill();
+        c.globalCompositeOperation = 'destination-out';
+        c.fillRect(-40, -55, 80, 14);
+        c.fillRect(-40, -22, 80, 14);
+        c.fillRect(-40, 11, 55, 14);
+        c.globalCompositeOperation = 'source-over';
+        c.beginPath(); c.roundRect(-82, 62, 164, 34, 17); c.fill();
+      } else if (idx === 2) {
+        c.beginPath();
+        c.moveTo(0, -102); c.lineTo(105, -45); c.lineTo(-105, -45); c.closePath(); c.fill();
+        c.fillRect(-92, -38, 184, 14);
+        [-68, -23, 23, 68].forEach(px => c.fillRect(px - 11, -18, 22, 92));
+        c.fillRect(-98, 80, 196, 16);
+        c.fillRect(-108, 100, 216, 14);
+      } else if (idx === 3) {
+        const bars = [-72, -48, -24, 0, 24, 48, 72];
+        const heights = [48, 95, 145, 185, 135, 85, 45];
+        bars.forEach((bx, bi) => {
+          c.beginPath();
+          c.roundRect(bx - 8, -heights[bi] / 2, 16, heights[bi], 8);
+          c.fill();
+        });
+      } else if (idx === 4) {
+        c.beginPath();
+        c.roundRect(-95, -52, 190, 104, 52);
+        c.fill();
+        c.globalCompositeOperation = 'destination-out';
+        c.fillRect(-58, -8, 36, 12);
+        c.fillRect(-46, -20, 12, 36);
+        c.beginPath(); c.arc(42, -12, 9, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(62, 8, 9, 0, Math.PI * 2); c.fill();
+        c.globalCompositeOperation = 'source-over';
+      } else {
+        c.beginPath();
+        c.moveTo(-95, 65);
+        c.lineTo(-105, -45);
+        c.lineTo(-48, 12);
+        c.lineTo(0, -75);
+        c.lineTo(48, 12);
+        c.lineTo(105, -45);
+        c.lineTo(95, 65);
+        c.closePath();
+        c.fill();
+        c.fillRect(-95, 76, 190, 18);
+      }
+      c.restore();
+
+      c.globalCompositeOperation = 'source-in';
+      const grad = c.createLinearGradient(50, 40, W - 50, H - 40);
+      grad.addColorStop(0, '#f8fafc');
+      grad.addColorStop(0.28, '#cbd5e1');
+      grad.addColorStop(0.55, '#64748b');
+      grad.addColorStop(0.82, '#38bdf8');
+      grad.addColorStop(1, '#1e293b');
+      c.fillStyle = grad;
+      c.fillRect(0, 0, W, H);
+
+      const imgData = c.getImageData(0, 0, W, H);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] > 0) {
+          const n = (Math.random() - 0.5) * 30;
+          d[i] = Math.min(255, Math.max(0, d[i] + n));
+          d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+          d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+        }
+      }
+      c.putImageData(imgData, 0, 0);
+      return off;
+    }
+
+    function extractPoints(canvas) {
+      const d = canvas.getContext('2d').getImageData(0, 0, W, H).data;
+      const pts = [];
+      for (let y = 10; y < H - 10; y += 3) {
+        for (let x = 10; x < W - 10; x += 3) {
+          if (d[(y * W + x) * 4 + 3] > 80) pts.push([x, y]);
+        }
+      }
+      return pts;
+    }
+
+    const MODELS = [0, 1, 2, 3, 4, 5].map(createMetallicCanvas);
+    const POINTS = MODELS.map(extractPoints);
+
+    const FIBER_COUNT = 4500;
+    const fx0 = new Float32Array(FIBER_COUNT);
+    const fy0 = new Float32Array(FIBER_COUNT);
+    const fx1 = new Float32Array(FIBER_COUNT);
+    const fy1 = new Float32Array(FIBER_COUNT);
+    const fcx = new Float32Array(FIBER_COUNT);
+    const fcy = new Float32Array(FIBER_COUNT);
+    const fLen = new Float32Array(FIBER_COUNT);
+
+    let curIdx = 0, nextIdx = 0, morphT = 0;
+    let targetRotX = 0, targetRotY = 0, curRotX = 0, curRotY = 0;
+    let mouseX = -999, mouseY = -999, hoverActive = false;
+
+    const tempLayer = document.createElement('canvas');
+    tempLayer.width = W; tempLayer.height = H;
+    const tCtx = tempLayer.getContext('2d');
+
+    window.addEventListener('mousemove', (e) => {
+      const r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      const normX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.45)));
+      const normY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.45)));
+      targetRotY = normX * 11;
+      targetRotX = -normY * 10;
+
+      mouseX = (e.clientX - r.left) * (W / r.width);
+      mouseY = (e.clientY - r.top) * (H / r.height);
+      hoverActive = (mouseX >= -40 && mouseX <= W + 40 && mouseY >= -40 && mouseY <= H + 40);
+    });
+
+    window.addEventListener('mouseleave', () => {
+      hoverActive = false;
+      targetRotX = 0;
+      targetRotY = 0;
+    });
+
+    function startMorph(target) {
+      if (target === curIdx && morphT === 0) return;
+      const fromPts = POINTS[curIdx];
+      const toPts = POINTS[target];
+      nextIdx = target;
+
+      for (let i = 0; i < FIBER_COUNT; i++) {
+        const p0 = fromPts[(i * 7) % fromPts.length] || [W / 2, H / 2];
+        const p1 = toPts[(i * 13) % toPts.length] || [W / 2, H / 2];
+        fx0[i] = p0[0]; fy0[i] = p0[1];
+        fx1[i] = p1[0]; fy1[i] = p1[1];
+
+        const angle = (Math.sin(p0[0] * 0.02) + Math.cos(p0[1] * 0.02)) * Math.PI;
+        const spread = 80 + Math.random() * 135;
+        fcx[i] = (p0[0] + p1[0]) * 0.5 + Math.cos(angle) * spread;
+        fcy[i] = (p0[1] + p1[1]) * 0.5 + Math.sin(angle) * spread;
+        fLen[i] = 16 + Math.random() * 26;
+      }
+      morphT = 0.01;
+    }
+
+    const baseManual = window.manualSys;
+    const lockedHandler = function(idx) {
+      if (typeof baseManual === 'function') baseManual(idx);
+      startMorph(idx % 6);
+    };
+
+    try {
+      Object.defineProperty(window, 'manualSys', {
+        get: () => lockedHandler,
+        set: () => {}
       });
-    } else if (idx === 4) {
-      // 4: الألعاب
-      c.beginPath();
-      c.roundRect(-95, -52, 190, 104, 52);
-      c.fill();
-      c.globalCompositeOperation = 'destination-out';
-      c.fillRect(-58, -8, 36, 12);
-      c.fillRect(-46, -20, 12, 36);
-      c.beginPath(); c.arc(42, -12, 9, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.arc(62, 8, 9, 0, Math.PI * 2); c.fill();
-      c.globalCompositeOperation = 'source-over';
-    } else {
-      // 5: تاج القروبات
-      c.beginPath();
-      c.moveTo(-95, 65);
-      c.lineTo(-105, -45);
-      c.lineTo(-48, 12);
-      c.lineTo(0, -75);
-      c.lineTo(48, 12);
-      c.lineTo(105, -45);
-      c.lineTo(95, 65);
-      c.closePath();
-      c.fill();
-      c.fillRect(-95, 76, 190, 18);
+    } catch (e) {
+      window.manualSys = lockedHandler;
     }
-    c.restore();
 
-    // تظليل معدني 3D بحبيبات مصقولة
-    c.globalCompositeOperation = 'source-in';
-    const grad = c.createLinearGradient(50, 40, W - 50, H - 40);
-    grad.addColorStop(0, '#f8fafc');
-    grad.addColorStop(0.28, '#cbd5e1');
-    grad.addColorStop(0.55, '#64748b');
-    grad.addColorStop(0.82, '#38bdf8');
-    grad.addColorStop(1, '#1e293b');
-    c.fillStyle = grad;
-    c.fillRect(0, 0, W, H);
+    document.querySelectorAll('.sys-ic').forEach((ic, idx) => {
+      ic.addEventListener('click', () => startMorph(idx % 6));
+    });
 
-    const imgData = c.getImageData(0, 0, W, H);
-    const d = imgData.data;
-    for (let i = 0; i < d.length; i += 4) {
-      if (d[i + 3] > 0) {
-        const n = (Math.random() - 0.5) * 30;
-        d[i] = Math.min(255, Math.max(0, d[i] + n));
-        d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
-        d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+    setInterval(() => {
+      const home = document.getElementById('s-home');
+      if (home && home.classList.contains('act') && morphT === 0) {
+        lockedHandler((curIdx + 1) % 6);
       }
-    }
-    c.putImageData(imgData, 0, 0);
-    return off;
-  }
+    }, 4500);
 
-  function extractPoints(canvas) {
-    const d = canvas.getContext('2d').getImageData(0, 0, W, H).data;
-    const pts = [];
-    for (let y = 10; y < H - 10; y += 3) {
-      for (let x = 10; x < W - 10; x += 3) {
-        if (d[(y * W + x) * 4 + 3] > 80) pts.push([x, y]);
-      }
-    }
-    return pts;
-  }
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const home = document.getElementById('s-home');
+      if (home && !home.classList.contains('act')) return;
 
-  const MODELS = [0, 1, 2, 3, 4, 5].map(createMetallicCanvas);
-  const POINTS = MODELS.map(extractPoints);
+      curRotX += (targetRotX - curRotX) * 0.06;
+      curRotY += (targetRotY - curRotY) * 0.06;
+      const floatY = Math.sin(now * 0.0022) * 6;
+      cv.style.transform = 'perspective(850px) rotateX(' + curRotX.toFixed(2) + 'deg) rotateY(' + curRotY.toFixed(2) + 'deg) translateY(' + floatY.toFixed(1) + 'px)';
 
-  const FIBER_COUNT = 4500;
-  const fx0 = new Float32Array(FIBER_COUNT);
-  const fy0 = new Float32Array(FIBER_COUNT);
-  const fx1 = new Float32Array(FIBER_COUNT);
-  const fy1 = new Float32Array(FIBER_COUNT);
-  const fcx = new Float32Array(FIBER_COUNT);
-  const fcy = new Float32Array(FIBER_COUNT);
-  const fLen = new Float32Array(FIBER_COUNT);
+      ctx.clearRect(0, 0, W, H);
 
-  let curIdx = 0, nextIdx = 0, morphT = 0;
-  let targetRotX = 0, targetRotY = 0, curRotX = 0, curRotY = 0;
-  let mouseX = -999, mouseY = -999, hoverActive = false;
+      if (morphT === 0) {
+        tCtx.clearRect(0, 0, W, H);
+        tCtx.globalCompositeOperation = 'source-over';
+        tCtx.drawImage(MODELS[curIdx], 0, 0);
 
-  const tempLayer = document.createElement('canvas');
-  tempLayer.width = W; tempLayer.height = H;
-  const tCtx = tempLayer.getContext('2d');
+        const HOVER_R = 85;
+        const HOVER_R2 = HOVER_R * HOVER_R;
 
-  window.addEventListener('mousemove', (e) => {
-    const r = cv.getBoundingClientRect();
-    if (!r.width) return;
-    const normX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.45)));
-    const normY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.45)));
-    targetRotY = normX * 11;
-    targetRotX = -normY * 10;
+        if (hoverActive) {
+          tCtx.globalCompositeOperation = 'destination-out';
+          const holeGrad = tCtx.createRadialGradient(mouseX, mouseY, 10, mouseX, mouseY, HOVER_R);
+          holeGrad.addColorStop(0, 'rgba(0,0,0,0.95)');
+          holeGrad.addColorStop(0.55, 'rgba(0,0,0,0.55)');
+          holeGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          tCtx.fillStyle = holeGrad;
+          tCtx.beginPath();
+          tCtx.arc(mouseX, mouseY, HOVER_R, 0, Math.PI * 2);
+          tCtx.fill();
+        }
 
-    mouseX = (e.clientX - r.left) * (W / r.width);
-    mouseY = (e.clientY - r.top) * (H / r.height);
-    hoverActive = (mouseX >= -40 && mouseX <= W + 40 && mouseY >= -40 && mouseY <= H + 40);
-  });
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 18;
+        ctx.drawImage(tempLayer, 0, 0);
+        ctx.restore();
 
-  window.addEventListener('mouseleave', () => {
-    hoverActive = false;
-    targetRotX = 0;
-    targetRotY = 0;
-  });
+        if (hoverActive) {
+          const pts = POINTS[curIdx];
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 0.95;
+          for (let k = 0; k < 2; k++) {
+            ctx.strokeStyle = k === 0 ? 'rgba(241, 245, 249, 0.78)' : 'rgba(56, 189, 248, 0.82)';
+            ctx.beginPath();
+            for (let i = k; i < pts.length; i += 2) {
+              const px = pts[i][0], py = pts[i][1];
+              const dx = px - mouseX, dy = py - mouseY;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < HOVER_R2) {
+                const dist = Math.sqrt(d2) || 1;
+                const factor = 1 - dist / HOVER_R;
+                const push = factor * 16;
+                const ang = Math.atan2(dy, dx) + Math.sin(now * 0.007 + i * 0.3) * 0.85;
+                const sx = px + (dx / dist) * push;
+                const sy = py + (dy / dist) * push;
+                const len = 5 + factor * 11;
+                ctx.moveTo(sx - Math.cos(ang) * len, sy - Math.sin(ang) * len);
+                ctx.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+              }
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      } else {
+        morphT += 0.023;
+        if (morphT >= 1) { curIdx = nextIdx; morphT = 0; return; }
 
-  function startMorph(target) {
-    if (target === curIdx && morphT === 0) return;
-    const fromPts = POINTS[curIdx];
-    const toPts = POINTS[target];
-    nextIdx = target;
+        const t = morphT;
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const burst = Math.sin(t * Math.PI);
 
-    for (let i = 0; i < FIBER_COUNT; i++) {
-      const p0 = fromPts[(i * 7) % fromPts.length] || [W / 2, H / 2];
-      const p1 = toPts[(i * 13) % toPts.length] || [W / 2, H / 2];
-      fx0[i] = p0[0]; fy0[i] = p0[1];
-      fx1[i] = p1[0]; fy1[i] = p1[1];
+        if (t < 0.25) {
+          ctx.save();
+          ctx.globalAlpha = 1 - (t / 0.25);
+          ctx.drawImage(MODELS[curIdx], 0, 0);
+          ctx.restore();
+        } else if (t > 0.75) {
+          ctx.save();
+          ctx.globalAlpha = (t - 0.75) / 0.25;
+          ctx.drawImage(MODELS[nextIdx], 0, 0);
+          ctx.restore();
+        }
 
-      const angle = (Math.sin(p0[0] * 0.02) + Math.cos(p0[1] * 0.02)) * Math.PI;
-      const spread = 80 + Math.random() * 135;
-      fcx[i] = (p0[0] + p1[0]) * 0.5 + Math.cos(angle) * spread;
-      fcy[i] = (p0[1] + p1[1]) * 0.5 + Math.sin(angle) * spread;
-      fLen[i] = 16 + Math.random() * 26;
-    }
-    morphT = 0.01;
-  }
-
-  const origManual = window.manualSys;
-  window.manualSys = function(idx) {
-    if (typeof origManual === 'function') origManual(idx);
-    startMorph(idx % 6);
-  };
-
-  setInterval(() => {
-    const home = document.getElementById('s-home');
-    if (home && home.classList.contains('act') && morphT === 0) {
-      window.manualSys((curIdx + 1) % 6);
-    }
-  }, 4500);
-
-  function frame(now) {
-    requestAnimationFrame(frame);
-    const home = document.getElementById('s-home');
-    if (home && !home.classList.contains('act')) return;
-
-    curRotX += (targetRotX - curRotX) * 0.06;
-    curRotY += (targetRotY - curRotY) * 0.06;
-    const floatY = Math.sin(now * 0.0022) * 6;
-    cv.style.transform = 'perspective(850px) rotateX(' + curRotX.toFixed(2) + 'deg) rotateY(' + curRotY.toFixed(2) + 'deg) translateY(' + floatY.toFixed(1) + 'px)';
-
-    ctx.clearRect(0, 0, W, H);
-
-    if (morphT === 0) {
-      tCtx.clearRect(0, 0, W, H);
-      tCtx.globalCompositeOperation = 'source-over';
-      tCtx.drawImage(MODELS[curIdx], 0, 0);
-
-      const HOVER_R = 85;
-      const HOVER_R2 = HOVER_R * HOVER_R;
-
-      if (hoverActive) {
-        tCtx.globalCompositeOperation = 'destination-out';
-        const holeGrad = tCtx.createRadialGradient(mouseX, mouseY, 10, mouseX, mouseY, HOVER_R);
-        holeGrad.addColorStop(0, 'rgba(0,0,0,0.95)');
-        holeGrad.addColorStop(0.55, 'rgba(0,0,0,0.55)');
-        holeGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        tCtx.fillStyle = holeGrad;
-        tCtx.beginPath();
-        tCtx.arc(mouseX, mouseY, HOVER_R, 0, Math.PI * 2);
-        tCtx.fill();
-      }
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-      ctx.shadowBlur = 32;
-      ctx.shadowOffsetY = 18;
-      ctx.drawImage(tempLayer, 0, 0);
-      ctx.restore();
-
-      if (hoverActive) {
-        const pts = POINTS[curIdx];
         ctx.save();
         ctx.lineCap = 'round';
         ctx.lineWidth = 0.95;
-        for (let k = 0; k < 2; k++) {
-          ctx.strokeStyle = k === 0 ? 'rgba(241, 245, 249, 0.78)' : 'rgba(56, 189, 248, 0.82)';
+        const colors = [
+          'rgba(241, 245, 249, ' + (burst * 0.82).toFixed(2) + ')',
+          'rgba(148, 163, 184, ' + (burst * 0.58).toFixed(2) + ')',
+          'rgba(56, 189, 248, ' + (burst * 0.78).toFixed(2) + ')'
+        ];
+
+        for (let g = 0; g < 3; g++) {
+          ctx.strokeStyle = colors[g];
           ctx.beginPath();
-          for (let i = k; i < pts.length; i += 2) {
-            const px = pts[i][0], py = pts[i][1];
-            const dx = px - mouseX, dy = py - mouseY;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < HOVER_R2) {
-              const dist = Math.sqrt(d2) || 1;
-              const factor = 1 - dist / HOVER_R;
-              const push = factor * 16;
-              const ang = Math.atan2(dy, dx) + Math.sin(now * 0.007 + i * 0.3) * 0.85;
-              const sx = px + (dx / dist) * push;
-              const sy = py + (dy / dist) * push;
-              const len = 5 + factor * 11;
-              ctx.moveTo(sx - Math.cos(ang) * len, sy - Math.sin(ang) * len);
-              ctx.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
-            }
+          for (let i = g; i < FIBER_COUNT; i += (g === 2 ? 4 : 2)) {
+            const u = 1 - ease;
+            const px = u * u * fx0[i] + 2 * u * ease * fcx[i] + ease * ease * fx1[i];
+            const py = u * u * fy0[i] + 2 * u * ease * fcy[i] + ease * ease * fy1[i];
+            const tx = 2 * u * (fcx[i] - fx0[i]) + 2 * ease * (fx1[i] - fcx[i]);
+            const ty = 2 * u * (fcy[i] - fy0[i]) + 2 * ease * (fy1[i] - fcy[i]);
+            const mag = Math.hypot(tx, ty) || 1;
+            const len = fLen[i] * burst;
+            const nx = (tx / mag) * len, ny = (ty / mag) * len;
+            ctx.moveTo(px - nx, py - ny);
+            ctx.quadraticCurveTo(px + ny * 0.25, py - nx * 0.25, px + nx, py + ny);
           }
           ctx.stroke();
         }
         ctx.restore();
       }
-    } else {
-      morphT += 0.023;
-      if (morphT >= 1) { curIdx = nextIdx; morphT = 0; return; }
-
-      const t = morphT;
-      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const burst = Math.sin(t * Math.PI);
-
-      if (t < 0.25) {
-        ctx.save();
-        ctx.globalAlpha = 1 - (t / 0.25);
-        ctx.drawImage(MODELS[curIdx], 0, 0);
-        ctx.restore();
-      } else if (t > 0.75) {
-        ctx.save();
-        ctx.globalAlpha = (t - 0.75) / 0.25;
-        ctx.drawImage(MODELS[nextIdx], 0, 0);
-        ctx.restore();
-      }
-
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 0.95;
-      const colors = [
-        'rgba(241, 245, 249, ' + (burst * 0.82).toFixed(2) + ')',
-        'rgba(148, 163, 184, ' + (burst * 0.58).toFixed(2) + ')',
-        'rgba(56, 189, 248, ' + (burst * 0.78).toFixed(2) + ')'
-      ];
-
-      for (let g = 0; g < 3; g++) {
-        ctx.strokeStyle = colors[g];
-        ctx.beginPath();
-        for (let i = g; i < FIBER_COUNT; i += (g === 2 ? 4 : 2)) {
-          const u = 1 - ease;
-          const px = u * u * fx0[i] + 2 * u * ease * fcx[i] + ease * ease * fx1[i];
-          const py = u * u * fy0[i] + 2 * u * ease * fcy[i] + ease * ease * fy1[i];
-          const tx = 2 * u * (fcx[i] - fx0[i]) + 2 * ease * (fx1[i] - fcx[i]);
-          const ty = 2 * u * (fcy[i] - fy0[i]) + 2 * ease * (fy1[i] - fcy[i]);
-          const mag = Math.hypot(tx, ty) || 1;
-          const len = fLen[i] * burst;
-          const nx = (tx / mag) * len, ny = (ty / mag) * len;
-          ctx.moveTo(px - nx, py - ny);
-          ctx.quadraticCurveTo(px + ny * 0.25, py - nx * 0.25, px + nx, py + ny);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
     }
-  }
-  requestAnimationFrame(frame);
-})();
+    requestAnimationFrame(frame);
+  }, 150);
+});
